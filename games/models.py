@@ -44,6 +44,7 @@ class Color(models.TextChoices):
 
 
 class PieceSet(models.TextChoices):
+    BASIC = "basic", _("Black & white")
     WOOD = "wood", _("Wood")
     GLASS = "glass", _("Glass")
     MARBLE = "marble", _("Marble")

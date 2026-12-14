@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chessly\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:46+0000\n"
+"POT-Creation-Date: 2026-12-14 16:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -346,26 +346,30 @@ msgid "Time out, opponent cannot mate"
 msgstr "সময় শেষ, প্রতিপক্ষ মাত দিতে পারবে না"
 
 #: games/models.py:47
+msgid "Black & white"
+msgstr "সাদা-কালো"
+
+#: games/models.py:48
 msgid "Wood"
 msgstr "কাঠ"
 
-#: games/models.py:48 games/models.py:56
+#: games/models.py:49 games/models.py:57
 msgid "Glass"
 msgstr "কাচ"
 
-#: games/models.py:49 games/models.py:57
+#: games/models.py:50 games/models.py:58
 msgid "Marble"
 msgstr "মার্বেল"
 
-#: games/models.py:50
+#: games/models.py:51
 msgid "Metal"
 msgstr "ধাতু"
 
-#: games/models.py:54
+#: games/models.py:55
 msgid "Classic oak"
 msgstr "ক্লাসিক ওক"
 
-#: games/models.py:55
+#: games/models.py:56
 msgid "Rosewood"
 msgstr "রোজউড"
 
@@ -894,13 +898,13 @@ msgstr ""
 
 #: templates/games/rules.html:34
 msgid ""
-"Whoever created the game can change the piece set (wood, glass, marble or "
-"metal) and the board design from the game page. Both players see the change "
-"straight away."
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
 msgstr ""
-"যিনি খেলা তৈরি করেছেন তিনি খেলার পাতা থেকে ঘুঁটির সেট (কাঠ, কাচ, মার্বেল বা "
-"ধাতু) ও বোর্ডের নকশা বদলাতে পারেন। দুই খেলোয়াড়ই সঙ্গে সঙ্গে পরিবর্তন দেখতে"
-" পান।"
+"যিনি খেলা তৈরি করেছেন তিনি খেলার পাতা থেকে ঘুঁটির সেট (সাদা-কালো, কাঠ, কাচ, "
+"মার্বেল বা ধাতু) ও বোর্ডের নকশা বদলাতে পারেন। দুই খেলোয়াড়ই সঙ্গে সঙ্গে "
+"পরিবর্তন দেখতে পান।"
 
 #: templates/games/rules.html:36
 msgctxt "step number"

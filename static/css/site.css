@@ -352,9 +352,13 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
 .look h2 { margin: 0; }
 .look .small { margin: 0; }
 .keys.four { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.keys.five { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.keys.five span { min-height: 62px; gap: .3rem; padding: .3rem .15rem; }
+.keys.five span b { font-size: .6rem; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; }
 .keys.four span { min-height: 62px; gap: .3rem; }
 .keys.four span b { font-size: .68rem; text-transform: uppercase; letter-spacing: .03em; }
 .swatch-dot { display: block; width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.ps-basic { background: linear-gradient(135deg, #f7f7f5 50%, #2a2a2c 50%); }
 .ps-wood { background: linear-gradient(135deg, #f2dfbd 50%, #5a4636 50%); }
 .ps-glass { background: linear-gradient(135deg, #e9f1fb 50%, #18212c 50%); }
 .ps-marble { background: linear-gradient(135deg, #f1efea 50%, #3a4440 50%); }
@@ -384,7 +388,7 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
    Montserrat. Bengali is never letter-spaced (it breaks conjuncts) or upper-cased. */
 body, button, input, select, .logo, .icon-btn, .button, .prose code { font-family: "Kalpurush", "Montserrat", "Segoe UI", Arial, sans-serif; }
 html[lang="bn"] body { font-size: 18.5px; }
-html[lang="bn"] :is(h1, h2, h3, .section-title, .legend, .field > span, .big, .outline, .block h2, .step h3, .mode h3,
+html[lang="bn"] :is(h1, h2, h3, .section-title, .legend, .field > span, .big, .outline, .block h2, .step h3, .mode h3, .keys.five span b,
   .keys span small, .keys.four span b, .player-bar .presence, .gameover-label, .facts dt, .promotion p, .prose h2, .ad-label) {
   letter-spacing: 0; text-transform: none;
 }

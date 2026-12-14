@@ -101,6 +101,10 @@ function marbleTexture(base, vein, size = 256, veins = 9) {
 // Piece sets: one material per colour. Black pieces are kept a step lighter than pure
 // black so their outlines still read against dark squares and against each other.
 const PIECE_SETS = {
+    basic: () => ({
+        w: new THREE.MeshPhysicalMaterial({color: 0xf7f7f5, roughness: 0.35, clearcoat: 0.4, clearcoatRoughness: 0.3}),
+        b: new THREE.MeshPhysicalMaterial({color: 0x2a2a2c, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.25}),
+    }),
     wood: () => ({
         w: new THREE.MeshPhysicalMaterial({color: 0xf2dfbd, roughness: 0.5, clearcoat: 0.25,
             clearcoatRoughness: 0.5, map: woodTexture("#f2dfbd", "#c19d6a", 256, 18)}),

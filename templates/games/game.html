@@ -63,7 +63,7 @@
       <h2>{% translate "Board look" %}</h2>
       <fieldset>
         <legend class="legend">{% translate "Pieces" %}</legend>
-        <div class="keys four">
+        <div class="keys five">
           {% for value, text in piece_sets %}<label><input type="radio" name="piece_set" value="{{ value }}" {% if game.piece_set == value %}checked{% endif %}><span><i class="swatch-dot ps-{{ value }}"></i><b>{{ text }}</b></span></label>{% endfor %}
         </div>
       </fieldset>
