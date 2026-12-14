@@ -88,15 +88,27 @@ DATABASE_URL=postgres://chess:…@localhost:5432/chess TEST_USE_REDIS=1 REDIS_UR
 
 ## Design
 
-Editorial and monochrome (inspired by the Severn chess-set landing page): paper and ink colours,
-maple and bog oak for the board, one rust accent, Archivo variable font (self-hosted, OFL) with a
-wide black wordmark. Light and dark themes (moon button, remembered per browser). The game page
-uses a three.js 3D board (`static/js/board3d.js`) with a flat 2D fallback (`static/js/board2d.js`).
+Bright and game-like (inspired by wordly.org, not copied): white pages, soft grey "key" tiles
+for choices, one green for actions, rounded cards, heavy Montserrat headings (self-hosted, OFL).
+Logo: a white knight on a light green rounded square (`static/images/favicon.svg`). Light and dark
+themes (moon button, remembered per browser). The game page uses a three.js 3D board
+(`static/js/board3d.js`) with a flat 2D fallback (`static/js/board2d.js`). The player who created a
+game picks the piece set (wood, glass, marble, metal) and board design (classic oak, rosewood,
+glass, marble); both players see it. Light squares stay slightly grey so white pieces stand out.
+
+## Languages
+
+English and Bangla. The header button switches language (Django `set_language`, kept in the
+`django_language` cookie). Bangla text uses Kalpurush (OFL, subset to Bengali in
+`static/fonts/kalpurush-bengali.woff2`). Translations live in `locale/bn/LC_MESSAGES/django.po`;
+strings for the game page's JavaScript come from `games/jsstrings.py`. After changing text run
+`python manage.py makemessages -l bn`, translate, then `python manage.py compilemessages`
+(needs GNU gettext; the compiled `.mo` is committed so you don't need it to run the site).
 
 ## Ads (Google AdSense)
 
 Ad space is reserved in three places: a banner on the home page, a rectangle under the
-game sidebar, and a rectangle beside the rules. Nothing renders until you set
+game sidebar, and a banner under the rules. Nothing renders until you set
 `ADSENSE_CLIENT_ID` (and the slot ids) in `.env`; set `ADSENSE_ADS_TXT` to serve `/ads.txt`.
 `SHOW_AD_PLACEHOLDERS=1` draws dashed boxes where ads will go. Ads never cover the board.
 Before enabling ads for visitors in the EU/UK you need a Google-certified consent banner (CMP).

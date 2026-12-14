@@ -54,7 +54,7 @@ export function playCapture(boardEl, square, piece, color) {
 /** Result card: the ending word is spelled out in tiles that flip over one by one and
  *  take the result colour (green win, grey loss, yellow draw).
  *  {kind: "win"|"loss"|"draw", word, score, text, detail, newGameUrl} */
-export function showGameOverBanner({kind, word, score, text, detail, newGameUrl}) {
+export function showGameOverBanner({kind, word, score, text, detail, newGameUrl, labels = {}}) {
     document.querySelector(".gameover-overlay")?.remove()
     const overlay = document.createElement("div")
     overlay.className = `gameover-overlay ${kind}`
@@ -63,13 +63,17 @@ export function showGameOverBanner({kind, word, score, text, detail, newGameUrl}
     overlay.setAttribute("aria-label", `${word}. ${text}`)
 
     const card = el("div", "card gameover-card")
-    const label = {win: "You won", loss: "Game over", draw: "Game drawn"}[kind] || "Game over"
+    const label = labels[kind] || {win: "You won", loss: "Game over", draw: "Game drawn"}[kind] || "Game over"
     card.append(el("p", "gameover-label", label))
 
     const tiles = el("div", "gameover-tiles")
     tiles.setAttribute("aria-hidden", "true")
     let n = 0
-    for (const ch of word) {
+    // Split into user-perceived letters so Bangla conjuncts stay whole on one tile.
+    const letters = window.Intl?.Segmenter
+        ? [...new Intl.Segmenter(undefined, {granularity: "grapheme"}).segment(word)].map((g) => g.segment)
+        : [...word]
+    for (const ch of letters) {
         if (ch === " ") { tiles.append(el("span", "gap")); continue }
         const t = el("span", "", ch)
         t.style.animationDelay = `${0.2 + n++ * 0.12}s`
@@ -79,9 +83,9 @@ export function showGameOverBanner({kind, word, score, text, detail, newGameUrl}
     if (detail) card.append(el("p", "gameover-detail", detail))
 
     const buttons = el("div", "gameover-buttons")
-    const close = el("button", "", "View board")
+    const close = el("button", "", labels.view || "View board")
     close.type = "button"
-    const again = el("a", "button primary", "New game")
+    const again = el("a", "button primary", labels.again || "New game")
     again.href = newGameUrl
     buttons.append(close, again)
     card.append(buttons)

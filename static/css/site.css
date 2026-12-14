@@ -371,3 +371,24 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
 .board-2d[data-board-style="marble"] { --sq-light: #c4c1bb; --sq-dark: #3c4f46; }
 #board.board-2d .cm-chessboard .board .square.white { fill: var(--sq-light); }
 #board.board-2d .cm-chessboard .board .square.black { fill: var(--sq-dark); }
+
+/* ---------- Bangla ---------- */
+@font-face {
+  font-family: "Kalpurush";
+  src: url("../fonts/kalpurush-bengali.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
+}
+/* Kalpurush only has Bengali letters (subset), so Latin text and digits fall through to
+   Montserrat. Bengali is never letter-spaced (it breaks conjuncts) or upper-cased. */
+body, button, input, select, .logo, .icon-btn, .button, .prose code { font-family: "Kalpurush", "Montserrat", "Segoe UI", Arial, sans-serif; }
+html[lang="bn"] body { font-size: 18.5px; }
+html[lang="bn"] :is(h1, h2, h3, .section-title, .legend, .field > span, .big, .outline, .block h2, .step h3, .mode h3,
+  .keys span small, .keys.four span b, .player-bar .presence, .gameover-label, .facts dt, .promotion p, .prose h2, .ad-label) {
+  letter-spacing: 0; text-transform: none;
+}
+html[lang="bn"] :is(h1, h2, h3, .status, .section-title) { line-height: 1.35; }
+.lang-btn { font-size: .85rem; min-width: 52px; }
+.lang-btn[lang="bn"] { font-family: "Kalpurush", sans-serif; font-size: 1rem; font-weight: 400; }
+html[lang="bn"] :is(.legend, .field > span, .block h2, .gameover-label, .keys span small, .player-bar .presence) { font-size: .88rem; font-weight: 600; }

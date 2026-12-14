@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Create account{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Create account" %}{% endblock %}
 {% block content %}
 <section class="page narrow">
   <div class="card">
-    <h1>Create account</h1>
-    <p class="muted">An account keeps your games across devices. Games you played as a guest in this browser come with you.</p>
+    <h1>{% translate "Create account" %}</h1>
+    <p class="muted">{% translate "An account keeps your games across devices. Games you played as a guest in this browser come with you." %}</p>
     <form method="post">{% csrf_token %}
       {{ form.non_field_errors }}
       {% for f in form %}<label class="field"><span>{{ f.label }}</span>{{ f }}{% if f.help_text %}<span class="helptext">{{ f.help_text|safe }}</span>{% endif %}{{ f.errors }}</label>{% endfor %}
-      <button class="primary big" type="submit">Create account</button>
+      <button class="primary big" type="submit">{% translate "Create account" %}</button>
     </form>
   </div>
 </section>

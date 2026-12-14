@@ -4,9 +4,9 @@ page stays clean until ads are switched on. The box keeps a fixed minimum height
 the layout does not jump when an ad loads. Usage:
   {% include "includes/ad_slot.html" with slot=ads.slots.home kind="banner" %}
 {% endcomment %}
-{% if ads.client_id and slot %}
-<aside class="ad ad-{{ kind }}" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
+{% load i18n %}{% if ads.client_id and slot %}
+<aside class="ad ad-{{ kind }}" aria-label="{% translate "Advertisement" %}">
+  <span class="ad-label">{% translate "Advertisement" %}</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="{{ ads.client_id }}" data-ad-slot="{{ slot }}"
        data-ad-format="{% if kind == 'banner' %}horizontal{% else %}rectangle{% endif %}" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>

@@ -1,36 +1,37 @@
 {% extends "base.html" %}
-{% block title %}Play chess with a friend{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Play chess with a friend" %}{% endblock %}
 {% block content %}
 <section class="wrap hero" aria-labelledby="new-game">
-  <h1 id="new-game">Play chess with a friend</h1>
-  <p>Pick a speed, send the link, play live. No sign-up needed.</p>
+  <h1 id="new-game">{% translate "Play chess with a friend" %}</h1>
+  <p>{% translate "Pick a speed, send the link, play live. No sign-up needed." %}</p>
 
   <form method="post" action="{% url 'games:create' %}" class="card play-card">
     {% csrf_token %}
     {{ form.non_field_errors }}
     <fieldset>
-      <legend class="legend">Time</legend>
+      <legend class="legend">{% translate "Time" %}</legend>
       <div class="keys">
         {% for tc in presets %}
         <label>
           <input type="radio" name="time_control" value="{{ tc.key }}" {% if form.time_control.value == tc.key %}checked{% endif %}>
-          <span><b>{% if tc.base_seconds %}{{ tc.key }}{% else %}∞{% endif %}</b><small>{% if tc.base_seconds %}{{ tc.category }}{% else %}No clock{% endif %}</small></span>
+          <span><b>{% if tc.base_seconds %}{{ tc.key }}{% else %}∞{% endif %}</b><small>{{ tc.category_label }}</small></span>
         </label>
         {% endfor %}
       </div>
     </fieldset>
     <div class="row">
       <fieldset>
-        <legend class="legend">Play as</legend>
+        <legend class="legend">{% translate "Play as" %}</legend>
         <div class="keys three">
           {% for value, text in form.fields.color.choices %}
           <label><input type="radio" name="color" value="{{ value }}" {% if form.color.value == value %}checked{% endif %}><span><b>{{ text }}</b></span></label>
           {% endfor %}
         </div>
       </fieldset>
-      <label class="field"><span>Your name</span>{{ form.display_name }}</label>
+      <label class="field"><span>{% translate "Your name" %}</span>{{ form.display_name }}</label>
     </div>
-    <button class="primary big" type="submit">Create game</button>
+    <button class="primary big" type="submit">{% translate "Create game" %}</button>
   </form>
 </section>
 
@@ -38,19 +39,19 @@
 
 <section class="section alt" aria-labelledby="how">
   <div class="wrap">
-    <h2 class="section-title" id="how">How to play</h2>
+    <h2 class="section-title" id="how">{% translate "How to play" %}</h2>
     <ol class="steps">
-      <li class="card step"><span class="badge">1</span><h3>Create</h3><p>Pick a time control and a colour. You get a private link that only you know.</p></li>
-      <li class="card step"><span class="badge">2</span><h3>Send</h3><p>Share it in any chat. The first person to open it and press Join takes the other seat.</p></li>
-      <li class="card step"><span class="badge">3</span><h3>Play</h3><p>Moves show up on both boards instantly. Nobody else can join once both seats are taken.</p></li>
+      <li class="card step"><span class="badge">{% translate "1" context "step number" %}</span><h3>{% translate "Create" %}</h3><p>{% translate "Pick a time control and a colour. You get a private link that only you know." %}</p></li>
+      <li class="card step"><span class="badge">{% translate "2" context "step number" %}</span><h3>{% translate "Send" %}</h3><p>{% translate "Share it in any chat. The first person to open it and press Join takes the other seat." %}</p></li>
+      <li class="card step"><span class="badge">{% translate "3" context "step number" %}</span><h3>{% translate "Play" %}</h3><p>{% translate "Moves show up on both boards instantly. Nobody else can join once both seats are taken." %}</p></li>
     </ol>
   </div>
 </section>
 
 <section class="section" aria-labelledby="speeds">
   <div class="wrap">
-    <h2 class="section-title" id="speeds">Quick start</h2>
-    <p class="section-lead">One tap makes a game with a random colour. Then send the link.</p>
+    <h2 class="section-title" id="speeds">{% translate "Quick start" %}</h2>
+    <p class="section-lead">{% translate "One tap makes a game with a random colour. Then send the link." %}</p>
     <div class="modes">
       {% for m in modes %}
       <article class="card mode">
@@ -62,7 +63,7 @@
             {% csrf_token %}
             <input type="hidden" name="time_control" value="{{ m.key }}">
             <input type="hidden" name="color" value="random">
-            <button class="outline" type="submit" aria-label="Play {{ m.title }} {{ m.key }}">Play {% if m.key != 'unlimited' %}{{ m.key }}{% endif %}</button>
+            <button class="outline" type="submit" aria-label="{% translate "Play" %} {{ m.title }} {{ m.key }}">{% translate "Play" %} {% if m.key != 'unlimited' %}{{ m.key }}{% endif %}</button>
           </form>
         </div>
       </article>
@@ -73,9 +74,9 @@
 
 <section class="section alt" aria-labelledby="about">
   <div class="wrap about">
-    <h2 class="section-title" id="about">About Chessly</h2>
-    <p>Chessly is a small, quiet place to play chess with someone you know. There is no matchmaking and no feed: you make a game, send the link, and play.</p>
-    <p>The server checks every move against the full rules, including castling, en passant, promotion and draws by repetition. If your connection drops, the page reconnects and puts you back where you were.</p>
+    <h2 class="section-title" id="about">{% translate "About Chessly" %}</h2>
+    <p>{% translate "Chessly is a small, quiet place to play chess with someone you know. There is no matchmaking and no feed: you make a game, send the link, and play." %}</p>
+    <p>{% translate "The server checks every move against the full rules, including castling, en passant, promotion and draws by repetition. If your connection drops, the page reconnects and puts you back where you were." %}</p>
   </div>
 </section>
 {% endblock %}

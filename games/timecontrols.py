@@ -1,6 +1,11 @@
 """Time-control presets. `5+3` means 5 minutes per player plus 3 seconds per move."""
 from dataclasses import dataclass
 
+from django.utils.translation import gettext_lazy as _
+
+CATEGORY_LABELS = {"bullet": _("Bullet"), "blitz": _("Blitz"), "rapid": _("Rapid"),
+                   "classical": _("Classical"), "unlimited": _("No clock")}
+
 
 @dataclass(frozen=True)
 class TimeControl:
@@ -22,6 +27,10 @@ class TimeControl:
         if estimate < 1500:
             return "rapid"
         return "classical"
+
+    @property
+    def category_label(self):
+        return CATEGORY_LABELS[self.category]
 
 
 PRESETS = [

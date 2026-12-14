@@ -6,6 +6,10 @@ import {showGameOverBanner} from "/static/js/effects.js"
 import {Board2D} from "/static/js/board2d.js"
 
 const ids = JSON.parse(document.getElementById("game-ids").textContent)
+const T = JSON.parse(document.getElementById("js-strings").textContent)
+/** Translated string `key`, with {name} placeholders filled from `vars`. */
+const reason = (s) => T["term_" + s.termination] || s.termination_label
+const t = (key, vars = {}) => (T[key] || key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "")
 const seat = ids.seat // "white" | "black"
 const $ = (id) => document.getElementById(id)
 
@@ -39,7 +43,7 @@ async function createBoard(wanted) {
     board = made || new Board2D(holder, {orientation})
     window.chessBoard = board // handy for debugging and browser tests
     applyLook()
-    $("view-btn").textContent = mode === "3d" ? "2D board" : "3D board"
+    $("view-btn").textContent = mode === "3d" ? t("board_2d") : t("board_3d")
     $("reset-view-btn").hidden = mode !== "3d"
     try { localStorage.setItem("chess.boardMode", mode) } catch {}
     if (state) render(state, false)
@@ -57,7 +61,7 @@ function connect() {
         setConn("offline")
         board && board.disableInput()
         if (e.code === 4403 || e.code === 4404) {
-            setStatus("You do not have access to this game.")
+            setStatus(t("no_access"))
             return
         }
         const delay = Math.min(10000, 500 * 2 ** retry++)
@@ -93,7 +97,7 @@ function handle(msg) {
             setLook(msg)
             break
         case "game_cancelled":
-            setStatus("The creator cancelled this room.")
+            setStatus(t("cancelled"))
             board.disableInput()
             break
         case "player_connected":
@@ -103,12 +107,12 @@ function handle(msg) {
                 const online = msg.type !== "player_disconnected"
                 opponentOnline = online
                 if (state) renderPlayers(state)
-                if (!online && state && state.status === "active") flash("Your opponent lost connection. They can rejoin with the same link.")
+                if (!online && state && state.status === "active") flash(t("opponent_dropped"))
             }
             break
         case "error":
             pendingMove = false
-            flash(msg.message)
+            flash(T["err_" + msg.code] || msg.message)
             if (state) render(state, false) // roll back any optimistic piece move
             break
     }
@@ -135,7 +139,7 @@ function applyLook() {
 
 document.querySelectorAll('#look-card input[type="radio"]').forEach((input) => {
     input.addEventListener("change", () => {
-        if (!send({type: "set_style", [input.name]: input.value})) flash("Not connected. Try again in a moment.")
+        if (!send({type: "set_style", [input.name]: input.value})) flash(t("not_connected"))
     })
 })
 
@@ -176,11 +180,11 @@ function renderPlayers(s) {
         const bar = playerBar(color)
         const p = s[color]
         bar.dataset.color = color
-        bar.querySelector(".name").textContent = p ? p.name : "Waiting for opponent"
+        bar.querySelector(".name").textContent = p ? p.name : t("waiting_opponent")
         bar.classList.toggle("to-move", s.status === "active" && s.turn === color)
         let presence = ""
-        if (color === seat) presence = "You"
-        else if (p) presence = opponentOnline ? "Online" : "Offline"
+        if (color === seat) presence = t("you")
+        else if (p) presence = opponentOnline ? t("online") : t("offline")
         bar.querySelector(".presence").textContent = presence
     }
 }
@@ -200,24 +204,23 @@ function renderMoves(moves) {
 
 function renderStatus(s) {
     let text
-    if (s.status === "waiting") text = "Waiting for your friend to join…"
+    if (s.status === "waiting") text = t("waiting_friend")
     else if (s.status === "active") {
         const mine = s.turn === seat
-        text = mine ? "Your move." : "Opponent's move."
-        if (s.in_check) text = mine ? "Check! Your move." : "Check. Opponent's move."
+        text = mine ? t("your_move") : t("their_move")
+        if (s.in_check) text = mine ? t("check_your_move") : t("check_their_move")
     } else if (s.status === "completed") {
-        text = `Game over: ${s.result} (${s.termination_label})`
+        text = t("game_over_status", {result: s.result, reason: reason(s)})
         $("gameover-card").hidden = false
         $("gameover-text").textContent = describeResult(s)
-    } else text = `This game is ${s.status}.`
+    } else text = t("game_is", {status: t("status_" + s.status)})
     setStatus(text)
 }
 
 function describeResult(s) {
-    if (s.result === "1/2-1/2") return `Draw. ${s.termination_label}.`
+    if (s.result === "1/2-1/2") return t("draw_reason", {reason: reason(s)})
     const winner = s.result === "1-0" ? "white" : "black"
-    const who = winner === seat ? "You won" : "You lost"
-    return `${who} (${s.result}). ${s.termination_label}.`
+    return t(winner === seat ? "you_won_result" : "you_lost_result", {result: s.result, reason: reason(s)})
 }
 
 function wasCapture(previous, move) {
@@ -231,25 +234,26 @@ function wasCapture(previous, move) {
 }
 
 const ENDING_WORDS = {
-    checkmate: "Checkmate", resignation: "Resigned", stalemate: "Stalemate",
-    insufficient_material: "Draw", seventyfive_moves: "Draw", fivefold_repetition: "Draw",
-    threefold_claim: "Draw", fifty_moves_claim: "Draw", agreement: "Draw",
-    timeout: "Time", timeout_vs_insufficient: "Draw",
+    checkmate: "word_checkmate", resignation: "word_resigned", stalemate: "word_stalemate",
+    insufficient_material: "word_draw", seventyfive_moves: "word_draw", fivefold_repetition: "word_draw",
+    threefold_claim: "word_draw", fifty_moves_claim: "word_draw", agreement: "word_draw",
+    timeout: "word_time", timeout_vs_insufficient: "word_draw",
 }
 
 function showBanner(s) {
     const score = s.result.replace("1/2", "½").replace("-", "–").replace("1/2", "½")
-    let kind = "draw", text = "Draw."
+    let kind = "draw", text = t("draw")
     if (s.result !== "1/2-1/2") {
         const winner = s.result === "1-0" ? "white" : "black"
         kind = winner === seat ? "win" : "loss"
-        if (s.termination === "resignation") text = kind === "win" ? "Your opponent resigned. You win." : "You resigned."
-        else text = kind === "win" ? "You win." : "You lose."
+        if (s.termination === "resignation") text = kind === "win" ? t("opp_resigned") : t("you_resigned")
+        else text = kind === "win" ? t("you_win") : t("you_lose")
     }
     showGameOverBanner({
         kind, score, text,
-        word: ENDING_WORDS[s.termination] || "Game over",
-        detail: s.termination_label,
+        word: t(ENDING_WORDS[s.termination] || "word_game_over"),
+        labels: {win: t("label_won"), loss: t("label_over"), draw: t("label_drawn"), view: t("view_board"), again: t("new_game")},
+        detail: reason(s),
         newGameUrl: "/",
     })
 }
@@ -260,7 +264,7 @@ function setConn(kind) {
     const el = $("conn")
     el.dataset.state = kind
     el.querySelector(".conn-text").textContent =
-        {online: "Connected", connecting: "Connecting…", offline: "Reconnecting…"}[kind]
+        {online: t("connected"), connecting: t("connecting"), offline: t("reconnecting")}[kind]
 }
 
 let flashTimer
@@ -290,7 +294,7 @@ async function onBoardMove(from, to) {
 }
 
 const PROMO_GLYPHS = {white: {q: "♕", r: "♖", b: "♗", n: "♘"}, black: {q: "♛", r: "♜", b: "♝", n: "♞"}}
-const PROMO_NAMES = {q: "Queen", r: "Rook", b: "Bishop", n: "Knight"}
+const PROMO_NAMES = {q: "queen", r: "rook", b: "bishop", n: "knight"}
 
 function choosePromotion() {
     return new Promise((resolve) => {
@@ -302,7 +306,7 @@ function choosePromotion() {
             b.type = "button"
             b.className = "promo-piece"
             b.textContent = PROMO_GLYPHS[seat][p]
-            b.setAttribute("aria-label", `Promote to ${PROMO_NAMES[p]}`)
+            b.setAttribute("aria-label", t("promote_to", {piece: t(PROMO_NAMES[p])}))
             b.addEventListener("click", () => finish(p))
             row.append(b)
         }
@@ -335,7 +339,7 @@ function submit(uci) {
     board.disableInput()
     if (!send({type: "move", uci, ply: state.ply, request_id: requestId})) {
         pendingMove = false
-        flash("Not connected. Your move was not sent.")
+        flash(t("move_not_sent"))
         render(state, false)
     }
 }
@@ -352,7 +356,7 @@ $("view-btn").addEventListener("click", () => createBoard(mode === "3d" ? "2d" :
 $("reset-view-btn").addEventListener("click", () => board.resetView())
 
 $("resign-btn").addEventListener("click", () => {
-    if (confirmInline($("resign-btn"), "Click again to resign")) send({type: "resign"})
+    if (confirmInline($("resign-btn"), t("confirm_resign"))) send({type: "resign"})
 })
 
 $("claim-btn").addEventListener("click", () => send({type: "claim_draw"}))
@@ -371,10 +375,10 @@ $("copy-btn").addEventListener("click", async () => {
     const input = $("invite-url")
     try {
         await navigator.clipboard.writeText(input.value)
-        $("copy-msg").textContent = "Link copied. Send it to your friend."
+        $("copy-msg").textContent = t("copied")
     } catch {
         input.select()
-        $("copy-msg").textContent = "Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+        $("copy-msg").textContent = t("copy_failed")
     }
 })
 

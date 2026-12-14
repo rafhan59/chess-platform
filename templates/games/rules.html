@@ -1,35 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Rules and help{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Rules and help" %}{% endblock %}
 {% block content %}
 <section class="page">
   <article class="card prose">
-    <h1>Rules and help</h1>
-    <p>Games follow the FIDE Laws of Chess. The server checks every move, so illegal moves, moves out of turn and moves that leave your king in check are refused. Castling, en passant and promotion to queen, rook, bishop or knight all work.</p>
+    <h1>{% translate "Rules and help" %}</h1>
+    <p>{% translate "Games follow the FIDE Laws of Chess. The server checks every move, so illegal moves, moves out of turn and moves that leave your king in check are refused. Castling, en passant and promotion to queen, rook, bishop or knight all work." %}</p>
 
-    <h2><span class="badge">1</span>How games end</h2>
-    <h3>Automatically</h3>
+    <h2><span class="badge">{% translate "1" context "step number" %}</span>{% translate "How games end" %}</h2>
+    <h3>{% translate "Automatically" %}</h3>
     <ul>
-      <li>Checkmate: the checkmated side loses.</li>
-      <li>Stalemate: draw.</li>
-      <li>Insufficient material: draw when neither side can possibly mate.</li>
-      <li>Fivefold repetition and the seventy-five-move rule: draw.</li>
+      <li>{% translate "Checkmate: the checkmated side loses." %}</li>
+      <li>{% translate "Stalemate: draw." %}</li>
+      <li>{% translate "Insufficient material: draw when neither side can possibly mate." %}</li>
+      <li>{% translate "Fivefold repetition and the seventy-five-move rule: draw." %}</li>
     </ul>
-    <h3>Only when the player to move claims it</h3>
+    <h3>{% translate "Only when the player to move claims it" %}</h3>
     <ul>
-      <li>Threefold repetition: when the current position has appeared three times, press Claim draw.</li>
-      <li>Fifty-move rule: after fifty moves by each side with no capture or pawn move, press Claim draw.</li>
+      <li>{% translate "Threefold repetition: when the current position has appeared three times, press Claim draw." %}</li>
+      <li>{% translate "Fifty-move rule: after fifty moves by each side with no capture or pawn move, press Claim draw." %}</li>
     </ul>
-    <h3>By the players</h3>
-    <ul><li>Resign: you lose straight away.</li><li>Draw offers: coming soon.</li></ul>
+    <h3>{% translate "By the players" %}</h3>
+    <ul><li>{% translate "Resign: you lose straight away." %}</li><li>{% translate "Draw offers: coming soon." %}</li></ul>
 
-    <h2><span class="badge">2</span>Time controls</h2>
-    <p><code>5+3</code> means five minutes each, plus three seconds added after every move you make. Clocks are shown as a label for now; running clocks and loss on time are coming next.</p>
+    <h2><span class="badge">{% translate "2" context "step number" %}</span>{% translate "Time controls" %}</h2>
+    <p>{% blocktranslate %}<code>5+3</code> means five minutes each, plus three seconds added after every move you make. Clocks are shown as a label for now; running clocks and loss on time are coming next.{% endblocktranslate %}</p>
 
-    <h2><span class="badge">3</span>Invitations and connections</h2>
-    <p>The invitation link is the only way into a private game. The first person to open it and press Join takes the free seat; after that the link only lets the two players back in. If your connection drops, the page reconnects by itself and restores the game. A dropped connection never counts as resigning.</p>
+    <h2><span class="badge">{% translate "3" context "step number" %}</span>{% translate "Invitations and connections" %}</h2>
+    <p>{% translate "The invitation link is the only way into a private game. The first person to open it and press Join takes the free seat; after that the link only lets the two players back in. If your connection drops, the page reconnects by itself and restores the game. A dropped connection never counts as resigning." %}</p>
 
-    <h2><span class="badge">4</span>The board</h2>
-    <p>Tap a piece, then tap one of the marked squares. In 3D you can drag to turn the camera and pinch or scroll to zoom; Reset camera brings it back. Switch to the flat 2D board at any time.</p>
+    <h2><span class="badge">{% translate "4" context "step number" %}</span>{% translate "The board" %}</h2>
+    <p>{% translate "Tap a piece, then tap one of the marked squares. In 3D you can drag to turn the camera and pinch or scroll to zoom; Reset camera brings it back. Switch to the flat 2D board at any time." %}</p>
+    <p>{% translate "Whoever created the game can change the piece set (wood, glass, marble or metal) and the board design from the game page. Both players see the change straight away." %}</p>
+
+    <h2><span class="badge">{% translate "5" context "step number" %}</span>{% translate "Language" %}</h2>
+    <p>{% translate "Use the language button at the top of the page to switch between English and Bangla." %}</p>
   </article>
   {% include "includes/ad_slot.html" with slot=ads.slots.page kind="banner" %}
 </section>

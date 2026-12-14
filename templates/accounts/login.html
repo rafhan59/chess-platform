@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Sign in{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
 {% block content %}
 <section class="page narrow">
   <div class="card">
-    <h1>Sign in</h1>
+    <h1>{% translate "Sign in" %}</h1>
     <form method="post">{% csrf_token %}
       {{ form.non_field_errors }}
       {% for f in form %}<label class="field"><span>{{ f.label }}</span>{{ f }}{{ f.errors }}</label>{% endfor %}
-      <button class="primary big" type="submit">Sign in</button>
+      <button class="primary big" type="submit">{% translate "Sign in" %}</button>
     </form>
-    <p class="small center" style="margin:1.2rem 0 0">No account? <a href="{% url 'accounts:signup' %}">Create one</a>. You can also play as a guest.</p>
+    <p class="small center" style="margin:1.2rem 0 0">{% url 'accounts:signup' as signup_url %}{% blocktranslate %}No account? <a href="{{ signup_url }}">Create one</a>. You can also play as a guest.{% endblocktranslate %}</p>
   </div>
 </section>
 {% endblock %}

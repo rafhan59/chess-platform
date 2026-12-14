@@ -1,11 +1,11 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static i18n %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="same-origin">
   <title>{% block title %}Chessly{% endblock %} — Chessly</title>
-  <meta name="description" content="Play chess with a friend in your browser. Create a game, send the link, play live.">
+  <meta name="description" content="{% translate "Play chess with a friend in your browser. Create a game, send the link, play live." %}">
   <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
   <link rel="preload" href="{% static 'fonts/montserrat-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <script>
@@ -23,7 +23,7 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="logo" href="{% url 'home' %}" aria-label="Chessly home"><svg class="logo-mark" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6cc765"/><path fill="#fff" d="M19 50h27c1.2-11.6-.4-24.4-6.6-32.4L38 10.5l-5 4.8C25.6 15.6 19.2 20.3 15.3 27L12.4 33c-.4 2.6 1.6 4.6 4.6 3.8l7.4-2.7c2.4-.6 4.4.4 4.6 2.4C24.6 40.2 19.6 44 19 50Z"/><rect x="16" y="49" width="33" height="6" rx="3" fill="#fff"/><circle cx="27.5" cy="22.5" r="2" fill="#6cc765"/></svg>
+      <a class="logo" href="{% url 'home' %}" aria-label="{% translate "Chessly home" %}"><svg class="logo-mark" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6cc765"/><path fill="#fff" d="M19 50h27c1.2-11.6-.4-24.4-6.6-32.4L38 10.5l-5 4.8C25.6 15.6 19.2 20.3 15.3 27L12.4 33c-.4 2.6 1.6 4.6 4.6 3.8l7.4-2.7c2.4-.6 4.4.4 4.6 2.4C24.6 40.2 19.6 44 19 50Z"/><rect x="16" y="49" width="33" height="6" rx="3" fill="#fff"/><circle cx="27.5" cy="22.5" r="2" fill="#6cc765"/></svg>
 Chessly</a>
       <nav aria-label="Main">
         {% if user.is_authenticated %}
@@ -31,18 +31,23 @@ Chessly</a>
         {% elif current_player %}
           <span class="who hide-sm">{{ current_player.display_name }}</span>
         {% endif %}
-        <a class="icon-btn" href="{% url 'rules' %}" aria-label="Rules and help" title="Rules and help">
+        <a class="icon-btn" href="{% url 'rules' %}" aria-label="{% translate "Rules and help" %}" title="{% translate "Rules and help" %}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 4"/><path d="M12 17.4h.01"/></svg>
         </a>
-        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch light or dark theme" title="Light or dark">
+        <form method="post" action="{% url 'set_language' %}" class="inline lang-form">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% if LANG == "bn" %}<button class="icon-btn lang-btn" type="submit" name="language" value="en" lang="en" title="Switch to English">EN</button>
+          {% else %}<button class="icon-btn lang-btn" type="submit" name="language" value="bn" lang="bn" title="বাংলায় দেখুন">বাংলা</button>{% endif %}
+        </form>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="{% translate "Switch light or dark theme" %}" title="{% translate "Light or dark" %}">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.2 2.4a9.8 9.8 0 1 0 11.4 11.4A8.2 8.2 0 0 1 10.2 2.4Z"/></svg>
         </button>
         {% if user.is_authenticated %}
-          <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="icon-btn" type="submit">Sign out</button></form>
+          <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="icon-btn" type="submit">{% translate "Sign out" %}</button></form>
         {% else %}
-          <a class="icon-btn" href="{% url 'accounts:login' %}" aria-label="Sign in">
+          <a class="icon-btn" href="{% url 'accounts:login' %}" aria-label="{% translate "Sign in" %}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-            <span class="hide-sm">Sign in</span>
+            <span class="hide-sm">{% translate "Sign in" %}</span>
           </a>
         {% endif %}
       </nav>
@@ -54,8 +59,8 @@ Chessly</a>
   </main>
   <footer class="footer">
     <div class="wrap">
-      <span>Chessly · chess with a friend, right in the browser.</span>
-      <span><a href="{% url 'rules' %}">Rules &amp; help</a></span>
+      <span>{% translate "Chessly · chess with a friend, right in the browser." %}</span>
+      <span><a href="{% url 'rules' %}">{% translate "Rules &amp; help" %}</a></span>
     </div>
   </footer>
   <script>

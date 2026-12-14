@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}Game{% endblock %}
+{% load static i18n %}
+{% block title %}{% translate "Game" %}{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{% static 'vendor/cm-chessboard/assets/chessboard.css' %}">
 <link rel="stylesheet" href="{% static 'vendor/cm-chessboard/assets/extensions/markers/markers.css' %}">
@@ -8,81 +8,81 @@
 {% endblock %}
 {% block content %}
 <div class="game-layout">
-  <section class="board-col" aria-label="Board">
+  <section class="board-col" aria-label="{% translate "Board" %}">
     <div class="player-bar" id="top-player"><span class="swatch"></span><span class="name">…</span><span class="presence"></span><span class="clock"></span></div>
     <div class="board-wrap">
-      <div id="board" class="board" role="application" aria-label="Chessboard. Tap a piece, then tap a marked square."></div>
-      <div id="promotion" class="promotion" role="dialog" aria-modal="true" aria-label="Choose a piece for promotion" hidden>
-        <p>Promote to</p>
+      <div id="board" class="board" role="application" aria-label="{% translate "Chessboard. Tap a piece, then tap a marked square." %}"></div>
+      <div id="promotion" class="promotion" role="dialog" aria-modal="true" aria-label="{% translate "Choose a piece for promotion" %}" hidden>
+        <p>{% translate "Promote to" %}</p>
         <div class="promo-row"></div>
-        <button type="button" class="promo-cancel">Cancel</button>
+        <button type="button" class="promo-cancel">{% translate "Cancel" %}</button>
       </div>
     </div>
     <div class="player-bar" id="bottom-player"><span class="swatch"></span><span class="name">…</span><span class="presence"></span><span class="clock"></span></div>
-    <p class="small board-hint">Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or pinch to zoom.</p>
+    <p class="small board-hint">{% translate "Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or pinch to zoom." %}</p>
   </section>
 
   <aside class="side">
     <div class="card block">
-      <h2>Status</h2>
-      <p id="status" class="status" aria-live="polite">Loading game…</p>
+      <h2>{% translate "Status" %}</h2>
+      <p id="status" class="status" aria-live="polite">{% translate "Loading game…" %}</p>
       <div class="meta">
-        <span class="conn" id="conn" role="status"><span class="conn-dot"></span><span class="conn-text">Connecting…</span></span>
-        <span class="tag">{% if game.base_seconds %}{{ game.time_control }}{% else %}No clock{% endif %}</span>
+        <span class="conn" id="conn" role="status"><span class="conn-dot"></span><span class="conn-text">{% translate "Connecting…" %}</span></span>
+        <span class="tag">{% if game.base_seconds %}{{ game.time_control }}{% else %}{% translate "No clock" %}{% endif %}</span>
       </div>
     </div>
 
     <div class="card block" id="invite-card" hidden>
-      <h2>Invite</h2>
-      <p>Send this link to your opponent. The game starts when they join.</p>
+      <h2>{% translate "Invite" %}</h2>
+      <p>{% translate "Send this link to your opponent. The game starts when they join." %}</p>
       <div class="copy-row">
-        <input id="invite-url" type="text" readonly value="{{ invite_url }}" aria-label="Invitation link">
-        <button id="copy-btn" class="primary" type="button">Copy</button>
+        <input id="invite-url" type="text" readonly value="{{ invite_url }}" aria-label="{% translate "Invitation link" %}">
+        <button id="copy-btn" class="primary" type="button">{% translate "Copy" %}</button>
       </div>
       <p id="copy-msg" class="small" aria-live="polite"></p>
       {% if is_creator %}
       <form method="post" action="{% url 'games:cancel' token %}">{% csrf_token %}
-        <button class="danger" type="submit">Cancel room</button>
+        <button class="danger" type="submit">{% translate "Cancel room" %}</button>
       </form>
       {% endif %}
     </div>
 
     <div class="card block" id="gameover-card" hidden>
-      <h2>Result</h2>
+      <h2>{% translate "Result" %}</h2>
       <p id="gameover-text" class="status"></p>
-      <a class="button primary" href="{% url 'home' %}">New game</a>
+      <a class="button primary" href="{% url 'home' %}">{% translate "New game" %}</a>
     </div>
 
     <div class="card block">
-      <h2>Moves</h2>
+      <h2>{% translate "Moves" %}</h2>
       <ol id="moves" class="moves"></ol>
     </div>
 
     {% if is_creator %}
     <div class="card block look" id="look-card">
-      <h2>Board look</h2>
+      <h2>{% translate "Board look" %}</h2>
       <fieldset>
-        <legend class="legend">Pieces</legend>
+        <legend class="legend">{% translate "Pieces" %}</legend>
         <div class="keys four">
           {% for value, text in piece_sets %}<label><input type="radio" name="piece_set" value="{{ value }}" {% if game.piece_set == value %}checked{% endif %}><span><i class="swatch-dot ps-{{ value }}"></i><b>{{ text }}</b></span></label>{% endfor %}
         </div>
       </fieldset>
       <fieldset>
-        <legend class="legend">Board</legend>
+        <legend class="legend">{% translate "Board" %}</legend>
         <div class="keys four">
           {% for value, text in board_styles %}<label><input type="radio" name="board_style" value="{{ value }}" {% if game.board_style == value %}checked{% endif %}><span><i class="swatch-dot bs-{{ value }}"></i><b>{{ text }}</b></span></label>{% endfor %}
         </div>
       </fieldset>
-      <p class="small">You made this game, so you pick the look. Your opponent sees it too.</p>
+      <p class="small">{% translate "You made this game, so you pick the look. Your opponent sees it too." %}</p>
     </div>
     {% endif %}
 
     <div class="card block actions">
-      <button id="flip-btn" type="button">Flip</button>
-      <button id="view-btn" type="button">2D board</button>
-      <button id="reset-view-btn" type="button" hidden>Reset camera</button>
-      <button id="claim-btn" type="button" hidden>Claim draw</button>
-      <button id="resign-btn" type="button" class="danger" disabled>Resign</button>
+      <button id="flip-btn" type="button">{% translate "Flip" %}</button>
+      <button id="view-btn" type="button">{% translate "2D board" %}</button>
+      <button id="reset-view-btn" type="button" hidden>{% translate "Reset camera" %}</button>
+      <button id="claim-btn" type="button" hidden>{% translate "Claim draw" %}</button>
+      <button id="resign-btn" type="button" class="danger" disabled>{% translate "Resign" %}</button>
     </div>
 
     {% include "includes/ad_slot.html" with slot=ads.slots.game kind="rect" %}
@@ -91,5 +91,6 @@
 {% endblock %}
 {% block scripts %}
 <script type="application/json" id="game-ids">{"gameId": "{{ game.id }}", "seat": "{{ seat }}", "isCreator": {{ is_creator|yesno:"true,false" }}, "pieceSet": "{{ game.piece_set }}", "boardStyle": "{{ game.board_style }}"}</script>
+{{ js_strings|json_script:"js-strings" }}
 <script type="module" src="{% static 'js/game.js' %}"></script>
 {% endblock %}

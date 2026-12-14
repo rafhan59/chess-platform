@@ -2,58 +2,59 @@ import uuid
 
 import chess
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.db.models import Q
 
 from accounts.models import Player
 
 
 class GameStatus(models.TextChoices):
-    WAITING = "waiting", "Waiting for opponent"
-    ACTIVE = "active", "In progress"
-    COMPLETED = "completed", "Completed"
-    CANCELLED = "cancelled", "Cancelled"
-    EXPIRED = "expired", "Expired"
+    WAITING = "waiting", _("Waiting for opponent")
+    ACTIVE = "active", _("In progress")
+    COMPLETED = "completed", _("Completed")
+    CANCELLED = "cancelled", _("Cancelled")
+    EXPIRED = "expired", _("Expired")
 
 
 class Result(models.TextChoices):
-    NONE = "", "No result"
-    WHITE_WINS = "1-0", "White wins"
-    BLACK_WINS = "0-1", "Black wins"
-    DRAW = "1/2-1/2", "Draw"
+    NONE = "", _("No result")
+    WHITE_WINS = "1-0", _("White wins")
+    BLACK_WINS = "0-1", _("Black wins")
+    DRAW = "1/2-1/2", _("Draw")
 
 
 class Termination(models.TextChoices):
-    NONE = "", "Not finished"
-    CHECKMATE = "checkmate", "Checkmate"
-    STALEMATE = "stalemate", "Stalemate"
-    INSUFFICIENT_MATERIAL = "insufficient_material", "Insufficient material"
-    SEVENTYFIVE_MOVES = "seventyfive_moves", "Seventy-five-move rule"
-    FIVEFOLD_REPETITION = "fivefold_repetition", "Fivefold repetition"
-    THREEFOLD_CLAIM = "threefold_claim", "Threefold repetition (claimed)"
-    FIFTY_MOVES_CLAIM = "fifty_moves_claim", "Fifty-move rule (claimed)"
-    AGREEMENT = "agreement", "Draw by agreement"
-    RESIGNATION = "resignation", "Resignation"
-    TIMEOUT = "timeout", "Loss on time"
-    TIMEOUT_VS_INSUFFICIENT = "timeout_vs_insufficient", "Time out, opponent cannot mate"
+    NONE = "", _("Not finished")
+    CHECKMATE = "checkmate", _("Checkmate")
+    STALEMATE = "stalemate", _("Stalemate")
+    INSUFFICIENT_MATERIAL = "insufficient_material", _("Insufficient material")
+    SEVENTYFIVE_MOVES = "seventyfive_moves", _("Seventy-five-move rule")
+    FIVEFOLD_REPETITION = "fivefold_repetition", _("Fivefold repetition")
+    THREEFOLD_CLAIM = "threefold_claim", _("Threefold repetition (claimed)")
+    FIFTY_MOVES_CLAIM = "fifty_moves_claim", _("Fifty-move rule (claimed)")
+    AGREEMENT = "agreement", _("Draw by agreement")
+    RESIGNATION = "resignation", _("Resignation")
+    TIMEOUT = "timeout", _("Loss on time")
+    TIMEOUT_VS_INSUFFICIENT = "timeout_vs_insufficient", _("Time out, opponent cannot mate")
 
 
 class Color(models.TextChoices):
-    WHITE = "white", "White"
-    BLACK = "black", "Black"
+    WHITE = "white", _("White")
+    BLACK = "black", _("Black")
 
 
 class PieceSet(models.TextChoices):
-    WOOD = "wood", "Wood"
-    GLASS = "glass", "Glass"
-    MARBLE = "marble", "Marble"
-    METAL = "metal", "Metal"
+    WOOD = "wood", _("Wood")
+    GLASS = "glass", _("Glass")
+    MARBLE = "marble", _("Marble")
+    METAL = "metal", _("Metal")
 
 
 class BoardStyle(models.TextChoices):
-    CLASSIC = "classic", "Classic oak"
-    ROSEWOOD = "rosewood", "Rosewood"
-    GLASS = "glass", "Glass"
-    MARBLE = "marble", "Marble"
+    CLASSIC = "classic", _("Classic oak")
+    ROSEWOOD = "rosewood", _("Rosewood")
+    GLASS = "glass", _("Glass")
+    MARBLE = "marble", _("Marble")
 
 
 class Game(models.Model):

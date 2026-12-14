@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _, gettext_lazy
 import os
 
 from django.contrib import messages
@@ -11,6 +12,7 @@ from accounts.identity import get_player
 from . import ratelimit, services, timecontrols
 from .broadcast import send_on_commit
 from .forms import CreateGameForm, JoinGameForm
+from .jsstrings import js_strings
 from .models import BoardStyle, GameStatus, PieceSet
 
 
@@ -21,11 +23,11 @@ def home(request):
 # Quick-start cards on the home page. `cells` draws a tiny 4x4 picture per speed:
 # "on" squares are the board, "hot" ones mark the speed's colour.
 QUICK_MODES = [
-    {"slug": "bullet", "title": "Bullet", "key": "1+0", "blurb": "One minute each. Pure instinct."},
-    {"slug": "blitz", "title": "Blitz", "key": "3+2", "blurb": "Three minutes, two seconds a move."},
-    {"slug": "rapid", "title": "Rapid", "key": "10+0", "blurb": "Ten minutes. Time to think."},
-    {"slug": "classical", "title": "Classical", "key": "30+0", "blurb": "Half an hour each. Slow and deep."},
-    {"slug": "unlimited", "title": "No clock", "key": "unlimited", "blurb": "Take as long as you like."},
+    {"slug": "bullet", "title": gettext_lazy("Bullet"), "key": "1+0", "blurb": gettext_lazy("One minute each. Pure instinct.")},
+    {"slug": "blitz", "title": gettext_lazy("Blitz"), "key": "3+2", "blurb": gettext_lazy("Three minutes, two seconds a move.")},
+    {"slug": "rapid", "title": gettext_lazy("Rapid"), "key": "10+0", "blurb": gettext_lazy("Ten minutes. Time to think.")},
+    {"slug": "classical", "title": gettext_lazy("Classical"), "key": "30+0", "blurb": gettext_lazy("Half an hour each. Slow and deep.")},
+    {"slug": "unlimited", "title": gettext_lazy("No clock"), "key": "unlimited", "blurb": gettext_lazy("Take as long as you like.")},
 ]
 _PATTERNS = {
     "bullet": "1000 0100 0010 0001",
@@ -69,7 +71,7 @@ def create_game(request):
         return render(request, "games/home.html", _home_context(form), status=400)
     player = get_player(request)
     if not ratelimit.hit("create_game", ratelimit.client_key(request, player)):
-        messages.error(request, "You are creating games too quickly. Please wait a minute.")
+        messages.error(request, _("You are creating games too quickly. Please wait a minute."))
         return redirect("home")
     _maybe_rename(player, form.cleaned_data["display_name"])
     game, raw_token = services.create_game(
@@ -89,7 +91,7 @@ def room(request, token):
     game = services.find_game_by_token(token)
     if game is None:
         return render(request, "games/unavailable.html",
-                      {"reason": "This invitation link is not valid."}, status=404)
+                      {"reason": _("This invitation link is not valid.")}, status=404)
     player = get_player(request, create=False)
     seat = game.color_of(player)
     invite_url = request.build_absolute_uri(reverse("games:room", kwargs={"token": token}))
@@ -97,21 +99,22 @@ def room(request, token):
     if seat is not None:
         if game.status in (GameStatus.CANCELLED, GameStatus.EXPIRED):
             return render(request, "games/unavailable.html",
-                          {"reason": f"This room was {game.get_status_display().lower()}."})
+                          {"reason": _("This room was {status}.").format(status=game.get_status_display().lower())})
         return render(request, "games/game.html", {
             "game": game, "seat": seat, "invite_url": invite_url, "token": token,
             "is_creator": game.creator_id == player.id,
             "piece_sets": PieceSet.choices, "board_styles": BoardStyle.choices,
+            "js_strings": js_strings(),
         })
 
     if game.status == GameStatus.WAITING:
         return render(request, "games/join.html", {"game": game, "form": JoinGameForm(), "token": token})
 
     reasons = {
-        GameStatus.ACTIVE: "Both seats in this game are taken. Spectating is not available.",
-        GameStatus.COMPLETED: "This game has finished.",
-        GameStatus.CANCELLED: "The creator cancelled this room.",
-        GameStatus.EXPIRED: "This invitation has expired.",
+        GameStatus.ACTIVE: _("Both seats in this game are taken. Spectating is not available."),
+        GameStatus.COMPLETED: _("This game has finished."),
+        GameStatus.CANCELLED: _("The creator cancelled this room."),
+        GameStatus.EXPIRED: _("This invitation has expired."),
     }
     return render(request, "games/unavailable.html", {"reason": reasons[game.status]}, status=403)
 
@@ -121,7 +124,7 @@ def join(request, token):
     game = _get_game_or_404(token)
     player = get_player(request)
     if not ratelimit.hit("join_game", ratelimit.client_key(request, player)):
-        messages.error(request, "Too many join attempts. Please wait a minute.")
+        messages.error(request, _("Too many join attempts. Please wait a minute."))
         return redirect("games:room", token=token)
     form = JoinGameForm(request.POST)
     if form.is_valid():
@@ -147,5 +150,5 @@ def cancel(request, token):
         messages.error(request, exc.message)
         return redirect("games:room", token=token)
     send_on_commit(game.id, "game_cancelled", {})
-    messages.info(request, "The room was cancelled.")
+    messages.info(request, _("The room was cancelled."))
     return redirect("home")

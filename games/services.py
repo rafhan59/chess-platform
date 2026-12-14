@@ -3,6 +3,7 @@ not touch models directly. Every state change runs in a transaction that locks t
 game row (SELECT ... FOR UPDATE on PostgreSQL) so two requests cannot both act on the
 same position or seat.
 """
+from django.utils.translation import gettext as _
 import random
 from dataclasses import dataclass
 from datetime import timedelta
@@ -37,9 +38,9 @@ class MoveResult:
 def create_game(creator, time_control_key=timecontrols.DEFAULT_KEY, color="random"):
     tc = timecontrols.get(time_control_key)
     if tc is None:
-        raise GameError("bad_time_control", "Unknown time control.")
+        raise GameError("bad_time_control", _("Unknown time control."))
     if color not in ("white", "black", "random"):
-        raise GameError("bad_color", "Choose white, black or random.")
+        raise GameError("bad_color", _("Choose white, black or random."))
     if color == "random":
         color = random.choice(["white", "black"])
 
@@ -96,15 +97,15 @@ def join_game(game_id, player):
             game.status = GameStatus.EXPIRED
             game.save(update_fields=["status"])
             GameEvent.objects.create(game=game, type=GameEvent.Type.EXPIRED)
-            raise GameError("expired", "This invitation has expired.")
+            raise GameError("expired", _("This invitation has expired."))
         if game.status != GameStatus.WAITING:
-            raise GameError("unavailable", "This game is not open for new players.")
+            raise GameError("unavailable", _("This game is not open for new players."))
         if game.white_id is None:
             game.white, seat = player, Color.WHITE
         elif game.black_id is None:
             game.black, seat = player, Color.BLACK
         else:  # should not happen while WAITING, but never take an occupied seat
-            raise GameError("full", "Both seats are already taken.")
+            raise GameError("full", _("Both seats are already taken."))
 
         now = timezone.now()
         game.status = GameStatus.ACTIVE
@@ -120,11 +121,11 @@ def cancel_game(game_id, player):
     with transaction.atomic():
         game = Game.objects.select_for_update().get(pk=game_id)
         if game.creator_id != player.id:
-            raise GameError("forbidden", "Only the creator can cancel this room.")
+            raise GameError("forbidden", _("Only the creator can cancel this room."))
         if game.status == GameStatus.CANCELLED:
             return game
         if game.status != GameStatus.WAITING:
-            raise GameError("not_waiting", "Only a waiting room can be cancelled.")
+            raise GameError("not_waiting", _("Only a waiting room can be cancelled."))
         game.status = GameStatus.CANCELLED
         game.save(update_fields=["status"])
         GameEvent.objects.create(game=game, type=GameEvent.Type.CANCELLED, actor=player)
@@ -162,21 +163,21 @@ def make_move(game_id, player, uci, expected_ply, request_id=""):
         game = Game.objects.select_for_update().get(pk=game_id)
         color = game.color_of(player)
         if color is None:
-            raise GameError("not_a_player", "You are not playing in this game.")
+            raise GameError("not_a_player", _("You are not playing in this game."))
 
         if request_id:
             existing = game.moves.filter(request_id=request_id).first()
             if existing is not None:
                 if existing.player_id != player.id:
-                    raise GameError("bad_request", "Invalid request id.")
+                    raise GameError("bad_request", _("Invalid request id."))
                 return MoveResult(game, existing, duplicate=True)
 
         if game.status != GameStatus.ACTIVE:
-            raise GameError("not_active", "This game is not in progress.")
+            raise GameError("not_active", _("This game is not in progress."))
         if not isinstance(expected_ply, int) or expected_ply != game.ply:
-            raise GameError("stale", "Your board was out of date. It has been refreshed.")
+            raise GameError("stale", _("Your board was out of date. It has been refreshed."))
         if color != game.turn:
-            raise GameError("not_your_turn", "It is not your turn.")
+            raise GameError("not_your_turn", _("It is not your turn."))
 
         board = _board_for(game)
         try:
@@ -197,7 +198,7 @@ def make_move(game_id, player, uci, expected_ply, request_id=""):
                 )
         except IntegrityError:
             # Unique (game, ply) guards against any path that skipped the row lock.
-            raise GameError("stale", "Another move was committed first.") from None
+            raise GameError("stale", _("Another move was committed first.")) from None
         game.save(update_fields=["ply", "fen"])
 
         outcome = rules.automatic_outcome(board)
@@ -211,11 +212,11 @@ def resign(game_id, player):
         game = Game.objects.select_for_update().get(pk=game_id)
         color = game.color_of(player)
         if color is None:
-            raise GameError("not_a_player", "You are not playing in this game.")
+            raise GameError("not_a_player", _("You are not playing in this game."))
         if game.status == GameStatus.COMPLETED and game.termination == Termination.RESIGNATION:
             return game  # duplicate resignation: no change
         if game.status != GameStatus.ACTIVE:
-            raise GameError("not_active", "This game is not in progress.")
+            raise GameError("not_active", _("This game is not in progress."))
         result = "0-1" if color == Color.WHITE else "1-0"
         GameEvent.objects.create(game=game, type=GameEvent.Type.RESIGNED, actor=player)
         _finish(game, rules.Outcome(result, Termination.RESIGNATION), actor=player)
@@ -228,14 +229,14 @@ def claim_draw(game_id, player):
         game = Game.objects.select_for_update().get(pk=game_id)
         color = game.color_of(player)
         if color is None:
-            raise GameError("not_a_player", "You are not playing in this game.")
+            raise GameError("not_a_player", _("You are not playing in this game."))
         if game.status != GameStatus.ACTIVE:
-            raise GameError("not_active", "This game is not in progress.")
+            raise GameError("not_active", _("This game is not in progress."))
         if color != game.turn:
-            raise GameError("not_your_turn", "Only the player to move can claim a draw.")
+            raise GameError("not_your_turn", _("Only the player to move can claim a draw."))
         termination = rules.claimable_draw(_board_for(game))
         if termination is None:
-            raise GameError("no_claim", "There is no valid draw claim in this position.")
+            raise GameError("no_claim", _("There is no valid draw claim in this position."))
         GameEvent.objects.create(game=game, type=GameEvent.Type.DRAW_CLAIMED, actor=player,
                                  data={"termination": termination})
         _finish(game, rules.Outcome("1/2-1/2", termination), actor=player)
@@ -282,13 +283,13 @@ def set_style(game_id, player, piece_set=None, board_style=None):
     """Change the board's look. Only the player who created the game may do this."""
     from .models import BoardStyle, PieceSet
     if piece_set is not None and piece_set not in PieceSet.values:
-        raise GameError("bad_request", "Unknown piece set.")
+        raise GameError("bad_request", _("Unknown piece set."))
     if board_style is not None and board_style not in BoardStyle.values:
-        raise GameError("bad_request", "Unknown board style.")
+        raise GameError("bad_request", _("Unknown board style."))
     with transaction.atomic():
         game = Game.objects.select_for_update().get(pk=game_id)
         if game.creator_id != player.id:
-            raise GameError("not_creator", "Only the player who created this game can change its look.")
+            raise GameError("not_creator", _("Only the player who created this game can change its look."))
         fields = []
         if piece_set is not None:
             game.piece_set = piece_set
