@@ -58,6 +58,25 @@
       <ol id="moves" class="moves"></ol>
     </div>
 
+    {% if is_creator %}
+    <div class="card block look" id="look-card">
+      <h2>Board look</h2>
+      <fieldset>
+        <legend class="legend">Pieces</legend>
+        <div class="keys four">
+          {% for value, text in piece_sets %}<label><input type="radio" name="piece_set" value="{{ value }}" {% if game.piece_set == value %}checked{% endif %}><span><i class="swatch-dot ps-{{ value }}"></i><b>{{ text }}</b></span></label>{% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="legend">Board</legend>
+        <div class="keys four">
+          {% for value, text in board_styles %}<label><input type="radio" name="board_style" value="{{ value }}" {% if game.board_style == value %}checked{% endif %}><span><i class="swatch-dot bs-{{ value }}"></i><b>{{ text }}</b></span></label>{% endfor %}
+        </div>
+      </fieldset>
+      <p class="small">You made this game, so you pick the look. Your opponent sees it too.</p>
+    </div>
+    {% endif %}
+
     <div class="card block actions">
       <button id="flip-btn" type="button">Flip</button>
       <button id="view-btn" type="button">2D board</button>
@@ -71,6 +90,6 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script type="application/json" id="game-ids">{"gameId": "{{ game.id }}", "seat": "{{ seat }}"}</script>
+<script type="application/json" id="game-ids">{"gameId": "{{ game.id }}", "seat": "{{ seat }}", "isCreator": {{ is_creator|yesno:"true,false" }}, "pieceSet": "{{ game.piece_set }}", "boardStyle": "{{ game.board_style }}"}</script>
 <script type="module" src="{% static 'js/game.js' %}"></script>
 {% endblock %}

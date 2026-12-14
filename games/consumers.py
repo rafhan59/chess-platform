@@ -93,6 +93,11 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
             await self._run(self._resign)
         elif kind == "claim_draw":
             await self._run(self._claim_draw)
+        elif kind == "set_style":
+            piece_set, board_style = content.get("piece_set"), content.get("board_style")
+            if not all(v is None or isinstance(v, str) for v in (piece_set, board_style)):
+                return await self.send_error("bad_request", "Style values must be strings.")
+            await self._run(self._set_style, piece_set, board_style)
         elif kind == "sync":
             await self.send_state("game_state")
         else:
@@ -126,6 +131,13 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
     async def _claim_draw(self):
         await database_sync_to_async(services.claim_draw)(self.game_id, self.player)
         await self._broadcast_state("game_over")
+
+    async def _set_style(self, piece_set, board_style):
+        game = await database_sync_to_async(services.set_style)(
+            self.game_id, self.player, piece_set, board_style)
+        await self.channel_layer.group_send(self.group, {
+            "type": "game.event", "event": "style_changed",
+            "payload": {"piece_set": game.piece_set, "board_style": game.board_style}})
 
     # ---- outbound
 

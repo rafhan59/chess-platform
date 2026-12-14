@@ -71,6 +71,92 @@ function woodTexture(base, dark, size = 512, rings = 40) {
     return tex
 }
 
+function marbleTexture(base, vein, size = 256, veins = 9) {
+    const c = document.createElement("canvas")
+    c.width = c.height = size
+    const g = c.getContext("2d")
+    g.fillStyle = base
+    g.fillRect(0, 0, size, size)
+    g.strokeStyle = vein
+    for (let i = 0; i < veins; i++) {
+        g.globalAlpha = 0.12 + Math.random() * 0.28
+        g.lineWidth = 0.6 + Math.random() * 2.2
+        g.beginPath()
+        let x = Math.random() * size, y = -10
+        g.moveTo(x, y)
+        while (y < size + 10) {
+            x += (Math.random() - 0.45) * 34
+            y += 12 + Math.random() * 22
+            g.lineTo(x, y)
+        }
+        g.stroke()
+    }
+    g.globalAlpha = 1
+    const tex = new THREE.CanvasTexture(c)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+    return tex
+}
+
+// Piece sets: one material per colour. Black pieces are kept a step lighter than pure
+// black so their outlines still read against dark squares and against each other.
+const PIECE_SETS = {
+    wood: () => ({
+        w: new THREE.MeshPhysicalMaterial({color: 0xf2dfbd, roughness: 0.5, clearcoat: 0.25,
+            clearcoatRoughness: 0.5, map: woodTexture("#f2dfbd", "#c19d6a", 256, 18)}),
+        b: new THREE.MeshPhysicalMaterial({color: 0x5a4636, roughness: 0.42, clearcoat: 0.45,
+            clearcoatRoughness: 0.35, sheen: 0.4, sheenColor: 0x9a7a5c,
+            map: woodTexture("#4a3a2d", "#1a130e", 256, 18)}),
+    }),
+    glass: () => ({
+        w: new THREE.MeshPhysicalMaterial({color: 0xf4f8ff, roughness: 0.18, transmission: 0.92, thickness: 0.6,
+            ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.1, attenuationColor: 0xdde8f5, attenuationDistance: 1.2}),
+        b: new THREE.MeshPhysicalMaterial({color: 0x18212c, roughness: 0.18, transmission: 0.35, thickness: 0.6,
+            ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.1, attenuationColor: 0x0d141c, attenuationDistance: 0.25,
+            sheen: 0.6, sheenColor: 0x8fb4d9}),
+    }),
+    marble: () => ({
+        w: new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2,
+            map: marbleTexture("#f1efea", "#8f8b84")}),
+        b: new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2,
+            map: marbleTexture("#3a4440", "#c9d2cc")}),
+    }),
+    metal: () => ({
+        w: new THREE.MeshStandardMaterial({color: 0xe4e6ea, metalness: 1, roughness: 0.22}),
+        b: new THREE.MeshStandardMaterial({color: 0xa4703f, metalness: 1, roughness: 0.32}),
+    }),
+}
+
+// Board designs. Light squares stay a little grey or tinted so white pieces stand out.
+const BOARD_STYLES = {
+    classic: () => ({
+        light: new THREE.MeshStandardMaterial({color: 0xa7a29a, roughness: 0.6, map: woodTexture("#b3aea6", "#8c877f", 256, 22)}),
+        dark: new THREE.MeshStandardMaterial({color: 0x3a312a, roughness: 0.55, map: woodTexture("#2a231e", "#0c0a08", 256, 22)}),
+        frame: new THREE.MeshStandardMaterial({color: 0x3a322b, roughness: 0.6, map: woodTexture("#2b2520", "#0f0c0a", 512, 60)}),
+        label: "rgba(216, 189, 146, 0.9)",
+    }),
+    rosewood: () => ({
+        light: new THREE.MeshStandardMaterial({color: 0xc49a68, roughness: 0.5, map: woodTexture("#cfa673", "#a37a4b", 256, 26)}),
+        dark: new THREE.MeshStandardMaterial({color: 0x6b3822, roughness: 0.45, map: woodTexture("#6e3a22", "#3a1a0d", 256, 26)}),
+        frame: new THREE.MeshStandardMaterial({color: 0x7a4428, roughness: 0.5, map: woodTexture("#7a4428", "#3f1f10", 512, 70)}),
+        label: "rgba(245, 225, 190, 0.92)",
+    }),
+    glass: () => ({
+        light: new THREE.MeshPhysicalMaterial({color: 0x7d8ea1, roughness: 0.12, transmission: 0.35, thickness: 0.1,
+            clearcoat: 1, clearcoatRoughness: 0.05}),
+        dark: new THREE.MeshPhysicalMaterial({color: 0x1f2a36, roughness: 0.12, transmission: 0.3, thickness: 0.1,
+            clearcoat: 1, clearcoatRoughness: 0.05}),
+        frame: new THREE.MeshStandardMaterial({color: 0x2f353d, metalness: 0.85, roughness: 0.3}),
+        label: "rgba(230, 238, 248, 0.9)",
+    }),
+    marble: () => ({
+        light: new THREE.MeshPhysicalMaterial({color: 0xa29e97, roughness: 0.35, clearcoat: 0.25, map: marbleTexture("#c9c5be", "#8a867f")}),
+        dark: new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: 0.25, clearcoat: 0.7, map: marbleTexture("#2f4038", "#9fb3a8")}),
+        frame: new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: 0.3, clearcoat: 0.6, map: marbleTexture("#1f2422", "#5d6863", 512, 14)}),
+        label: "rgba(235, 232, 225, 0.9)",
+    }),
+}
+
 // ------------------------------------------------------------------ piece models
 
 function lathe(points, mat) {
@@ -97,8 +183,8 @@ function buildPiece(type, mat) {
     const g = new THREE.Group()
     switch (type) {
         case "p":
-            g.add(lathe([...BASE, [0.17, 0.25], [0.12, 0.40], [0.18, 0.44], [0.18, 0.47], [0.09, 0.50], [0, 0.50]], mat))
-            g.add(sphere(0.16, 0.62, mat))
+            g.add(lathe([...BASE, [0.16, 0.24], [0.11, 0.36], [0.17, 0.40], [0.17, 0.43], [0.08, 0.46], [0, 0.46]], mat))
+            g.add(sphere(0.145, 0.57, mat))
             break
         case "r": {
             g.add(lathe([...BASE, [0.22, 0.30], [0.19, 0.62], [0.25, 0.66], [0.26, 0.72], [0.23, 0.74],
@@ -159,7 +245,7 @@ function buildPiece(type, mat) {
 // ------------------------------------------------------------------ the board
 
 export class Board3D {
-    constructor(container, {orientation = "white"} = {}) {
+    constructor(container, {orientation = "white", look = null} = {}) {
         this.container = container
         this.orientation = orientation
         this.pieces = new Map()      // square -> Group
@@ -199,12 +285,8 @@ export class Board3D {
         this._lights()
         this._buildBoard()
         this._buildMarkers()
-        this.materials = {
-            w: new THREE.MeshPhysicalMaterial({color: 0xf2dfbd, roughness: 0.5, clearcoat: 0.25,
-                clearcoatRoughness: 0.5, map: woodTexture("#f2dfbd", "#c19d6a", 256, 18)}),
-            b: new THREE.MeshPhysicalMaterial({color: 0x3b332d, roughness: 0.45, clearcoat: 0.3,
-                clearcoatRoughness: 0.45, map: woodTexture("#2b2520", "#0b0908", 256, 18)}),
-        }
+        this.materials = PIECE_SETS.wood()
+        this.look = {piece_set: "wood", board_style: "classic"}
 
         this.raycaster = new THREE.Raycaster()
         this.pointer = new THREE.Vector2()
@@ -212,6 +294,7 @@ export class Board3D {
         this._resize()
         new ResizeObserver(() => this._resize()).observe(container)
         this.resetView()
+        if (look) this.setLook(look)
 
         renderer.setAnimationLoop(() => this._frame())
     }
@@ -256,19 +339,22 @@ export class Board3D {
         scene.add(table)
         this._applyTheme()
 
-        // wooden frame body
-        const frameTex = woodTexture("#2b2520", "#0f0c0a", 512, 60)
-        const frameMat = new THREE.MeshStandardMaterial({color: 0x3a322b, map: frameTex, roughness: 0.6})
+        // frame body
+        this.boardMats = BOARD_STYLES.classic()
+        const frameMat = this.boardMats.frame
+        this.frameMeshes = []
         const body = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.4, 9.8), frameMat)
         body.position.y = -0.22
         body.castShadow = body.receiveShadow = true
         scene.add(body)
+        this.frameMeshes.push(body)
         const ring = [[0, -4.45, 9.8, 0.9], [0, 4.45, 9.8, 0.9], [-4.45, 0, 0.9, 8], [4.45, 0, 0.9, 8]]
         for (const [x, z, w, d] of ring) {
             const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.1, d), frameMat)
             m.position.set(x, 0.03, z)
             m.castShadow = m.receiveShadow = true
             scene.add(m)
+            this.frameMeshes.push(m)
         }
         // coordinate labels drawn on a transparent plane over the frame
         this.labelCanvas = document.createElement("canvas")
@@ -286,10 +372,7 @@ export class Board3D {
         // squares
         this.squareMeshes = []
         // Light squares are a warm grey so the maple pieces stand out against them.
-        const light = new THREE.MeshStandardMaterial({color: 0xa7a29a, roughness: 0.6,
-            map: woodTexture("#b3aea6", "#8c877f", 256, 22)})
-        const dark = new THREE.MeshStandardMaterial({color: 0x3a312a, roughness: 0.55,
-            map: woodTexture("#2a231e", "#0c0a08", 256, 22)})
+        const {light, dark} = this.boardMats
         const geo = new THREE.BoxGeometry(1, 0.06, 1)
         for (let f = 0; f < 8; f++) {
             for (let r = 0; r < 8; r++) {
@@ -299,6 +382,7 @@ export class Board3D {
                 m.position.set(x, -0.03, z)
                 m.receiveShadow = true
                 m.userData.square = sq
+                m.userData.light = (f + r) % 2 !== 0
                 scene.add(m)
                 this.squareMeshes.push(m)
             }
@@ -309,8 +393,8 @@ export class Board3D {
         const g = this.labelCanvas.getContext("2d")
         const S = 1024, unit = S / 9.8
         g.clearRect(0, 0, S, S)
-        g.fillStyle = "rgba(216, 189, 146, 0.9)"
-        g.font = `500 ${Math.round(unit * 0.34)}px Archivo, "Helvetica Neue", Arial, sans-serif`
+        g.fillStyle = this.boardMats?.label || "rgba(216, 189, 146, 0.9)"
+        g.font = `700 ${Math.round(unit * 0.34)}px Montserrat, "Helvetica Neue", Arial, sans-serif`
         g.textAlign = "center"
         g.textBaseline = "middle"
         const flip = this.orientation === "black"
@@ -391,10 +475,36 @@ export class Board3D {
 
     // ---------------------------------------------------------------- camera
 
+    /** Switch piece set and/or board design: {piece_set, board_style}. */
+    setLook({piece_set, board_style} = {}) {
+        if (piece_set && PIECE_SETS[piece_set] && piece_set !== this.look.piece_set) {
+            const old = this.materials
+            this.materials = PIECE_SETS[piece_set]()
+            const apply = (root) => root.traverse((o) => {
+                const c = root.userData.color
+                if (o.isMesh && c) o.material = this.materials[c]
+            })
+            this.pieces.forEach(apply)
+            this.trayMeshes.forEach(apply)
+            Object.values(old).forEach((m) => { m.map?.dispose(); m.dispose() })
+            this.look.piece_set = piece_set
+        }
+        if (board_style && BOARD_STYLES[board_style] && board_style !== this.look.board_style) {
+            const old = this.boardMats
+            this.boardMats = BOARD_STYLES[board_style]()
+            this.frameMeshes.forEach((m) => { m.material = this.boardMats.frame })
+            this.squareMeshes.forEach((m) => { m.material = m.userData.light ? this.boardMats.light : this.boardMats.dark })
+            for (const k of ["light", "dark", "frame"]) { old[k].map?.dispose(); old[k].dispose() }
+            this.look.board_style = board_style
+            this._drawLabels()
+        }
+        this.dirty = true
+    }
+
     resetView() {
         const s = this.orientation === "white" ? 1 : -1
         const far = Math.max(1, 1.3 / (this.aspect || 1.3)) // step back on narrow screens
-        this.camera.position.set(0, 8.6 * far, 10.6 * far * s)
+        this.camera.position.set(0, 9.3 * far, 8.2 * far * s)
         this.controls.target.set(0, -0.6, 0.5 * s)
         this.controls.update()
         this.dirty = true
@@ -481,6 +591,7 @@ export class Board3D {
         const mesh = buildPiece(code[1], this.materials[code[0]])
         if (code[1] === "n") mesh.rotation.y = code[0] === "w" ? 0 : Math.PI
         mesh.userData.code = code
+        mesh.userData.color = code[0]
         this._place(mesh, square)
         this.scene.add(mesh)
         return mesh
@@ -603,6 +714,7 @@ export class Board3D {
             const side = color === "w" ? -1 : 1
             missing.forEach((t, i) => {
                 const mesh = buildPiece(t, this.materials[color])
+                mesh.userData.color = color
                 const col = Math.floor(i / 8), row = i % 8
                 mesh.scale.setScalar(0.62)
                 mesh.position.set(side * (5.5 + col * 0.65), -0.42, side * (3.4 - row * 0.85))

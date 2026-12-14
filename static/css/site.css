@@ -346,3 +346,28 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
   .logo { font-size: 1.1rem; }
   .facts { grid-template-columns: 1fr; }
 }
+
+/* ---------- board look picker (game creator only) ---------- */
+.look { display: grid; gap: .8rem; }
+.look h2 { margin: 0; }
+.look .small { margin: 0; }
+.keys.four { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.keys.four span { min-height: 62px; gap: .3rem; }
+.keys.four span b { font-size: .68rem; text-transform: uppercase; letter-spacing: .03em; }
+.swatch-dot { display: block; width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.ps-wood { background: linear-gradient(135deg, #f2dfbd 50%, #5a4636 50%); }
+.ps-glass { background: linear-gradient(135deg, #e9f1fb 50%, #18212c 50%); }
+.ps-marble { background: linear-gradient(135deg, #f1efea 50%, #3a4440 50%); }
+.ps-metal { background: linear-gradient(135deg, #d9dce1 50%, #a4703f 50%); }
+.bs-classic { background: conic-gradient(#a7a29a 0 25%, #3a312a 0 50%, #a7a29a 0 75%, #3a312a 0); }
+.bs-rosewood { background: conic-gradient(#c49a68 0 25%, #6b3822 0 50%, #c49a68 0 75%, #6b3822 0); }
+.bs-glass { background: conic-gradient(#7d8ea1 0 25%, #1f2a36 0 50%, #7d8ea1 0 75%, #1f2a36 0); }
+.bs-marble { background: conic-gradient(#9a968f 0 25%, #2f4038 0 50%, #9a968f 0 75%, #2f4038 0); }
+
+/* 2D board follows the chosen board design */
+.board-2d { --sq-light: #b9b4ab; --sq-dark: #5b4d40; }
+.board-2d[data-board-style="rosewood"] { --sq-light: #d2ab7a; --sq-dark: #7a4228; }
+.board-2d[data-board-style="glass"] { --sq-light: #b7c4d2; --sq-dark: #3a4a5c; }
+.board-2d[data-board-style="marble"] { --sq-light: #c4c1bb; --sq-dark: #3c4f46; }
+#board.board-2d .cm-chessboard .board .square.white { fill: var(--sq-light); }
+#board.board-2d .cm-chessboard .board .square.black { fill: var(--sq-dark); }

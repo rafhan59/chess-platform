@@ -11,7 +11,7 @@ from accounts.identity import get_player
 from . import ratelimit, services, timecontrols
 from .broadcast import send_on_commit
 from .forms import CreateGameForm, JoinGameForm
-from .models import GameStatus
+from .models import BoardStyle, GameStatus, PieceSet
 
 
 def home(request):
@@ -101,6 +101,7 @@ def room(request, token):
         return render(request, "games/game.html", {
             "game": game, "seat": seat, "invite_url": invite_url, "token": token,
             "is_creator": game.creator_id == player.id,
+            "piece_sets": PieceSet.choices, "board_styles": BoardStyle.choices,
         })
 
     if game.status == GameStatus.WAITING:

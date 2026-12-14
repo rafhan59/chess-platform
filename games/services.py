@@ -273,4 +273,29 @@ def game_state(game, viewer=None):
         "termination": game.termination,
         "termination_label": game.get_termination_display() if game.termination else "",
         "claimable_draw": claim or "",
+        "piece_set": game.piece_set,
+        "board_style": game.board_style,
     }
+
+
+def set_style(game_id, player, piece_set=None, board_style=None):
+    """Change the board's look. Only the player who created the game may do this."""
+    from .models import BoardStyle, PieceSet
+    if piece_set is not None and piece_set not in PieceSet.values:
+        raise GameError("bad_request", "Unknown piece set.")
+    if board_style is not None and board_style not in BoardStyle.values:
+        raise GameError("bad_request", "Unknown board style.")
+    with transaction.atomic():
+        game = Game.objects.select_for_update().get(pk=game_id)
+        if game.creator_id != player.id:
+            raise GameError("not_creator", "Only the player who created this game can change its look.")
+        fields = []
+        if piece_set is not None:
+            game.piece_set = piece_set
+            fields.append("piece_set")
+        if board_style is not None:
+            game.board_style = board_style
+            fields.append("board_style")
+        if fields:
+            game.save(update_fields=fields)
+    return game

@@ -17,6 +17,7 @@ let pendingMove = false
 let opponentOnline = false
 let board = null
 let mode = null
+const look = {piece_set: ids.pieceSet || "wood", board_style: ids.boardStyle || "classic"}
 
 // ------------------------------------------------------------------ board (3D with 2D fallback)
 
@@ -28,7 +29,7 @@ async function createBoard(wanted) {
     if (wanted === "3d") {
         try {
             const {Board3D, webglAvailable} = await import("/static/js/board3d.js")
-            if (webglAvailable()) made = new Board3D(holder, {orientation})
+            if (webglAvailable()) made = new Board3D(holder, {orientation, look})
         } catch (e) {
             console.warn("3D board unavailable, using 2D", e)
         }
@@ -37,6 +38,7 @@ async function createBoard(wanted) {
     holder.className = `board board-${mode}`
     board = made || new Board2D(holder, {orientation})
     window.chessBoard = board // handy for debugging and browser tests
+    applyLook()
     $("view-btn").textContent = mode === "3d" ? "2D board" : "3D board"
     $("reset-view-btn").hidden = mode !== "3d"
     try { localStorage.setItem("chess.boardMode", mode) } catch {}
@@ -87,6 +89,9 @@ function handle(msg) {
             }
             break
         }
+        case "style_changed":
+            setLook(msg)
+            break
         case "game_cancelled":
             setStatus("The creator cancelled this room.")
             board.disableInput()
@@ -109,6 +114,31 @@ function handle(msg) {
     }
 }
 
+// ------------------------------------------------------------------ board look (creator picks)
+
+function setLook(s) {
+    let changed = false
+    for (const k of ["piece_set", "board_style"]) {
+        if (s[k] && s[k] !== look[k]) { look[k] = s[k]; changed = true }
+    }
+    if (changed) applyLook()
+}
+
+function applyLook() {
+    $("board").dataset.boardStyle = look.board_style
+    if (board && board.setLook) board.setLook(look)
+    for (const k of ["piece_set", "board_style"]) {
+        const input = document.querySelector(`input[name="${k}"][value="${look[k]}"]`)
+        if (input) input.checked = true
+    }
+}
+
+document.querySelectorAll('#look-card input[type="radio"]').forEach((input) => {
+    input.addEventListener("change", () => {
+        if (!send({type: "set_style", [input.name]: input.value})) flash("Not connected. Try again in a moment.")
+    })
+})
+
 // ------------------------------------------------------------------ rendering
 
 function playerBar(color) {
@@ -118,6 +148,7 @@ function playerBar(color) {
 
 function render(s, animate) {
     state = s
+    setLook(s)
     if (!board) return
     board.setPosition(s.fen, animate)
     let check = null

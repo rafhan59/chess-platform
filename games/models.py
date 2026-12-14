@@ -42,6 +42,20 @@ class Color(models.TextChoices):
     BLACK = "black", "Black"
 
 
+class PieceSet(models.TextChoices):
+    WOOD = "wood", "Wood"
+    GLASS = "glass", "Glass"
+    MARBLE = "marble", "Marble"
+    METAL = "metal", "Metal"
+
+
+class BoardStyle(models.TextChoices):
+    CLASSIC = "classic", "Classic oak"
+    ROSEWOOD = "rosewood", "Rosewood"
+    GLASS = "glass", "Glass"
+    MARBLE = "marble", "Marble"
+
+
 class Game(models.Model):
     """One chess match and its invitation room.
 
@@ -72,6 +86,10 @@ class Game(models.Model):
     time_control = models.CharField(max_length=16, default="unlimited")
     base_seconds = models.PositiveIntegerField(null=True, blank=True, help_text="Empty = unlimited")
     increment_seconds = models.PositiveIntegerField(default=0)
+
+    # Look of the 3D board, chosen by the creator and shown to both players.
+    piece_set = models.CharField(max_length=12, choices=PieceSet.choices, default=PieceSet.WOOD)
+    board_style = models.CharField(max_length=12, choices=BoardStyle.choices, default=BoardStyle.CLASSIC)
 
     initial_fen = models.CharField(max_length=100, default=chess.STARTING_FEN)
     fen = models.CharField(max_length=100, default=chess.STARTING_FEN)
