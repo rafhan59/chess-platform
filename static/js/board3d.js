@@ -285,8 +285,9 @@ export class Board3D {
 
         // squares
         this.squareMeshes = []
-        const light = new THREE.MeshStandardMaterial({color: 0xf0dcb8, roughness: 0.6,
-            map: woodTexture("#f0dcb8", "#b8935f", 256, 22)})
+        // Light squares are a warm grey so the maple pieces stand out against them.
+        const light = new THREE.MeshStandardMaterial({color: 0xa7a29a, roughness: 0.6,
+            map: woodTexture("#b3aea6", "#8c877f", 256, 22)})
         const dark = new THREE.MeshStandardMaterial({color: 0x3a312a, roughness: 0.55,
             map: woodTexture("#2a231e", "#0c0a08", 256, 22)})
         const geo = new THREE.BoxGeometry(1, 0.06, 1)
