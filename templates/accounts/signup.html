@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create account</h1>
+  <p>An account keeps your games across devices. Games you played as a guest in this browser move to your new account.</p>
+  <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit">Create account</button></form>
+</section>
+{% endblock %}

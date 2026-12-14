@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Play chess with a friend{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Play chess with a friend</h1>
+  <p class="lead">Create a game, send the link to anyone, and play live in your browsers.</p>
+</section>
+<section class="card narrow">
+  <h2>Create game</h2>
+  <form method="post" action="{% url 'games:create' %}" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>Time control {{ form.time_control }}</label>
+    <label>{{ form.color.label }} {{ form.color }}</label>
+    <label>{{ form.display_name.label }} {{ form.display_name }}</label>
+    <button class="primary big" type="submit">Create game</button>
+  </form>
+</section>
+<section class="card narrow muted">
+  <h2>How invitation links work</h2>
+  <ol>
+    <li>Create a game. You get a private link that only you know.</li>
+    <li>Send it to your friend in any messaging app.</li>
+    <li>When they open it and press <em>Join</em>, the game starts for both of you.</li>
+  </ol>
+  <p>Once both seats are taken, nobody else can join with the link. Waiting rooms expire after a day.</p>
+</section>
+{% endblock %}

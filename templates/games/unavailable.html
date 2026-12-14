@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Game unavailable{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Game unavailable</h1>
+  <p>{{ reason }}</p>
+  <p><a class="button primary" href="{% url 'home' %}">Create a new game</a></p>
+</section>
+{% endblock %}

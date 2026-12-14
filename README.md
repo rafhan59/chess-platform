@@ -1,0 +1,127 @@
+# Knightly: live chess with a friend (Django + Channels)
+
+Create a game, send the link, play live. The server (python-chess) is the only judge of
+legal moves and results; PostgreSQL is the permanent record; Redis carries live messages
+between server processes.
+
+> **Status: Phase 1 + first milestone.** Two browsers, one invitation link, live legal moves,
+> reconnect after a server restart. Clocks, draw offers, history, statistics, browser caching,
+> admin tooling and production hardening come in later phases (see the checklist below).
+> This is **not production-ready yet**.
+
+## Architecture
+
+```
+Player A browser ──WebSocket──► Django Channels consumer (games/consumers.py)
+                                   │  who is this? → session cookie → Player (never from the payload)
+                                   ▼
+                     Game service (games/services.py) + python-chess (games/rules.py)
+                                   │  lock game row, check seat/turn/ply, validate, save Move
+                                   ▼
+                 PostgreSQL (moves, results, room state)   Redis (channel layer)
+                                   │                               │
+                                   └──── broadcast move_made ──────┘
+                                                   ▼
+                                         Player B browser (and A)
+```
+
+### How one move travels
+1. A drags a piece. `static/js/game.js` checks it with chess.js only to draw hints, then sends
+   `{"type":"move","uci":"e2e4","ply":0,"request_id":"…"}`.
+2. `GameConsumer` checks size, rate and shape, then calls `services.make_move`.
+3. `make_move` opens a transaction and `SELECT … FOR UPDATE`s the game row. It checks: you hold a
+   seat, the game is active, `ply` matches the current position version (stale boards are
+   rejected), it is your colour's turn, and python-chess says the move is legal. It writes the
+   `Move` (unique per game+ply and per request id), bumps `ply`, and detects automatic endings.
+4. After commit, the consumer sends `move_made` with the new FEN, SAN list and status to the
+   game's Channels group. Redis delivers it to every worker that has one of the two players.
+5. Both boards redraw from the server's FEN. If the server rejected the move, the mover's board
+   rolls back to the last confirmed position.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `config/settings/{base,dev,test,prod}.py` | Settings; secrets and URLs from env vars |
+| `config/asgi.py` | HTTP → Django, WebSocket → Channels (Origin check + session auth) |
+| `config/logfilters.py` | Redacts invitation tokens from all logs |
+| `accounts/models.py` | `Player`: guest (session-bound) or linked to a user account |
+| `accounts/identity.py` | Finds the Player for a request or WebSocket |
+| `games/models.py` | `Game`, `Move`, `GameEvent`, `DrawOffer` with DB constraints |
+| `games/rules.py` | python-chess wrapper: legality, automatic endings, draw claims |
+| `games/services.py` | Create/join/cancel rooms, moves, resign, claim draw, state snapshot |
+| `games/consumers.py` | WebSocket protocol (documented at the top of the file) |
+| `games/views.py` | Home, create, room/join/cancel, rules pages |
+| `static/js/game.js` | Board UI (cm-chessboard), socket, reconnect, promotion dialog |
+| `static/vendor/` | cm-chessboard 8.15.8 (MIT), chess.js 1.4.0 (BSD-2), vendored, no CDN |
+| `games/tests/` | Rules, rooms, concurrency, WebSocket and security tests |
+
+## Run it locally
+
+Needs Python 3.12+ (tested on 3.13), PostgreSQL 16 and Redis 7 (or Docker for those two).
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+docker compose up -d                                   # PostgreSQL + Redis (optional)
+cp .env.example .env                                   # then edit; set DATABASE_URL password to chess-dev-only
+python manage.py migrate
+python manage.py createsuperuser                       # optional, for /admin/
+python manage.py runserver                             # Daphne ASGI server on :8000
+```
+
+Open http://localhost:8000, create a game, and open the invite link in a second browser
+(or a private window). With `DATABASE_URL` and `REDIS_URL` left empty it falls back to SQLite
+and an in-memory channel layer, which works for a single process.
+
+To play from a phone on the same Wi-Fi, run `python manage.py runserver 0.0.0.0:8000`, add your
+computer's LAN IP to `DJANGO_ALLOWED_HOSTS`, and open `http://<that-ip>:8000`.
+
+## Tests
+
+```bash
+DJANGO_SETTINGS_MODULE=config.settings.test python manage.py test                 # uses DATABASE_URL from .env
+# Full integration run (row-locking races need PostgreSQL; channel layer over Redis):
+DATABASE_URL=postgres://chess:…@localhost:5432/chess TEST_USE_REDIS=1 REDIS_URL=redis://localhost:6379/1 \
+  DJANGO_SETTINGS_MODULE=config.settings.test python manage.py test
+```
+
+## Decisions and policies
+
+* **Guests:** each browser gets a server-side `Player` whose id lives in the Django session
+  (signed, HttpOnly cookie). Signing up attaches the guest's games to the new account.
+* **Invitation tokens:** 192-bit `secrets.token_urlsafe`, only the SHA-256 hash is stored. The
+  WebSocket uses the internal game UUID, which is useless without a seat. Rooms expire after
+  `CHESS_INVITE_TTL_HOURS` (24) while waiting; the creator can cancel a waiting room.
+* **Room capacity:** first person to press Join gets the free seat (row lock); everyone else
+  sees "Both seats are taken". Spectators are not implemented.
+* **Draw rules:** checkmate, stalemate, insufficient material, 75-move rule and fivefold
+  repetition end the game automatically. Threefold repetition and the 50-move rule only end it
+  when the player to move presses *Claim draw* (claims about the current position only).
+* **Disconnects:** never a resignation. The page reconnects with backoff and resyncs from the DB.
+* **Public vs private:** game state is only sent to the two seated players. The invite link is
+  the only way in; tokens are redacted from logs and `Referrer-Policy: same-origin` keeps them
+  out of Referer headers.
+
+## Requirements checklist
+
+| Area | Status |
+|---|---|
+| Project, settings (dev/test/prod), env vars, PostgreSQL, Redis | Implemented, tested |
+| Models + constraints + migrations (Player, Game, Move, GameEvent, DrawOffer) | Implemented, tested |
+| python-chess integration, legal moves, special moves, automatic endings | Implemented, tested |
+| Threefold / fifty-move claims | Implemented, tested (current-position claims only) |
+| Resignation | Implemented, tested (UI button) |
+| Invitation create / join / cancel / expiry, seat locking | Implemented, tested (incl. concurrent joins on PostgreSQL) |
+| WebSocket auth, Origin check, live moves, stale/duplicate rejection, reconnect | Implemented, tested |
+| Rate limits (create, join, socket messages), message size limit | Implemented, tested |
+| Token redaction in logs | Implemented, tested (dev server; daphne CLI access log: see limitations) |
+| Board UI: orientation, click/drag/touch, legal-move dots, last move, check, promotion dialog, flip | Implemented, checked in headless Chrome (desktop + mobile size) |
+| Sign up / sign in / sign out | Implemented (basic) |
+| Clocks, increments, time forfeits, timeout vs insufficient material | **Pending (Phase 5)**: fields exist, no ticking yet |
+| Draw offers / accept / withdraw | **Pending (Phase 5)**: model exists |
+| Captured pieces display | Pending (Phase 6) |
+| History, replay, PGN, filtering | Pending (Phase 6) |
+| Statistics dashboard, APIs, browser cache | Pending (Phase 7) |
+| Admin polish, cleanup command, backups, health checks | Partial: basic admin; rest pending (Phase 8) |
+| Production Docker image, HTTPS/wss deployment docs | Pending (Phase 9); `prod.py` security settings exist |

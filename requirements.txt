@@ -1,0 +1,10 @@
+# Pinned 2026-12-14. Django 5.2 is the current LTS (security support to April 2028).
+Django==5.2.20
+channels==4.3.2
+channels-redis==4.3.0
+daphne==4.2.3
+chess==2.0.0            # python-chess, the rules engine
+psycopg[binary]==3.3.10
+dj-database-url==3.1.2
+python-dotenv==1.2.4
+redis==8.2.1

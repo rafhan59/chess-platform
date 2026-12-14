@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Game{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'vendor/cm-chessboard/assets/chessboard.css' %}">
+<link rel="stylesheet" href="{% static 'vendor/cm-chessboard/assets/extensions/markers/markers.css' %}">
+<script type="importmap">{"imports": {"three": "{% static 'vendor/three/three.module.js' %}", "three/addons/": "{% static 'vendor/three/addons/' %}"}}</script>
+{% endblock %}
+{% block content %}
+<div class="game-layout">
+  <section class="board-col">
+    <div class="player-bar" id="top-player"><span class="dot"></span><span class="name">…</span><span class="clock" aria-label="clock"></span></div>
+    <div class="board-wrap">
+      <div id="board" class="board" role="application" aria-label="Chessboard. Tap a piece, then tap a highlighted square."></div>
+      <div id="promotion" class="promotion" role="dialog" aria-modal="true" aria-label="Choose a piece for promotion" hidden>
+        <p>Promote to</p>
+        <div class="promo-row"></div>
+        <button type="button" class="promo-cancel">Cancel</button>
+      </div>
+    </div>
+    <p class="small board-hint">Tap a piece, then tap a highlighted square. In 3D, drag to turn the camera and scroll or pinch to zoom.</p>
+    <div class="player-bar" id="bottom-player"><span class="dot"></span><span class="name">…</span><span class="clock" aria-label="clock"></span></div>
+  </section>
+  <aside class="side-col">
+    <div class="card status-card">
+      <div class="conn" id="conn" role="status"><span class="conn-dot"></span><span class="conn-text">Connecting…</span></div>
+      <p id="status" class="status" aria-live="polite">Loading game…</p>
+      <p class="tc">Time control: {{ game.time_control }}</p>
+    </div>
+
+    <div class="card" id="invite-card" hidden>
+      <h2>Invite a friend</h2>
+      <p>Send this link. The game starts when they join.</p>
+      <div class="copy-row">
+        <input id="invite-url" type="text" readonly value="{{ invite_url }}" aria-label="Invitation link">
+        <button id="copy-btn" class="primary" type="button">Copy link</button>
+      </div>
+      <p id="copy-msg" class="small" aria-live="polite"></p>
+      {% if is_creator %}
+      <form method="post" action="{% url 'games:cancel' token %}">{% csrf_token %}
+        <button class="danger" type="submit">Cancel room</button>
+      </form>
+      {% endif %}
+    </div>
+
+    <div class="card" id="gameover-card" hidden>
+      <h2>Game over</h2>
+      <p id="gameover-text"></p>
+      <a class="button primary" href="{% url 'home' %}">New game</a>
+    </div>
+
+    <div class="card">
+      <h2>Moves</h2>
+      <ol id="moves" class="moves"></ol>
+    </div>
+
+    <div class="card actions">
+      <button id="flip-btn" type="button">Flip board</button>
+      <button id="view-btn" type="button">2D board</button>
+      <button id="reset-view-btn" type="button" hidden>Reset camera</button>
+      <button id="claim-btn" type="button" hidden>Claim draw</button>
+      <button id="resign-btn" type="button" class="danger" disabled>Resign</button>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="game-ids">{"gameId": "{{ game.id }}", "seat": "{{ seat }}"}</script>
+<script type="module" src="{% static 'js/game.js' %}"></script>
+{% endblock %}

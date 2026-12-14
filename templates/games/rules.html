@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Rules and help{% endblock %}
+{% block content %}
+<article class="card prose">
+  <h1>Rules and help</h1>
+  <h2>The basics</h2>
+  <p>Games follow the FIDE Laws of Chess. The server checks every move with the python-chess rules engine, so illegal moves, moves out of turn and moves that leave your king in check are refused. Castling, en passant and promotion (to queen, rook, bishop or knight) are supported.</p>
+  <h2>How games end</h2>
+  <h3>Automatically</h3>
+  <ul>
+    <li><strong>Checkmate</strong>: the checkmated side loses.</li>
+    <li><strong>Stalemate</strong>: draw.</li>
+    <li><strong>Insufficient material</strong>: draw when neither side can possibly mate.</li>
+    <li><strong>Fivefold repetition</strong> and the <strong>seventy-five-move rule</strong>: draw.</li>
+  </ul>
+  <h3>Only when a player claims it</h3>
+  <ul>
+    <li><strong>Threefold repetition</strong>: when the current position has appeared three times, the player to move can press <em>Claim draw</em>.</li>
+    <li><strong>Fifty-move rule</strong>: after fifty moves by each side with no capture or pawn move, the player to move can claim a draw.</li>
+  </ul>
+  <h3>By the players</h3>
+  <ul><li><strong>Resignation</strong>: you lose immediately.</li>
+      <li><strong>Draw offers</strong>: coming soon.</li></ul>
+  <h2>Time controls</h2>
+  <p><code>5+3</code> means five minutes each, plus three seconds added after every move you make.</p>
+  <ul>{% for tc in presets %}<li>{{ tc.label }}</li>{% endfor %}</ul>
+  <p><em>Note: clocks are shown as a label for now; server-run clocks and loss on time are being added next.</em></p>
+  <h2>Invitations and disconnections</h2>
+  <p>The invitation link is the only way into a private game. The first person to open it and press Join takes the free seat; after that the link only lets the two players back in. If your connection drops, the page reconnects automatically and restores the game. A dropped connection is never treated as a resignation.</p>
+</article>
+{% endblock %}

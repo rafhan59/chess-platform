@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Sign in</h1>
+  <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit">Sign in</button></form>
+  <p>No account? <a href="{% url 'accounts:signup' %}">Create one</a>. You can also play as a guest without one.</p>
+</section>
+{% endblock %}

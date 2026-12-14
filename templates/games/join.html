@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Join game{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>You're invited to a game</h1>
+  <p><strong>{{ game.creator.display_name }}</strong> is waiting for an opponent.</p>
+  <p>Time control: <strong>{{ game.time_control }}</strong>.
+     You will play <strong>{% if game.white_id %}Black{% else %}White{% endif %}</strong>.</p>
+  <form method="post" action="{% url 'games:join' token %}" class="stack">
+    {% csrf_token %}
+    <label>{{ form.display_name.label }} {{ form.display_name }}</label>
+    <button class="primary big" type="submit">Join game</button>
+  </form>
+</section>
+{% endblock %}

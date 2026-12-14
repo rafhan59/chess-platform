@@ -1,0 +1,348 @@
+// Live game page. The server is the authority: this file draws the board, collects
+// move input and sends moves over the WebSocket. Your own move is shown at once
+// (optimistically) and rolled back if the server rejects it.
+import {Chess} from "/static/vendor/chess.js/chess.js"
+import {showGameOverBanner} from "/static/js/effects.js"
+import {Board2D} from "/static/js/board2d.js"
+
+const ids = JSON.parse(document.getElementById("game-ids").textContent)
+const seat = ids.seat // "white" | "black"
+const $ = (id) => document.getElementById(id)
+
+let state = null          // last authoritative state from the server
+let ws = null
+let retry = 0
+let orientation = seat
+let pendingMove = false
+let opponentOnline = false
+let board = null
+let mode = null
+
+// ------------------------------------------------------------------ board (3D with 2D fallback)
+
+async function createBoard(wanted) {
+    const holder = $("board")
+    if (board && board.destroy) board.destroy()
+    holder.replaceChildren()
+    let made = null
+    if (wanted === "3d") {
+        try {
+            const {Board3D, webglAvailable} = await import("/static/js/board3d.js")
+            if (webglAvailable()) made = new Board3D(holder, {orientation})
+        } catch (e) {
+            console.warn("3D board unavailable, using 2D", e)
+        }
+    }
+    mode = made ? "3d" : "2d"
+    holder.className = `board board-${mode}`
+    board = made || new Board2D(holder, {orientation})
+    window.chessBoard = board // handy for debugging and browser tests
+    $("view-btn").textContent = mode === "3d" ? "2D board" : "3D board"
+    $("reset-view-btn").hidden = mode !== "3d"
+    try { localStorage.setItem("chess.boardMode", mode) } catch {}
+    if (state) render(state, false)
+}
+
+// ------------------------------------------------------------------ socket
+
+function connect() {
+    const scheme = location.protocol === "https:" ? "wss" : "ws"
+    ws = new WebSocket(`${scheme}://${location.host}/ws/game/${ids.gameId}/`)
+    setConn("connecting")
+    ws.onopen = () => { retry = 0; setConn("online") }
+    ws.onmessage = (e) => handle(JSON.parse(e.data))
+    ws.onclose = (e) => {
+        setConn("offline")
+        board && board.disableInput()
+        if (e.code === 4403 || e.code === 4404) {
+            setStatus("You do not have access to this game.")
+            return
+        }
+        const delay = Math.min(10000, 500 * 2 ** retry++)
+        setTimeout(connect, delay)
+    }
+}
+
+function send(msg) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify(msg))
+        return true
+    }
+    return false
+}
+
+function handle(msg) {
+    switch (msg.type) {
+        case "game_state":
+        case "game_started":
+        case "move_made":
+        case "game_over": {
+            pendingMove = false
+            const previous = state
+            const captured = msg.type === "move_made" && wasCapture(previous, msg.move)
+            render(msg, msg.type === "move_made")
+            // Banner only for a game that ends while this page is open, not on reloads.
+            if (msg.status === "completed" && previous && previous.status !== "completed") {
+                setTimeout(() => showBanner(msg), captured ? 900 : 350)
+            }
+            break
+        }
+        case "game_cancelled":
+            setStatus("The creator cancelled this room.")
+            board.disableInput()
+            break
+        case "player_connected":
+        case "player_present":
+        case "player_disconnected":
+            if (msg.color !== seat) {
+                const online = msg.type !== "player_disconnected"
+                opponentOnline = online
+                if (state) renderPlayers(state)
+                if (!online && state && state.status === "active") flash("Your opponent lost connection. They can rejoin with the same link.")
+            }
+            break
+        case "error":
+            pendingMove = false
+            flash(msg.message)
+            if (state) render(state, false) // roll back any optimistic piece move
+            break
+    }
+}
+
+// ------------------------------------------------------------------ rendering
+
+function playerBar(color) {
+    const bottom = orientation
+    return color === bottom ? $("bottom-player") : $("top-player")
+}
+
+function render(s, animate) {
+    state = s
+    if (!board) return
+    board.setPosition(s.fen, animate)
+    let check = null
+    if (s.in_check) {
+        const chess = new Chess(s.fen)
+        check = chess.findPiece({type: "k", color: chess.turn()})[0] || null
+    }
+    board.setHighlights({lastMove: s.last_move, check})
+    renderPlayers(s)
+    renderMoves(s.moves)
+    renderStatus(s)
+
+    $("invite-card").hidden = s.status !== "waiting"
+    $("resign-btn").disabled = s.status !== "active"
+    $("claim-btn").hidden = !(s.status === "active" && s.claimable_draw && s.turn === seat)
+
+    board.disableInput()
+    if (s.status === "active" && s.turn === seat && !pendingMove) {
+        board.enableInput({color: seat[0], legalMoves: legalMovesFrom, onMove: onBoardMove})
+    }
+}
+
+function renderPlayers(s) {
+    for (const color of ["white", "black"]) {
+        const bar = playerBar(color)
+        const p = s[color]
+        const name = p ? p.name : "Waiting for opponent…"
+        bar.querySelector(".name").textContent = `${name}${color === seat ? " (you)" : ""}`
+        bar.classList.toggle("to-move", s.status === "active" && s.turn === color)
+        bar.dataset.color = color
+        const dot = bar.querySelector(".dot")
+        const online = color === seat || opponentOnline
+        dot.classList.toggle("online", online)
+        dot.title = color === seat ? "You" : (online ? "Opponent connected" : "Opponent not connected")
+    }
+}
+
+function renderMoves(moves) {
+    const list = $("moves")
+    list.replaceChildren()
+    for (let i = 0; i < moves.length; i += 2) {
+        const li = document.createElement("li")
+        const w = document.createElement("span"); w.textContent = moves[i].san
+        li.append(w)
+        if (moves[i + 1]) { const b = document.createElement("span"); b.textContent = moves[i + 1].san; li.append(b) }
+        list.append(li)
+    }
+    list.scrollTop = list.scrollHeight
+}
+
+function renderStatus(s) {
+    let text
+    if (s.status === "waiting") text = "Waiting for your friend to join…"
+    else if (s.status === "active") {
+        const mine = s.turn === seat
+        text = mine ? "Your move." : "Opponent's move."
+        if (s.in_check) text = mine ? "Check! Your move." : "Check. Opponent's move."
+    } else if (s.status === "completed") {
+        text = `Game over: ${s.result} (${s.termination_label})`
+        $("gameover-card").hidden = false
+        $("gameover-text").textContent = describeResult(s)
+    } else text = `This game is ${s.status}.`
+    setStatus(text)
+}
+
+function describeResult(s) {
+    if (s.result === "1/2-1/2") return `Draw. ${s.termination_label}.`
+    const winner = s.result === "1-0" ? "white" : "black"
+    const who = winner === seat ? "You won" : "You lost"
+    return `${who} (${s.result}). ${s.termination_label}.`
+}
+
+function wasCapture(previous, move) {
+    if (!previous || !move || previous.ply !== move.ply - 1) return false
+    try {
+        const m = new Chess(previous.fen).move({from: move.uci.slice(0, 2), to: move.uci.slice(2, 4), promotion: move.uci[4]})
+        return !!m.captured
+    } catch {
+        return false
+    }
+}
+
+function showBanner(s) {
+    const label = s.termination_label
+    let kind, title, subtitle
+    if (s.result === "1/2-1/2") {
+        kind = "draw"; title = "Draw"; subtitle = `${label}.`
+    } else {
+        const winner = s.result === "1-0" ? "white" : "black"
+        kind = winner === seat ? "win" : "loss"
+        if (s.termination === "resignation") {
+            title = kind === "win" ? "Opponent resigned" : "You resigned"
+            subtitle = kind === "win" ? `You win! ${s.result}` : `You lose. ${s.result}`
+        } else {
+            title = kind === "win" ? "You won!" : "You lost"
+            subtitle = `${label} · ${s.result}`
+        }
+    }
+    showGameOverBanner({kind, title, subtitle, onNewGame: "/"})
+}
+
+function setStatus(t) { $("status").textContent = t }
+
+function setConn(kind) {
+    const el = $("conn")
+    el.dataset.state = kind
+    el.querySelector(".conn-text").textContent =
+        {online: "Connected", connecting: "Connecting…", offline: "Reconnecting…"}[kind]
+}
+
+let flashTimer
+function flash(text) {
+    setStatus(text)
+    clearTimeout(flashTimer)
+    flashTimer = setTimeout(() => state && renderStatus(state), 2500)
+}
+
+// ------------------------------------------------------------------ move input
+
+function legalMovesFrom(square) {
+    if (!state) return []
+    return new Chess(state.fen).moves({square, verbose: true})
+}
+
+async function onBoardMove(from, to) {
+    if (!state || pendingMove) return
+    const options = legalMovesFrom(from).filter((m) => m.to === to)
+    if (!options.length) return
+    let promotion = ""
+    if (options.some((m) => m.promotion)) {
+        promotion = await choosePromotion()
+        if (!promotion) { render(state, false); return }
+    }
+    submit(from + to + promotion)
+}
+
+const PROMO_GLYPHS = {white: {q: "♕", r: "♖", b: "♗", n: "♘"}, black: {q: "♛", r: "♜", b: "♝", n: "♞"}}
+const PROMO_NAMES = {q: "Queen", r: "Rook", b: "Bishop", n: "Knight"}
+
+function choosePromotion() {
+    return new Promise((resolve) => {
+        const dlg = $("promotion")
+        const row = dlg.querySelector(".promo-row")
+        row.replaceChildren()
+        for (const p of ["q", "r", "b", "n"]) {
+            const b = document.createElement("button")
+            b.type = "button"
+            b.className = "promo-piece"
+            b.textContent = PROMO_GLYPHS[seat][p]
+            b.setAttribute("aria-label", `Promote to ${PROMO_NAMES[p]}`)
+            b.addEventListener("click", () => finish(p))
+            row.append(b)
+        }
+        const cancel = dlg.querySelector(".promo-cancel")
+        const onKey = (e) => { if (e.key === "Escape") finish("") }
+        function finish(p) {
+            dlg.hidden = true
+            cancel.removeEventListener("click", onCancel)
+            document.removeEventListener("keydown", onKey)
+            resolve(p)
+        }
+        const onCancel = () => finish("")
+        cancel.addEventListener("click", onCancel)
+        document.addEventListener("keydown", onKey)
+        dlg.hidden = false
+        row.firstChild.focus()
+    })
+}
+
+function submit(uci) {
+    const requestId = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)
+    // Show the move immediately; the server's reply confirms or rolls it back.
+    const local = new Chess(state.fen)
+    try {
+        local.move({from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4]})
+        board.setPosition(local.fen(), true)
+        board.setHighlights({lastMove: uci, check: null})
+    } catch {}
+    pendingMove = true
+    board.disableInput()
+    if (!send({type: "move", uci, ply: state.ply, request_id: requestId})) {
+        pendingMove = false
+        flash("Not connected. Your move was not sent.")
+        render(state, false)
+    }
+}
+
+// ------------------------------------------------------------------ controls
+
+$("flip-btn").addEventListener("click", () => {
+    orientation = orientation === "white" ? "black" : "white"
+    board.setOrientation(orientation)
+    if (state) render(state, false)
+})
+
+$("view-btn").addEventListener("click", () => createBoard(mode === "3d" ? "2d" : "3d"))
+$("reset-view-btn").addEventListener("click", () => board.resetView())
+
+$("resign-btn").addEventListener("click", () => {
+    if (confirmInline($("resign-btn"), "Click again to resign")) send({type: "resign"})
+})
+
+$("claim-btn").addEventListener("click", () => send({type: "claim_draw"}))
+
+// Two-step confirmation without a browser dialog.
+function confirmInline(btn, prompt) {
+    if (btn.dataset.armed === "1") { btn.dataset.armed = ""; btn.textContent = btn.dataset.label; return true }
+    btn.dataset.label = btn.textContent
+    btn.dataset.armed = "1"
+    btn.textContent = prompt
+    setTimeout(() => { if (btn.dataset.armed) { btn.dataset.armed = ""; btn.textContent = btn.dataset.label } }, 3000)
+    return false
+}
+
+$("copy-btn").addEventListener("click", async () => {
+    const input = $("invite-url")
+    try {
+        await navigator.clipboard.writeText(input.value)
+        $("copy-msg").textContent = "Link copied. Send it to your friend."
+    } catch {
+        input.select()
+        $("copy-msg").textContent = "Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+    }
+})
+
+let preferred = "3d"
+try { preferred = localStorage.getItem("chess.boardMode") || "3d" } catch {}
+createBoard(preferred).then(connect)
