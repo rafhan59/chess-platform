@@ -58,6 +58,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "accounts.context_processors.current_player",
+                "games.context_processors.ads",
             ],
         },
     },
@@ -120,6 +121,16 @@ LOGOUT_REDIRECT_URL = "home"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 60  # guest identities last 60 days
+
+# Google AdSense. Leave ADSENSE_CLIENT_ID empty to show no ads at all.
+ADSENSE_CLIENT_ID = os.environ.get("ADSENSE_CLIENT_ID", "")  # e.g. ca-pub-1234567890123456
+ADSENSE_SLOTS = {
+    "home": os.environ.get("ADSENSE_SLOT_HOME", ""),
+    "game": os.environ.get("ADSENSE_SLOT_GAME", ""),
+    "page": os.environ.get("ADSENSE_SLOT_PAGE", ""),
+}
+# Draw dashed boxes where ads will go (handy while designing; off in production).
+SHOW_AD_PLACEHOLDERS = os.environ.get("SHOW_AD_PLACEHOLDERS", "0") == "1"
 
 # Game settings
 CHESS_INVITE_TTL_HOURS = int(os.environ.get("CHESS_INVITE_TTL_HOURS", "24"))

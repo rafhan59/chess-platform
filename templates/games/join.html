@@ -1,15 +1,20 @@
 {% extends "base.html" %}
 {% block title %}Join game{% endblock %}
 {% block content %}
-<section class="card narrow">
-  <h1>You're invited to a game</h1>
-  <p><strong>{{ game.creator.display_name }}</strong> is waiting for an opponent.</p>
-  <p>Time control: <strong>{{ game.time_control }}</strong>.
-     You will play <strong>{% if game.white_id %}Black{% else %}White{% endif %}</strong>.</p>
-  <form method="post" action="{% url 'games:join' token %}" class="stack">
-    {% csrf_token %}
-    <label>{{ form.display_name.label }} {{ form.display_name }}</label>
-    <button class="primary big" type="submit">Join game</button>
-  </form>
+<section class="page">
+  <div><span class="label">Invitation</span></div>
+  <div class="body">
+    <h1>You're invited</h1>
+    <dl class="facts">
+      <dt>Host</dt><dd>{{ game.creator.display_name }}</dd>
+      <dt>Time</dt><dd>{% if game.base_seconds %}{{ game.time_control }}{% else %}No clock{% endif %}</dd>
+      <dt>You play</dt><dd>{% if game.white_id %}Black{% else %}White{% endif %}</dd>
+    </dl>
+    <form method="post" action="{% url 'games:join' token %}">
+      {% csrf_token %}
+      <label class="field"><span>Your name (optional)</span>{{ form.display_name }}</label>
+      <button class="primary big" type="submit">Join game</button>
+    </form>
+  </div>
 </section>
 {% endblock %}

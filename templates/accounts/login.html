@@ -1,9 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Sign in{% endblock %}
 {% block content %}
-<section class="card narrow">
-  <h1>Sign in</h1>
-  <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit">Sign in</button></form>
-  <p>No account? <a href="{% url 'accounts:signup' %}">Create one</a>. You can also play as a guest without one.</p>
+<section class="page">
+  <div><span class="label">Account</span></div>
+  <div class="body">
+    <h1>Sign in</h1>
+    <form method="post">{% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for f in form %}<label class="field"><span>{{ f.label }}</span>{{ f }}{{ f.errors }}</label>{% endfor %}
+      <button class="primary big" type="submit">Sign in</button>
+    </form>
+    <p class="small" style="margin-top:1.4rem">No account? <a href="{% url 'accounts:signup' %}">Create one</a>. You can also play as a guest.</p>
+  </div>
 </section>
 {% endblock %}

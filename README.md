@@ -86,6 +86,21 @@ DATABASE_URL=postgres://chess:…@localhost:5432/chess TEST_USE_REDIS=1 REDIS_UR
   DJANGO_SETTINGS_MODULE=config.settings.test python manage.py test
 ```
 
+## Design
+
+Editorial and monochrome (inspired by the Severn chess-set landing page): paper and ink colours,
+maple and bog oak for the board, one rust accent, Archivo variable font (self-hosted, OFL) with a
+wide black wordmark. Light and dark themes (moon button, remembered per browser). The game page
+uses a three.js 3D board (`static/js/board3d.js`) with a flat 2D fallback (`static/js/board2d.js`).
+
+## Ads (Google AdSense)
+
+Ad space is reserved in three places: a banner on the home page, a rectangle under the
+game sidebar, and a rectangle beside the rules. Nothing renders until you set
+`ADSENSE_CLIENT_ID` (and the slot ids) in `.env`; set `ADSENSE_ADS_TXT` to serve `/ads.txt`.
+`SHOW_AD_PLACEHOLDERS=1` draws dashed boxes where ads will go. Ads never cover the board.
+Before enabling ads for visitors in the EU/UK you need a Google-certified consent banner (CMP).
+
 ## Decisions and policies
 
 * **Guests:** each browser gets a server-side `Player` whose id lives in the Django session

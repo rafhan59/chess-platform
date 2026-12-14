@@ -4,30 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="same-origin">
-  <title>{% block title %}Knightly{% endblock %} · Online chess with friends</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
+  <title>{% block title %}Knightly{% endblock %} — Knightly</title>
+  <meta name="description" content="Play chess with a friend in your browser. Create a game, send the link, play live.">
+  <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preload" href="{% static 'fonts/archivo-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Apply the saved or system colour theme before the page paints.
+    (function () {
+      var t = null; try { t = localStorage.getItem("theme") } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% if ads.client_id %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads.client_id }}" crossorigin="anonymous"></script>{% endif %}
   {% block head %}{% endblock %}
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{% url 'home' %}">♞ Knightly</a>
-    <nav>
-      <a href="{% url 'rules' %}">Rules &amp; help</a>
+    <a class="wordmark" href="{% url 'home' %}">KNIGHTLY</a>
+    <nav aria-label="Main">
+      <a href="{% url 'home' %}">Play</a>
+      <a href="{% url 'rules' %}">Rules</a>
       {% if user.is_authenticated %}
-        <span class="who">{{ user.get_username }}</span>
+        <span class="who hide-sm">{{ user.get_username }}</span>
         <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="link">Sign out</button></form>
       {% else %}
-        {% if current_player %}<span class="who">{{ current_player.display_name }}</span>{% endif %}
+        {% if current_player %}<span class="who hide-sm">{{ current_player.display_name }}</span>{% endif %}
         <a href="{% url 'accounts:login' %}">Sign in</a>
-        <a href="{% url 'accounts:signup' %}">Create account</a>
       {% endif %}
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch light or dark theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.2 1.1a6.5 6.5 0 1 0 8.7 8.7A5.5 5.5 0 0 1 6.2 1.1Z"/></svg>
+      </button>
     </nav>
   </header>
   <main>
     {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
     {% block content %}{% endblock %}
   </main>
+  <footer class="footer">
+    <span>(Knightly) Chess with a friend, in the browser.</span>
+    <span><a href="{% url 'rules' %}">Rules &amp; help</a></span>
+  </footer>
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("theme", t) } catch (e) {}
+      window.dispatchEvent(new CustomEvent("themechange", {detail: t}));
+    });
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

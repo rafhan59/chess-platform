@@ -1,5 +1,5 @@
-// Visual effects for the game page: capture burst and the game-over banner.
-// Purely cosmetic: they read the server's state, they never change it.
+// Visual effects: capture on the 2D board, and the game-over banner.
+// Cosmetic only: they read the server's state, they never change it.
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -7,11 +7,10 @@ const GLYPHS = {
     w: {p: "♙", n: "♘", b: "♗", r: "♖", q: "♕", k: "♔"},
     b: {p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚"},
 }
+const CHIP_COLORS = ["#d8bd92", "#c9a979", "#2a231d", "#4a3c30"]
 
-// ------------------------------------------------------------------ capture
-
-/** Play a capture effect on `square` (e.g. "e5") of the board inside `boardEl`.
- *  `piece` is the captured piece type (p n b r q) and `color` its colour (w | b). */
+/** Capture effect on `square` of the 2D board in `boardEl`. The captured piece lifts and
+ *  turns away while a few maple and oak chips scatter. */
 export function playCapture(boardEl, square, piece, color) {
     const target = boardEl.querySelector(`[data-square="${square}"]`)
     if (!target) return
@@ -21,104 +20,88 @@ export function playCapture(boardEl, square, piece, color) {
 
     const fx = document.createElement("div")
     fx.className = "capture-fx"
-    fx.style.left = `${box.left - boardBox.left}px`
-    fx.style.top = `${box.top - boardBox.top}px`
-    fx.style.width = fx.style.height = `${size}px`
     fx.setAttribute("aria-hidden", "true")
+    Object.assign(fx.style, {left: `${box.left - boardBox.left}px`, top: `${box.top - boardBox.top}px`,
+        width: `${size}px`, height: `${size}px`})
 
-    const flash = document.createElement("span")
-    flash.className = "capture-flash"
     const ring = document.createElement("span")
     ring.className = "capture-ring"
     const ghost = document.createElement("span")
     ghost.className = `capture-ghost ${color === "w" ? "light" : "dark"}`
     ghost.textContent = GLYPHS[color]?.[piece] ?? ""
     ghost.style.fontSize = `${size * 0.8}px`
-    ghost.style.setProperty("--spin", `${(Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 120)}deg`)
-    ghost.style.setProperty("--dx", `${(Math.random() - 0.5) * size * 1.2}px`)
-    fx.append(flash, ring, ghost)
+    ghost.style.setProperty("--spin", `${(Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 90)}deg`)
+    ghost.style.setProperty("--dx", `${(Math.random() - 0.5) * size}px`)
+    fx.append(ring, ghost)
 
     if (!reduceMotion) {
-        const n = 14
-        for (let i = 0; i < n; i++) {
-            const shard = document.createElement("span")
-            shard.className = "capture-shard"
-            const angle = (Math.PI * 2 * i) / n + Math.random() * 0.4
-            const dist = size * (0.55 + Math.random() * 0.6)
-            shard.style.setProperty("--x", `${Math.cos(angle) * dist}px`)
-            shard.style.setProperty("--y", `${Math.sin(angle) * dist}px`)
-            shard.style.setProperty("--r", `${Math.random() * 360}deg`)
-            shard.style.animationDelay = `${Math.random() * 60}ms`
-            fx.append(shard)
+        for (let i = 0; i < 12; i++) {
+            const chip = document.createElement("span")
+            chip.className = "capture-chip"
+            const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.5
+            const dist = size * (0.45 + Math.random() * 0.5)
+            chip.style.background = CHIP_COLORS[i % CHIP_COLORS.length]
+            chip.style.setProperty("--x", `${Math.cos(angle) * dist}px`)
+            chip.style.setProperty("--y", `${Math.sin(angle) * dist}px`)
+            chip.style.setProperty("--r", `${Math.random() * 540}deg`)
+            fx.append(chip)
         }
     }
     boardEl.append(fx)
-    setTimeout(() => fx.remove(), 1100)
+    setTimeout(() => fx.remove(), 1000)
 }
 
-// ------------------------------------------------------------------ game over banner
-
-/** Big animated banner. `kind` is "win" | "loss" | "draw". */
-export function showGameOverBanner({kind, title, subtitle, onNewGame}) {
+/** Full-width band with the ending in large letters.
+ *  {kind: "win"|"loss"|"draw", word, score, text, detail, newGameUrl} */
+export function showGameOverBanner({kind, word, score, text, detail, newGameUrl}) {
     document.querySelector(".gameover-overlay")?.remove()
     const overlay = document.createElement("div")
     overlay.className = `gameover-overlay ${kind}`
     overlay.setAttribute("role", "dialog")
     overlay.setAttribute("aria-modal", "true")
-    overlay.setAttribute("aria-labelledby", "gameover-banner-title")
+    overlay.setAttribute("aria-label", `${word}. ${text}`)
 
-    const banner = document.createElement("div")
-    banner.className = "gameover-banner"
-    const icon = document.createElement("div")
-    icon.className = "gameover-icon"
-    icon.textContent = kind === "win" ? "♔" : kind === "loss" ? "♚" : "½"
-    const h = document.createElement("h2")
-    h.id = "gameover-banner-title"
-    h.textContent = title
-    const p = document.createElement("p")
-    p.textContent = subtitle
-    const buttons = document.createElement("div")
-    buttons.className = "gameover-buttons"
-    const again = document.createElement("a")
-    again.className = "button primary"
-    again.href = onNewGame
-    again.textContent = "New game"
-    const close = document.createElement("button")
+    const band = el("div", "gameover-band")
+    const top = el("div", "gameover-top")
+    top.append(el("span", "", "(Game_over)"), el("span", "", new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})))
+
+    const h = el("h2", "gameover-word")
+    ;[...word].forEach((ch, i) => {
+        const s = el("span", "", ch === " " ? " " : ch)
+        s.style.animationDelay = `${0.25 + i * 0.035}s`
+        h.append(s)
+    })
+
+    const bottom = el("div", "gameover-bottom")
+    const p = el("p", "gameover-text", text)
+    if (detail) p.append(el("small", "", detail))
+    const buttons = el("div", "gameover-buttons")
+    const again = el("a", "button primary", "New game")
+    again.href = newGameUrl
+    const close = el("button", "", "View board")
     close.type = "button"
-    close.textContent = "View board"
     buttons.append(again, close)
-    banner.append(icon, h, p, buttons)
-    overlay.append(banner)
+    bottom.append(el("div", "gameover-score", score), p, buttons)
 
-    if (kind === "win" && !reduceMotion) overlay.append(confetti())
+    band.append(top, h, bottom)
+    overlay.append(band)
 
-    const dismiss = () => {
+    const onKey = (e) => { if (e.key === "Escape") dismiss() }
+    function dismiss() {
         overlay.classList.add("closing")
-        setTimeout(() => overlay.remove(), 300)
+        setTimeout(() => overlay.remove(), 260)
         document.removeEventListener("keydown", onKey)
     }
-    const onKey = (e) => { if (e.key === "Escape") dismiss() }
     close.addEventListener("click", dismiss)
     overlay.addEventListener("click", (e) => { if (e.target === overlay) dismiss() })
     document.addEventListener("keydown", onKey)
-
     document.body.append(overlay)
     close.focus({preventScroll: true})
 }
 
-function confetti() {
-    const layer = document.createElement("div")
-    layer.className = "confetti"
-    const colors = ["#3fb950", "#58a6ff", "#f2cc60", "#f778ba", "#ffffff"]
-    for (let i = 0; i < 90; i++) {
-        const c = document.createElement("span")
-        c.style.left = `${Math.random() * 100}%`
-        c.style.background = colors[i % colors.length]
-        c.style.animationDelay = `${Math.random() * 0.8}s`
-        c.style.animationDuration = `${2.2 + Math.random() * 1.6}s`
-        c.style.setProperty("--drift", `${(Math.random() - 0.5) * 200}px`)
-        c.style.setProperty("--spin", `${360 + Math.random() * 720}deg`)
-        layer.append(c)
-    }
-    return layer
+function el(tag, className, text) {
+    const e = document.createElement(tag)
+    if (className) e.className = className
+    if (text !== undefined) e.textContent = text
+    return e
 }

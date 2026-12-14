@@ -144,14 +144,13 @@ function renderPlayers(s) {
     for (const color of ["white", "black"]) {
         const bar = playerBar(color)
         const p = s[color]
-        const name = p ? p.name : "Waiting for opponent…"
-        bar.querySelector(".name").textContent = `${name}${color === seat ? " (you)" : ""}`
-        bar.classList.toggle("to-move", s.status === "active" && s.turn === color)
         bar.dataset.color = color
-        const dot = bar.querySelector(".dot")
-        const online = color === seat || opponentOnline
-        dot.classList.toggle("online", online)
-        dot.title = color === seat ? "You" : (online ? "Opponent connected" : "Opponent not connected")
+        bar.querySelector(".name").textContent = p ? p.name : "Waiting for opponent"
+        bar.classList.toggle("to-move", s.status === "active" && s.turn === color)
+        let presence = ""
+        if (color === seat) presence = "You"
+        else if (p) presence = opponentOnline ? "Online" : "Offline"
+        bar.querySelector(".presence").textContent = presence
     }
 }
 
@@ -200,23 +199,28 @@ function wasCapture(previous, move) {
     }
 }
 
+const ENDING_WORDS = {
+    checkmate: "Checkmate", resignation: "Resigned", stalemate: "Stalemate",
+    insufficient_material: "Draw", seventyfive_moves: "Draw", fivefold_repetition: "Draw",
+    threefold_claim: "Draw", fifty_moves_claim: "Draw", agreement: "Draw",
+    timeout: "Time", timeout_vs_insufficient: "Draw",
+}
+
 function showBanner(s) {
-    const label = s.termination_label
-    let kind, title, subtitle
-    if (s.result === "1/2-1/2") {
-        kind = "draw"; title = "Draw"; subtitle = `${label}.`
-    } else {
+    const score = s.result.replace("1/2", "½").replace("-", "–").replace("1/2", "½")
+    let kind = "draw", text = "Draw."
+    if (s.result !== "1/2-1/2") {
         const winner = s.result === "1-0" ? "white" : "black"
         kind = winner === seat ? "win" : "loss"
-        if (s.termination === "resignation") {
-            title = kind === "win" ? "Opponent resigned" : "You resigned"
-            subtitle = kind === "win" ? `You win! ${s.result}` : `You lose. ${s.result}`
-        } else {
-            title = kind === "win" ? "You won!" : "You lost"
-            subtitle = `${label} · ${s.result}`
-        }
+        if (s.termination === "resignation") text = kind === "win" ? "Your opponent resigned. You win." : "You resigned."
+        else text = kind === "win" ? "You win." : "You lose."
     }
-    showGameOverBanner({kind, title, subtitle, onNewGame: "/"})
+    showGameOverBanner({
+        kind, score, text,
+        word: ENDING_WORDS[s.termination] || "Game over",
+        detail: s.termination_label,
+        newGameUrl: "/",
+    })
 }
 
 function setStatus(t) { $("status").textContent = t }

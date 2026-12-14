@@ -31,6 +31,7 @@ PRESETS = [
     TimeControl("3+0", "3+0 Blitz", 180, 0),
     TimeControl("3+2", "3+2 Blitz", 180, 2),
     TimeControl("5+0", "5+0 Blitz", 300, 0),
+    TimeControl("5+3", "5+3 Blitz", 300, 3),
     TimeControl("10+0", "10+0 Rapid", 600, 0),
     TimeControl("15+10", "15+10 Rapid", 900, 10),
     TimeControl("30+0", "30+0 Classical", 1800, 0),

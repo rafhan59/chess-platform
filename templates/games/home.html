@@ -1,28 +1,48 @@
 {% extends "base.html" %}
 {% block title %}Play chess with a friend{% endblock %}
 {% block content %}
-<section class="hero">
-  <h1>Play chess with a friend</h1>
-  <p class="lead">Create a game, send the link to anyone, and play live in your browsers.</p>
+<h1 class="hero-word" aria-label="Knightly">Knightly</h1>
+
+<section class="split" aria-labelledby="new-game">
+  <div><span class="label" id="new-game">New_game</span></div>
+  <div>
+    <p class="lead">Two players, one link. Make a game, send the link, play live.</p>
+    <form method="post" action="{% url 'games:create' %}" class="create-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="label" style="margin-bottom:.6rem">Time</legend>
+        <div class="choices">
+          {% for tc in presets %}
+          <label>
+            <input type="radio" name="time_control" value="{{ tc.key }}" {% if form.time_control.value == tc.key %}checked{% endif %}>
+            <span><b>{% if tc.base_seconds %}{{ tc.key }}{% else %}No clock{% endif %}</b><small>{{ tc.category|capfirst }}</small></span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="row">
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend class="label" style="margin-bottom:.6rem">Play_as</legend>
+          <div class="choices three">
+            {% for value, text in form.fields.color.choices %}
+            <label><input type="radio" name="color" value="{{ value }}" {% if form.color.value == value %}checked{% endif %}><span><b>{{ text }}</b></span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <label class="field"><span>Your name (optional)</span>{{ form.display_name }}</label>
+      </div>
+      <button class="primary big" type="submit">Create game</button>
+    </form>
+  </div>
 </section>
-<section class="card narrow">
-  <h2>Create game</h2>
-  <form method="post" action="{% url 'games:create' %}" class="stack">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    <label>Time control {{ form.time_control }}</label>
-    <label>{{ form.color.label }} {{ form.color }}</label>
-    <label>{{ form.display_name.label }} {{ form.display_name }}</label>
-    <button class="primary big" type="submit">Create game</button>
-  </form>
-</section>
-<section class="card narrow muted">
-  <h2>How invitation links work</h2>
-  <ol>
-    <li>Create a game. You get a private link that only you know.</li>
-    <li>Send it to your friend in any messaging app.</li>
-    <li>When they open it and press <em>Join</em>, the game starts for both of you.</li>
-  </ol>
-  <p>Once both seats are taken, nobody else can join with the link. Waiting rooms expire after a day.</p>
-</section>
+
+{% include "includes/ad_slot.html" with slot=ads.slots.home kind="banner" %}
+
+<div class="section-head"><h2>How it works</h2><span class="index">03</span></div>
+<ol class="steps">
+  <li><span class="label">01</span><h3>Create</h3><p>Pick a time control and a colour. You get a private link that only you know.</p></li>
+  <li><span class="label">02</span><h3>Send</h3><p>Share it in any chat. The first person to open it and press Join takes the other seat.</p></li>
+  <li><span class="label">03</span><h3>Play</h3><p>Moves appear on both boards instantly. Nobody else can join once both seats are taken.</p></li>
+</ol>
 {% endblock %}

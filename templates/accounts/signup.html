@@ -1,9 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Create account{% endblock %}
 {% block content %}
-<section class="card narrow">
-  <h1>Create account</h1>
-  <p>An account keeps your games across devices. Games you played as a guest in this browser move to your new account.</p>
-  <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit">Create account</button></form>
+<section class="page">
+  <div><span class="label">Account</span></div>
+  <div class="body">
+    <h1>Create account</h1>
+    <p class="muted">An account keeps your games across devices. Games you played as a guest in this browser come with you.</p>
+    <form method="post">{% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for f in form %}<label class="field"><span>{{ f.label }}</span>{{ f }}{% if f.help_text %}<span class="helptext">{{ f.help_text|safe }}</span>{% endif %}{{ f.errors }}</label>{% endfor %}
+      <button class="primary big" type="submit">Create account</button>
+    </form>
+  </div>
 </section>
 {% endblock %}

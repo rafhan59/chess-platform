@@ -96,7 +96,7 @@ class RoomViewTests(TestCase):
         r = alice.post(reverse("games:create"), {"time_control": "3+2", "color": "white", "display_name": "Alice"})
         self.assertEqual(r.status_code, 302)
         room_url = r["Location"]
-        self.assertContains(alice.get(room_url), "Invite a friend")
+        self.assertContains(alice.get(room_url), "Send this link to your opponent")
 
         self.assertContains(bob.get(room_url), "Join game")
         token = room_url.strip("/").split("/")[-1]

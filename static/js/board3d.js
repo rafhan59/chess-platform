@@ -181,8 +181,8 @@ export class Board3D {
         this.renderer = renderer
 
         const scene = new THREE.Scene()
-        scene.background = new THREE.Color(0x0d1117)
-        scene.fog = new THREE.Fog(0x0d1117, 22, 40)
+        scene.background = new THREE.Color()
+        scene.fog = new THREE.Fog(0x000000, 24, 46)
         const pmrem = new THREE.PMREMGenerator(renderer)
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
         this.scene = scene
@@ -194,14 +194,16 @@ export class Board3D {
         Object.assign(this.controls, {enableDamping: true, dampingFactor: 0.08, enablePan: false,
             minDistance: 9, maxDistance: 24, minPolarAngle: 0.12, maxPolarAngle: 1.22, rotateSpeed: 0.6})
 
+        this._applyTheme()
+        window.addEventListener("themechange", () => this._applyTheme())
         this._lights()
         this._buildBoard()
         this._buildMarkers()
         this.materials = {
-            w: new THREE.MeshPhysicalMaterial({color: 0xe9cf9f, roughness: 0.42, clearcoat: 0.5,
-                clearcoatRoughness: 0.35, map: woodTexture("#e9cf9f", "#a8875a", 256, 18)}),
-            b: new THREE.MeshPhysicalMaterial({color: 0x5b3a24, roughness: 0.38, clearcoat: 0.6,
-                clearcoatRoughness: 0.3, map: woodTexture("#6b452b", "#2a170c", 256, 18)}),
+            w: new THREE.MeshPhysicalMaterial({color: 0xf2dfbd, roughness: 0.5, clearcoat: 0.25,
+                clearcoatRoughness: 0.5, map: woodTexture("#f2dfbd", "#c19d6a", 256, 18)}),
+            b: new THREE.MeshPhysicalMaterial({color: 0x3b332d, roughness: 0.45, clearcoat: 0.3,
+                clearcoatRoughness: 0.45, map: woodTexture("#2b2520", "#0b0908", 256, 18)}),
         }
 
         this.raycaster = new THREE.Raycaster()
@@ -215,6 +217,18 @@ export class Board3D {
     }
 
     // ---------------------------------------------------------------- scene setup
+
+    _applyTheme() {
+        const css = getComputedStyle(document.documentElement)
+        const bg = new THREE.Color(css.getPropertyValue("--paper-2").trim() || "#dfdcd4")
+        this.scene.background.copy(bg)
+        this.scene.fog.color.copy(bg)
+        if (this.tableMat) {
+            const dark = document.documentElement.dataset.theme === "dark"
+            this.tableMat.color.set(dark ? 0x2a2825 : 0xcfcac1)
+        }
+        this.dirty = true
+    }
 
     _lights() {
         this.scene.add(new THREE.HemisphereLight(0xfff4e5, 0x20150c, 0.55))
@@ -234,18 +248,17 @@ export class Board3D {
     _buildBoard() {
         const scene = this.scene
         // table
-        const tableTex = woodTexture("#3a2618", "#1c1008", 1024, 70)
-        tableTex.repeat.set(3, 3)
-        const table = new THREE.Mesh(new THREE.PlaneGeometry(80, 80),
-            new THREE.MeshStandardMaterial({color: 0x6a4a33, map: tableTex, roughness: 0.7}))
+        this.tableMat = new THREE.MeshStandardMaterial({color: 0xcfcac1, roughness: 0.95})
+        const table = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), this.tableMat)
         table.rotation.x = -Math.PI / 2
         table.position.y = -0.42
         table.receiveShadow = true
         scene.add(table)
+        this._applyTheme()
 
         // wooden frame body
-        const frameTex = woodTexture("#c9a47a", "#7a5532", 512, 50)
-        const frameMat = new THREE.MeshStandardMaterial({color: 0xd2b08a, map: frameTex, roughness: 0.55})
+        const frameTex = woodTexture("#2b2520", "#0f0c0a", 512, 60)
+        const frameMat = new THREE.MeshStandardMaterial({color: 0x3a322b, map: frameTex, roughness: 0.6})
         const body = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.4, 9.8), frameMat)
         body.position.y = -0.22
         body.castShadow = body.receiveShadow = true
@@ -272,8 +285,10 @@ export class Board3D {
 
         // squares
         this.squareMeshes = []
-        const light = new THREE.MeshPhysicalMaterial({color: 0xefede6, roughness: 0.25, clearcoat: 0.6})
-        const dark = new THREE.MeshPhysicalMaterial({color: 0x1f1f1f, roughness: 0.22, clearcoat: 0.7})
+        const light = new THREE.MeshStandardMaterial({color: 0xf0dcb8, roughness: 0.6,
+            map: woodTexture("#f0dcb8", "#b8935f", 256, 22)})
+        const dark = new THREE.MeshStandardMaterial({color: 0x3a312a, roughness: 0.55,
+            map: woodTexture("#2a231e", "#0c0a08", 256, 22)})
         const geo = new THREE.BoxGeometry(1, 0.06, 1)
         for (let f = 0; f < 8; f++) {
             for (let r = 0; r < 8; r++) {
@@ -293,8 +308,8 @@ export class Board3D {
         const g = this.labelCanvas.getContext("2d")
         const S = 1024, unit = S / 9.8
         g.clearRect(0, 0, S, S)
-        g.fillStyle = "rgba(60, 35, 15, 0.85)"
-        g.font = `600 ${Math.round(unit * 0.42)}px system-ui, sans-serif`
+        g.fillStyle = "rgba(216, 189, 146, 0.9)"
+        g.font = `500 ${Math.round(unit * 0.34)}px Archivo, "Helvetica Neue", Arial, sans-serif`
         g.textAlign = "center"
         g.textBaseline = "middle"
         const flip = this.orientation === "black"
@@ -329,7 +344,7 @@ export class Board3D {
             const c = document.createElement("canvas")
             c.width = c.height = 128
             const g = c.getContext("2d")
-            g.strokeStyle = "#ff5a00"
+            g.strokeStyle = "#c4552d"
             g.lineWidth = 14
             g.strokeRect(9, 9, 110, 110)
             const tex = new THREE.CanvasTexture(c)
@@ -343,7 +358,7 @@ export class Board3D {
         }
         this.lastFrom = outline()
         this.lastTo = outline()
-        this.selectMarker = plane(0xf2cc60, 0.45)
+        this.selectMarker = plane(0xc4552d, 0.35)
         this.hoverMarker = plane(0xffffff, 0.12)
         // red glow under a king in check
         const c = document.createElement("canvas")
@@ -362,7 +377,7 @@ export class Board3D {
 
         this.dotGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.02, 24)
         this.ringGeo = new THREE.RingGeometry(0.38, 0.47, 36)
-        this.hintMat = new THREE.MeshBasicMaterial({color: 0x3fb950, transparent: true, opacity: 0.75, depthWrite: false})
+        this.hintMat = new THREE.MeshBasicMaterial({color: 0xc4552d, transparent: true, opacity: 0.8, depthWrite: false})
         this.hints = []
     }
 
@@ -493,7 +508,7 @@ export class Board3D {
                 this.scene.remove(mesh)
                 const fresh = this._newPiece(promoteTo, to)
                 if (pieceMap.get(to) === mesh) pieceMap.set(to, fresh)
-                this._burst(to, 0xf2cc60)
+                this._burst(to)
             }
         })
     }
@@ -506,7 +521,7 @@ export class Board3D {
         const spin = (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 3)
         const drift = (Math.random() - 0.5) * 1.2
         const start = mesh.position.clone()
-        setTimeout(() => this._burst(square, 0xff8a3c), delay)
+        setTimeout(() => this._burst(square), delay)
         this._tween(delay + 650, (t) => {
             const local = Math.max(0, (t * (delay + 650) - delay) / 650)
             const e = ease(local)
@@ -521,7 +536,7 @@ export class Board3D {
         })
     }
 
-    _burst(square, color) {
+    _burst(square) {
         if (reduceMotion) return
         const {x, z} = squareToXZ(square)
         const n = 60
@@ -535,14 +550,16 @@ export class Board3D {
         }
         const geo = new THREE.BufferGeometry()
         geo.setAttribute("position", new THREE.BufferAttribute(pos, 3))
-        const mat = new THREE.PointsMaterial({color, size: 0.13, transparent: true, opacity: 1,
-            blending: THREE.AdditiveBlending, depthWrite: false})
+        const palette = [new THREE.Color(0xd8bd92), new THREE.Color(0xb08a5a), new THREE.Color(0x2b241e)]
+        const cols = new Float32Array(n * 3)
+        for (let i = 0; i < n; i++) cols.set(palette[i % 3].toArray(), i * 3)
+        geo.setAttribute("color", new THREE.BufferAttribute(cols, 3))
+        const mat = new THREE.PointsMaterial({size: 0.09, vertexColors: true, transparent: true, opacity: 1, depthWrite: false})
         const pts = new THREE.Points(geo, mat)
         this.scene.add(pts)
         // flash ring on the square
-        const ring = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.32, 40),
-            new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.9, depthWrite: false,
-                blending: THREE.AdditiveBlending}))
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.4, 4, 1, Math.PI / 4),
+            new THREE.MeshBasicMaterial({color: 0xc4552d, transparent: true, opacity: 0.9, depthWrite: false}))
         ring.rotation.x = -Math.PI / 2
         ring.position.set(x, 0.04, z)
         this.scene.add(ring)

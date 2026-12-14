@@ -1,0 +1,16 @@
+{% comment %}
+Reserved advertising space. Renders nothing unless ADSENSE_CLIENT_ID is set, so the
+page stays clean until ads are switched on. The box keeps a fixed minimum height so
+the layout does not jump when an ad loads. Usage:
+  {% include "includes/ad_slot.html" with slot=ads.slots.home kind="banner" %}
+{% endcomment %}
+{% if ads.client_id and slot %}
+<aside class="ad ad-{{ kind }}" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{{ ads.client_id }}" data-ad-slot="{{ slot }}"
+       data-ad-format="{% if kind == 'banner' %}horizontal{% else %}rectangle{% endif %}" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+{% elif ads.show_placeholders %}
+<aside class="ad ad-{{ kind }} ad-placeholder" aria-hidden="true"><span class="ad-label">Ad space · {{ kind }}</span></aside>
+{% endif %}

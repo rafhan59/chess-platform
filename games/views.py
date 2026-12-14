@@ -1,5 +1,7 @@
+import os
+
 from django.contrib import messages
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -13,7 +15,19 @@ from .models import GameStatus
 
 
 def home(request):
-    return render(request, "games/home.html", {"form": CreateGameForm()})
+    return render(request, "games/home.html", _home_context(CreateGameForm()))
+
+
+def _home_context(form):
+    return {"form": form, "presets": timecontrols.PRESETS}
+
+
+def ads_txt(request):
+    """Serve ads.txt for AdSense from the ADSENSE_ADS_TXT setting/env var."""
+    line = os.environ.get("ADSENSE_ADS_TXT", "")
+    if not line:
+        raise Http404()
+    return HttpResponse(line + "\n", content_type="text/plain")
 
 
 def rules_page(request):
@@ -31,7 +45,7 @@ def _maybe_rename(player, name):
 def create_game(request):
     form = CreateGameForm(request.POST)
     if not form.is_valid():
-        return render(request, "games/home.html", {"form": form}, status=400)
+        return render(request, "games/home.html", _home_context(form), status=400)
     player = get_player(request)
     if not ratelimit.hit("create_game", ratelimit.client_key(request, player)):
         messages.error(request, "You are creating games too quickly. Please wait a minute.")
