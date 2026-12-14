@@ -1,9 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Create account{% endblock %}
 {% block content %}
-<section class="page">
-  <div><span class="label">Account</span></div>
-  <div class="body">
+<section class="page narrow">
+  <div class="card">
     <h1>Create account</h1>
     <p class="muted">An account keeps your games across devices. Games you played as a guest in this browser come with you.</p>
     <form method="post">{% csrf_token %}

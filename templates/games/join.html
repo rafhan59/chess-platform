@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Join game{% endblock %}
 {% block content %}
-<section class="page">
-  <div><span class="label">Invitation</span></div>
-  <div class="body">
+<section class="page narrow">
+  <div class="card">
     <h1>You're invited</h1>
+    <p class="lead">{{ game.creator.display_name }} wants to play a game.</p>
     <dl class="facts">
-      <dt>Host</dt><dd>{{ game.creator.display_name }}</dd>
-      <dt>Time</dt><dd>{% if game.base_seconds %}{{ game.time_control }}{% else %}No clock{% endif %}</dd>
-      <dt>You play</dt><dd>{% if game.white_id %}Black{% else %}White{% endif %}</dd>
+      <div><dt>Host</dt><dd>{{ game.creator.display_name }}</dd></div>
+      <div><dt>Time</dt><dd>{% if game.base_seconds %}{{ game.time_control }}{% else %}No clock{% endif %}</dd></div>
+      <div><dt>You play</dt><dd>{% if game.white_id %}Black{% else %}White{% endif %}</dd></div>
     </dl>
     <form method="post" action="{% url 'games:join' token %}">
       {% csrf_token %}
-      <label class="field"><span>Your name (optional)</span>{{ form.display_name }}</label>
+      <label class="field"><span>Your name</span>{{ form.display_name }}</label>
       <button class="primary big" type="submit">Join game</button>
     </form>
   </div>

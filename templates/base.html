@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="same-origin">
-  <title>{% block title %}Knightly{% endblock %} — Knightly</title>
+  <title>{% block title %}Chessly{% endblock %} — Chessly</title>
   <meta name="description" content="Play chess with a friend in your browser. Create a game, send the link, play live.">
   <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
-  <link rel="preload" href="{% static 'fonts/archivo-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/montserrat-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <script>
     // Apply the saved or system colour theme before the page paints.
     (function () {
@@ -22,29 +22,41 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="wordmark" href="{% url 'home' %}">KNIGHTLY</a>
-    <nav aria-label="Main">
-      <a href="{% url 'home' %}">Play</a>
-      <a href="{% url 'rules' %}">Rules</a>
-      {% if user.is_authenticated %}
-        <span class="who hide-sm">{{ user.get_username }}</span>
-        <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="link">Sign out</button></form>
-      {% else %}
-        {% if current_player %}<span class="who hide-sm">{{ current_player.display_name }}</span>{% endif %}
-        <a href="{% url 'accounts:login' %}">Sign in</a>
-      {% endif %}
-      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch light or dark theme">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.2 1.1a6.5 6.5 0 1 0 8.7 8.7A5.5 5.5 0 0 1 6.2 1.1Z"/></svg>
-      </button>
-    </nav>
+    <div class="wrap">
+      <a class="logo" href="{% url 'home' %}" aria-label="Chessly home"><svg class="logo-mark" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6cc765"/><path fill="#fff" d="M19 50h27c1.2-11.6-.4-24.4-6.6-32.4L38 10.5l-5 4.8C25.6 15.6 19.2 20.3 15.3 27L12.4 33c-.4 2.6 1.6 4.6 4.6 3.8l7.4-2.7c2.4-.6 4.4.4 4.6 2.4C24.6 40.2 19.6 44 19 50Z"/><rect x="16" y="49" width="33" height="6" rx="3" fill="#fff"/><circle cx="27.5" cy="22.5" r="2" fill="#6cc765"/></svg>
+Chessly</a>
+      <nav aria-label="Main">
+        {% if user.is_authenticated %}
+          <span class="who hide-sm">{{ user.get_username }}</span>
+        {% elif current_player %}
+          <span class="who hide-sm">{{ current_player.display_name }}</span>
+        {% endif %}
+        <a class="icon-btn" href="{% url 'rules' %}" aria-label="Rules and help" title="Rules and help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 4"/><path d="M12 17.4h.01"/></svg>
+        </a>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch light or dark theme" title="Light or dark">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.2 2.4a9.8 9.8 0 1 0 11.4 11.4A8.2 8.2 0 0 1 10.2 2.4Z"/></svg>
+        </button>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="icon-btn" type="submit">Sign out</button></form>
+        {% else %}
+          <a class="icon-btn" href="{% url 'accounts:login' %}" aria-label="Sign in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <span class="hide-sm">Sign in</span>
+          </a>
+        {% endif %}
+      </nav>
+    </div>
   </header>
   <main>
     {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
     {% block content %}{% endblock %}
   </main>
   <footer class="footer">
-    <span>(Knightly) Chess with a friend, in the browser.</span>
-    <span><a href="{% url 'rules' %}">Rules &amp; help</a></span>
+    <div class="wrap">
+      <span>Chessly · chess with a friend, right in the browser.</span>
+      <span><a href="{% url 'rules' %}">Rules &amp; help</a></span>
+    </div>
   </footer>
   <script>
     document.getElementById("theme-toggle").addEventListener("click", function () {

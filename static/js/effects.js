@@ -7,10 +7,10 @@ const GLYPHS = {
     w: {p: "♙", n: "♘", b: "♗", r: "♖", q: "♕", k: "♔"},
     b: {p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚"},
 }
-const CHIP_COLORS = ["#d8bd92", "#c9a979", "#2a231d", "#4a3c30"]
+const CHIP_COLORS = ["#4eb947", "#e9b949", "#a4aec4", "#e9d3ad"]
 
 /** Capture effect on `square` of the 2D board in `boardEl`. The captured piece lifts and
- *  turns away while a few maple and oak chips scatter. */
+ *  turns away while a few coloured tiles scatter. */
 export function playCapture(boardEl, square, piece, color) {
     const target = boardEl.querySelector(`[data-square="${square}"]`)
     if (!target) return
@@ -51,7 +51,8 @@ export function playCapture(boardEl, square, piece, color) {
     setTimeout(() => fx.remove(), 1000)
 }
 
-/** Full-width band with the ending in large letters.
+/** Result card: the ending word is spelled out in tiles that flip over one by one and
+ *  take the result colour (green win, grey loss, yellow draw).
  *  {kind: "win"|"loss"|"draw", word, score, text, detail, newGameUrl} */
 export function showGameOverBanner({kind, word, score, text, detail, newGameUrl}) {
     document.querySelector(".gameover-overlay")?.remove()
@@ -61,35 +62,35 @@ export function showGameOverBanner({kind, word, score, text, detail, newGameUrl}
     overlay.setAttribute("aria-modal", "true")
     overlay.setAttribute("aria-label", `${word}. ${text}`)
 
-    const band = el("div", "gameover-band")
-    const top = el("div", "gameover-top")
-    top.append(el("span", "", "(Game_over)"), el("span", "", new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})))
+    const card = el("div", "card gameover-card")
+    const label = {win: "You won", loss: "Game over", draw: "Game drawn"}[kind] || "Game over"
+    card.append(el("p", "gameover-label", label))
 
-    const h = el("h2", "gameover-word")
-    ;[...word].forEach((ch, i) => {
-        const s = el("span", "", ch === " " ? " " : ch)
-        s.style.animationDelay = `${0.25 + i * 0.035}s`
-        h.append(s)
-    })
+    const tiles = el("div", "gameover-tiles")
+    tiles.setAttribute("aria-hidden", "true")
+    let n = 0
+    for (const ch of word) {
+        if (ch === " ") { tiles.append(el("span", "gap")); continue }
+        const t = el("span", "", ch)
+        t.style.animationDelay = `${0.2 + n++ * 0.12}s`
+        tiles.append(t)
+    }
+    card.append(tiles, el("div", "gameover-score", score), el("p", "gameover-text", text))
+    if (detail) card.append(el("p", "gameover-detail", detail))
 
-    const bottom = el("div", "gameover-bottom")
-    const p = el("p", "gameover-text", text)
-    if (detail) p.append(el("small", "", detail))
     const buttons = el("div", "gameover-buttons")
-    const again = el("a", "button primary", "New game")
-    again.href = newGameUrl
     const close = el("button", "", "View board")
     close.type = "button"
-    buttons.append(again, close)
-    bottom.append(el("div", "gameover-score", score), p, buttons)
-
-    band.append(top, h, bottom)
-    overlay.append(band)
+    const again = el("a", "button primary", "New game")
+    again.href = newGameUrl
+    buttons.append(close, again)
+    card.append(buttons)
+    overlay.append(card)
 
     const onKey = (e) => { if (e.key === "Escape") dismiss() }
     function dismiss() {
         overlay.classList.add("closing")
-        setTimeout(() => overlay.remove(), 260)
+        setTimeout(() => overlay.remove(), 240)
         document.removeEventListener("keydown", onKey)
     }
     close.addEventListener("click", dismiss)

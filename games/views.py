@@ -18,8 +18,29 @@ def home(request):
     return render(request, "games/home.html", _home_context(CreateGameForm()))
 
 
+# Quick-start cards on the home page. `cells` draws a tiny 4x4 picture per speed:
+# "on" squares are the board, "hot" ones mark the speed's colour.
+QUICK_MODES = [
+    {"slug": "bullet", "title": "Bullet", "key": "1+0", "blurb": "One minute each. Pure instinct."},
+    {"slug": "blitz", "title": "Blitz", "key": "3+2", "blurb": "Three minutes, two seconds a move."},
+    {"slug": "rapid", "title": "Rapid", "key": "10+0", "blurb": "Ten minutes. Time to think."},
+    {"slug": "classical", "title": "Classical", "key": "30+0", "blurb": "Half an hour each. Slow and deep."},
+    {"slug": "unlimited", "title": "No clock", "key": "unlimited", "blurb": "Take as long as you like."},
+]
+_PATTERNS = {
+    "bullet": "1000 0100 0010 0001",
+    "blitz": "1010 0101 1010 0101",
+    "rapid": "0110 1111 1111 0110",
+    "classical": "1111 1001 1001 1111",
+    "unlimited": "0000 0110 0110 0000",
+}
+for _m in QUICK_MODES:
+    _m["cells"] = ["hot" if ch == "1" else ("on" if i % 2 == (i // 4) % 2 else "")
+                   for i, ch in enumerate(_PATTERNS[_m["slug"]].replace(" ", ""))]
+
+
 def _home_context(form):
-    return {"form": form, "presets": timecontrols.PRESETS}
+    return {"form": form, "presets": timecontrols.PRESETS, "modes": QUICK_MODES}
 
 
 def ads_txt(request):

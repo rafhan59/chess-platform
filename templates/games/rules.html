@@ -2,14 +2,11 @@
 {% block title %}Rules and help{% endblock %}
 {% block content %}
 <section class="page">
-  <div><span class="label">Rules_&amp;_help</span>
-    {% include "includes/ad_slot.html" with slot=ads.slots.page kind="rect" %}
-  </div>
-  <article class="body prose">
+  <article class="card prose">
     <h1>Rules and help</h1>
     <p>Games follow the FIDE Laws of Chess. The server checks every move, so illegal moves, moves out of turn and moves that leave your king in check are refused. Castling, en passant and promotion to queen, rook, bishop or knight all work.</p>
 
-    <h2><span class="index">01</span>How games end</h2>
+    <h2><span class="badge">1</span>How games end</h2>
     <h3>Automatically</h3>
     <ul>
       <li>Checkmate: the checkmated side loses.</li>
@@ -25,14 +22,15 @@
     <h3>By the players</h3>
     <ul><li>Resign: you lose straight away.</li><li>Draw offers: coming soon.</li></ul>
 
-    <h2><span class="index">02</span>Time controls</h2>
+    <h2><span class="badge">2</span>Time controls</h2>
     <p><code>5+3</code> means five minutes each, plus three seconds added after every move you make. Clocks are shown as a label for now; running clocks and loss on time are coming next.</p>
 
-    <h2><span class="index">03</span>Invitations and connections</h2>
+    <h2><span class="badge">3</span>Invitations and connections</h2>
     <p>The invitation link is the only way into a private game. The first person to open it and press Join takes the free seat; after that the link only lets the two players back in. If your connection drops, the page reconnects by itself and restores the game. A dropped connection never counts as resigning.</p>
 
-    <h2><span class="index">04</span>The board</h2>
+    <h2><span class="badge">4</span>The board</h2>
     <p>Tap a piece, then tap one of the marked squares. In 3D you can drag to turn the camera and pinch or scroll to zoom; Reset camera brings it back. Switch to the flat 2D board at any time.</p>
   </article>
+  {% include "includes/ad_slot.html" with slot=ads.slots.page kind="banner" %}
 </section>
 {% endblock %}

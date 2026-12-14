@@ -220,12 +220,12 @@ export class Board3D {
 
     _applyTheme() {
         const css = getComputedStyle(document.documentElement)
-        const bg = new THREE.Color(css.getPropertyValue("--paper-2").trim() || "#dfdcd4")
+        const bg = new THREE.Color(css.getPropertyValue("--bg-alt").trim() || "#f6f7fb")
         this.scene.background.copy(bg)
         this.scene.fog.color.copy(bg)
         if (this.tableMat) {
             const dark = document.documentElement.dataset.theme === "dark"
-            this.tableMat.color.set(dark ? 0x2a2825 : 0xcfcac1)
+            this.tableMat.color.set(dark ? 0x23272f : 0xe3e6ee)
         }
         this.dirty = true
     }
@@ -248,7 +248,7 @@ export class Board3D {
     _buildBoard() {
         const scene = this.scene
         // table
-        this.tableMat = new THREE.MeshStandardMaterial({color: 0xcfcac1, roughness: 0.95})
+        this.tableMat = new THREE.MeshStandardMaterial({color: 0xe3e6ee, roughness: 0.95})
         const table = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), this.tableMat)
         table.rotation.x = -Math.PI / 2
         table.position.y = -0.42
@@ -345,7 +345,7 @@ export class Board3D {
             const c = document.createElement("canvas")
             c.width = c.height = 128
             const g = c.getContext("2d")
-            g.strokeStyle = "#c4552d"
+            g.strokeStyle = "#e9b949"
             g.lineWidth = 14
             g.strokeRect(9, 9, 110, 110)
             const tex = new THREE.CanvasTexture(c)
@@ -359,7 +359,7 @@ export class Board3D {
         }
         this.lastFrom = outline()
         this.lastTo = outline()
-        this.selectMarker = plane(0xc4552d, 0.35)
+        this.selectMarker = plane(0x4eb947, 0.35)
         this.hoverMarker = plane(0xffffff, 0.12)
         // red glow under a king in check
         const c = document.createElement("canvas")
@@ -378,7 +378,7 @@ export class Board3D {
 
         this.dotGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.02, 24)
         this.ringGeo = new THREE.RingGeometry(0.38, 0.47, 36)
-        this.hintMat = new THREE.MeshBasicMaterial({color: 0xc4552d, transparent: true, opacity: 0.8, depthWrite: false})
+        this.hintMat = new THREE.MeshBasicMaterial({color: 0x4eb947, transparent: true, opacity: 0.8, depthWrite: false})
         this.hints = []
     }
 
@@ -560,7 +560,7 @@ export class Board3D {
         this.scene.add(pts)
         // flash ring on the square
         const ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.4, 4, 1, Math.PI / 4),
-            new THREE.MeshBasicMaterial({color: 0xc4552d, transparent: true, opacity: 0.9, depthWrite: false}))
+            new THREE.MeshBasicMaterial({color: 0x4eb947, transparent: true, opacity: 0.9, depthWrite: false}))
         ring.rotation.x = -Math.PI / 2
         ring.position.set(x, 0.04, z)
         this.scene.add(ring)

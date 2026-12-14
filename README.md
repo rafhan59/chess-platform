@@ -1,4 +1,4 @@
-# Knightly: live chess with a friend (Django + Channels)
+# Chessly: live chess with a friend (Django + Channels)
 
 Create a game, send the link, play live. The server (python-chess) is the only judge of
 legal moves and results; PostgreSQL is the permanent record; Redis carries live messages

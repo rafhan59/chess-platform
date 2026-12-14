@@ -23,16 +23,16 @@
   </section>
 
   <aside class="side">
-    <div class="block">
+    <div class="card block">
       <h2>Status</h2>
       <p id="status" class="status" aria-live="polite">Loading game…</p>
       <div class="meta">
         <span class="conn" id="conn" role="status"><span class="conn-dot"></span><span class="conn-text">Connecting…</span></span>
-        <span>{% if game.base_seconds %}{{ game.time_control }}{% else %}No clock{% endif %}</span>
+        <span class="tag">{% if game.base_seconds %}{{ game.time_control }}{% else %}No clock{% endif %}</span>
       </div>
     </div>
 
-    <div class="block" id="invite-card" hidden>
+    <div class="card block" id="invite-card" hidden>
       <h2>Invite</h2>
       <p>Send this link to your opponent. The game starts when they join.</p>
       <div class="copy-row">
@@ -47,18 +47,18 @@
       {% endif %}
     </div>
 
-    <div class="block" id="gameover-card" hidden>
+    <div class="card block" id="gameover-card" hidden>
       <h2>Result</h2>
       <p id="gameover-text" class="status"></p>
       <a class="button primary" href="{% url 'home' %}">New game</a>
     </div>
 
-    <div class="block">
+    <div class="card block">
       <h2>Moves</h2>
       <ol id="moves" class="moves"></ol>
     </div>
 
-    <div class="block actions">
+    <div class="card block actions">
       <button id="flip-btn" type="button">Flip</button>
       <button id="view-btn" type="button">2D board</button>
       <button id="reset-view-btn" type="button" hidden>Reset camera</button>
