@@ -74,6 +74,10 @@ Open http://localhost:8000, create a game, and open the invite link in a second 
 (or a private window). With `DATABASE_URL` and `REDIS_URL` left empty it falls back to SQLite
 and an in-memory channel layer, which works for a single process.
 
+To use hosted PostgreSQL and Redis instead of local ones (Neon + Redis Cloud), see
+[docs/ONLINE_SERVICES.md](docs/ONLINE_SERVICES.md). `python manage.py check_services` tests
+whatever `DATABASE_URL` and `REDIS_URL` point at.
+
 To play from a phone on the same Wi-Fi, run `python manage.py runserver 0.0.0.0:8000`, add your
 computer's LAN IP to `DJANGO_ALLOWED_HOSTS`, and open `http://<that-ip>:8000`.
 

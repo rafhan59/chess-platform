@@ -69,6 +69,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
 # Database: DATABASE_URL, e.g. postgres://chess:secret@localhost:5432/chess
+# Hosted PostgreSQL (Neon, Supabase, ...) gives a URL ending in ?sslmode=require; paste it as is.
 # Falls back to SQLite for a quick first run.
 DATABASES = {
     "default": dj_database_url.config(
@@ -77,18 +78,45 @@ DATABASES = {
         conn_health_checks=True,
     )
 }
+_db = DATABASES["default"]
+if _db["ENGINE"] == "django.db.backends.postgresql":
+    _db.setdefault("OPTIONS", {})
+    # DATABASE_SSL_REQUIRE=1 forces TLS even if the URL forgot ?sslmode=require.
+    if os.environ.get("DATABASE_SSL_REQUIRE", "0") == "1":
+        _db["OPTIONS"].setdefault("sslmode", "require")
+    # Give up quickly on an unreachable server instead of hanging a request.
+    _db["OPTIONS"].setdefault("connect_timeout", int(os.environ.get("DATABASE_CONNECT_TIMEOUT", "10")))
+    # Transaction-mode poolers (PgBouncer: Neon "-pooler" hosts, Supabase port 6543) cannot keep
+    # server-side cursors open between transactions, and close server connections themselves.
+    _pooled = os.environ.get("DATABASE_POOLER")
+    if _pooled is None:
+        _pooled = "1" if ("-pooler." in str(_db.get("HOST", "")) or str(_db.get("PORT", "")) == "6543") else "0"
+    if _pooled == "1":
+        _db["DISABLE_SERVER_SIDE_CURSORS"] = True
+        _db["CONN_MAX_AGE"] = 0
+
+# Redis: REDIS_URL, e.g. redis://localhost:6379/0, or a hosted one such as
+# redis://default:PASSWORD@redis-12345.c1.asia-south1-1.gce.cloud.redislabs.com:12345 (Redis Cloud)
+# or rediss://default:PASSWORD@name.upstash.io:6379 (rediss = TLS).
+# REDIS_KEY_PREFIX keeps two copies of the site apart when they share one Redis database
+# (e.g. your PC and the public server): without it their game groups would mix.
+REDIS_URL = os.environ.get("REDIS_URL", "")
+REDIS_KEY_PREFIX = os.environ.get("REDIS_KEY_PREFIX", "")
 
 # Channels: Redis when REDIS_URL is set, in-memory otherwise (single process only).
-REDIS_URL = os.environ.get("REDIS_URL", "")
 if REDIS_URL:
     CHANNEL_LAYERS = {
         "default": {
             "BACKEND": "channels_redis.core.RedisChannelLayer",
             # channels-redis waits up to 5 s for new messages (BZPOPMIN). redis-py 8 gives
             # up reading after 5 s by default, which killed every idle WebSocket every
-            # 5 s. Read timeout must be longer than that wait.
-            "CONFIG": {"hosts": [{"address": REDIS_URL, "socket_timeout": 15,
-                                  "socket_connect_timeout": 5}]},
+            # 5 s. Read timeout must be longer than that wait. health_check_interval pings
+            # connections a hosted Redis may have dropped while idle.
+            "CONFIG": {
+                "hosts": [{"address": REDIS_URL, "socket_timeout": 15,
+                           "socket_connect_timeout": 5, "health_check_interval": 30}],
+                "prefix": f"{REDIS_KEY_PREFIX}asgi",
+            },
         }
     }
 else:
@@ -97,7 +125,14 @@ else:
 # Used by the simple rate limiter. Use Redis in production so limits are shared
 # across workers.
 if REDIS_URL:
-    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL}}
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+            "KEY_PREFIX": REDIS_KEY_PREFIX,
+            "OPTIONS": {"socket_timeout": 5, "socket_connect_timeout": 5, "health_check_interval": 30},
+        }
+    }
 else:
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
