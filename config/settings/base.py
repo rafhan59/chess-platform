@@ -84,7 +84,11 @@ if REDIS_URL:
     CHANNEL_LAYERS = {
         "default": {
             "BACKEND": "channels_redis.core.RedisChannelLayer",
-            "CONFIG": {"hosts": [REDIS_URL]},
+            # channels-redis waits up to 5 s for new messages (BZPOPMIN). redis-py 8 gives
+            # up reading after 5 s by default, which killed every idle WebSocket every
+            # 5 s. Read timeout must be longer than that wait.
+            "CONFIG": {"hosts": [{"address": REDIS_URL, "socket_timeout": 15,
+                                  "socket_connect_timeout": 5}]},
         }
     }
 else:
