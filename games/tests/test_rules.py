@@ -4,7 +4,7 @@ import chess
 from django.test import TestCase
 
 from games import rules, services
-from games.models import GameStatus, Termination
+from games.models import Game, GameStatus, Termination
 
 from .helpers import active_game, play
 
@@ -187,3 +187,77 @@ class RulesModuleTests(TestCase):
     def test_replay_keeps_repetition_history(self):
         board = rules.build_board(chess.STARTING_FEN, ["g1f3", "g8f6", "f3g1", "f6g8"] * 2)
         self.assertTrue(board.is_repetition(3))
+
+
+class ClockTests(TestCase):
+    def _game(self, tc="3+2"):
+        from .helpers import active_game
+        return active_game(time_control=tc)
+
+    def _age_clock(self, game, ms):
+        from datetime import timedelta
+        from django.utils import timezone
+        Game.objects.filter(pk=game.pk).update(clock_updated_at=timezone.now() - timedelta(milliseconds=ms))
+        game.refresh_from_db()
+
+    def test_first_move_of_each_side_is_untimed(self):
+        game, _, w, b = self._game()
+        self._age_clock(game, 500_000)  # long wait before White's first move
+        game = play(game, w, b, ["e2e4"])
+        self._age_clock(game, 500_000)
+        game = play(game, w, b, ["e7e5"])
+        self.assertEqual((game.white_time_ms, game.black_time_ms), (180_000, 180_000))
+        self.assertEqual(services.clock_running(game), "white")
+
+    def test_time_is_charged_and_increment_added(self):
+        game, _, w, b = self._game()
+        game = play(game, w, b, ["e2e4", "e7e5"])
+        self._age_clock(game, 10_000)
+        game = play(game, w, b, ["g1f3"])
+        # 180 s - 10 s used + 2 s increment
+        self.assertAlmostEqual(game.white_time_ms, 172_000, delta=300)
+        self.assertEqual(game.black_time_ms, 180_000)
+        move = game.moves.order_by("-ply").first()
+        self.assertEqual(move.white_time_ms, game.white_time_ms)
+
+    def test_move_after_time_ran_out_loses_on_time(self):
+        game, _, w, b = self._game()
+        game = play(game, w, b, ["e2e4", "e7e5"])
+        self._age_clock(game, 181_000)
+        result = services.make_move(game.id, w, "g1f3", game.ply)
+        self.assertTrue(result.timed_out)
+        game.refresh_from_db()
+        self.assertEqual((game.status, game.result, game.termination), ("completed", "0-1", "timeout"))
+        self.assertEqual(game.white_time_ms, 0)
+        self.assertEqual(game.ply, 2)
+
+    def test_timeout_against_lone_king_is_a_draw(self):
+        game, _, w, b = self._game()
+        # Black has only a king: White flags, but Black could never mate.
+        Game.objects.filter(pk=game.pk).update(initial_fen="4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+                                               fen="4k3/8/8/8/8/8/8/R3K3 w - - 0 1")
+        game.refresh_from_db()
+        game = play(game, w, b, ["a1a2", "e8d8"])
+        self._age_clock(game, 181_000)
+        self.assertIsNotNone(services.check_flag(game.id))
+        game.refresh_from_db()
+        self.assertEqual((game.result, game.termination), ("1/2-1/2", "timeout_vs_insufficient"))
+
+    def test_check_flag_does_nothing_with_time_left_or_no_clock(self):
+        game, _, w, b = self._game()
+        game = play(game, w, b, ["e2e4", "e7e5"])
+        self.assertIsNone(services.check_flag(game.id))
+        game2, _, w2, b2 = self._game("unlimited")
+        game2 = play(game2, w2, b2, ["e2e4", "e7e5"])
+        self._age_clock(game2, 10**9)
+        self.assertIsNone(services.check_flag(game2.id))
+        self.assertIsNone(services.game_state(game2)["clock"])
+
+    def test_resigning_stops_the_clock(self):
+        game, _, w, b = self._game()
+        game = play(game, w, b, ["e2e4", "e7e5"])
+        self._age_clock(game, 5_000)
+        services.resign(game.id, w)
+        game.refresh_from_db()
+        self.assertAlmostEqual(game.white_time_ms, 175_000, delta=300)
+        self.assertEqual(services.game_state(game)["clock"]["running"], None)

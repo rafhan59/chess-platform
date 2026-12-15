@@ -68,6 +68,9 @@ msgstr "সংযোগ নেই। আপনার চাল পাঠান�
 msgid "You"
 msgstr "আপনি"
 
+msgid "To move"
+msgstr "চালের পালা"
+
 #: games/jsstrings.py:17
 msgid "Online"
 msgstr "অনলাইন"
@@ -853,12 +856,14 @@ msgstr "সময় নিয়ন্ত্রণ"
 #: templates/games/rules.html:27
 msgid ""
 "<code>5+3</code> means five minutes each, plus three seconds added after "
-"every move you make. Clocks are shown as a label for now; running clocks and"
-" loss on time are coming next."
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
 msgstr ""
 "<code>5+3</code> মানে প্রত্যেকে পাঁচ মিনিট, আর প্রতিটি চালের পর তিন সেকেন্ড "
-"যোগ হয়। আপাতত ঘড়ি শুধু লেবেল হিসেবে দেখানো হয়; চলমান ঘড়ি ও সময় শেষে হার"
-" শিগগিরই আসছে।"
+"যোগ হয়। আপনার প্রথম চালের পর আপনার ঘড়ি চলা শুরু করে। সময় শূন্যে পৌঁছালে "
+"আপনি হারবেন, তবে প্রতিপক্ষের কাছে কিস্তিমাত করার মতো ঘুঁটি না থাকলে খেলা ড্র"
+" হবে।"
 
 #: templates/games/rules.html:29
 msgid "Invitations and connections"

@@ -19,6 +19,9 @@ let retry = 0
 let orientation = seat
 let pendingMove = false
 let opponentOnline = false
+let offlineTimer = null
+let clock = null          // {white_ms, black_ms, running, at}: `at` = performance.now() on receipt
+let flagSent = false
 let board = null
 let mode = null
 const look = {piece_set: ids.pieceSet || "wood", board_style: ids.boardStyle || "classic"}
@@ -86,6 +89,8 @@ function handle(msg) {
             pendingMove = false
             const previous = state
             const captured = msg.type === "move_made" && wasCapture(previous, msg.move)
+            state = msg
+            setClock(msg) // only fresh server snapshots restart the local countdown
             render(msg, msg.type === "move_made")
             // Banner only for a game that ends while this page is open, not on reloads.
             if (msg.status === "completed" && previous && previous.status !== "completed") {
@@ -103,12 +108,7 @@ function handle(msg) {
         case "player_connected":
         case "player_present":
         case "player_disconnected":
-            if (msg.color !== seat) {
-                const online = msg.type !== "player_disconnected"
-                opponentOnline = online
-                if (state) renderPlayers(state)
-                if (!online && state && state.status === "active") flash(t("opponent_dropped"))
-            }
+            if (msg.color !== seat) setOpponentOnline(msg.type !== "player_disconnected")
             break
         case "error":
             pendingMove = false
@@ -117,6 +117,60 @@ function handle(msg) {
             break
     }
 }
+
+// The opponent only shows as offline if they stay gone for a moment: closing one of
+// two tabs, or a page reload, sends "disconnected" just before "present".
+function setOpponentOnline(online) {
+    clearTimeout(offlineTimer)
+    if (online) {
+        opponentOnline = true
+        if (state) renderPlayers(state)
+        return
+    }
+    offlineTimer = setTimeout(() => {
+        opponentOnline = false
+        if (state) renderPlayers(state)
+        if (state && state.status === "active") flash(t("opponent_dropped"))
+    }, 1500)
+}
+
+// ------------------------------------------------------------------ clocks
+
+function setClock(s) {
+    clock = s.clock ? {...s.clock, at: performance.now()} : null
+    flagSent = false
+    renderClocks()
+}
+
+function clockLeft(color) {
+    if (!clock) return null
+    let ms = clock[color + "_ms"]
+    if (clock.running === color && state && state.status === "active") ms -= performance.now() - clock.at
+    return Math.max(0, ms)
+}
+
+function formatClock(ms) {
+    if (ms < 10000) return (Math.floor(ms / 100) / 10).toFixed(1) // 9.8
+    const total = Math.ceil(ms / 1000)
+    const h = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, sec = String(total % 60).padStart(2, "0")
+    return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`
+}
+
+function renderClocks() {
+    for (const color of ["white", "black"]) {
+        const el = playerBar(color).querySelector(".clock")
+        const ms = clockLeft(color)
+        el.textContent = ms === null ? "" : formatClock(ms)
+        el.classList.toggle("running", !!clock && clock.running === color && state && state.status === "active")
+        el.classList.toggle("low", ms !== null && ms < 20000)
+    }
+    // Our display reached zero: ask the server to check (it decides, using its own clock).
+    if (clock && clock.running && state && state.status === "active" && !flagSent && clockLeft(clock.running) <= 0) {
+        flagSent = send({type: "flag"})
+    }
+}
+
+setInterval(() => { if (clock && clock.running) renderClocks() }, 100)
 
 // ------------------------------------------------------------------ board look (creator picks)
 
@@ -162,6 +216,7 @@ function render(s, animate) {
     }
     board.setHighlights({lastMove: s.last_move, check})
     renderPlayers(s)
+    renderClocks()
     renderMoves(s.moves)
     renderStatus(s)
 
@@ -181,10 +236,12 @@ function renderPlayers(s) {
         const p = s[color]
         bar.dataset.color = color
         bar.querySelector(".name").textContent = p ? p.name : t("waiting_opponent")
-        bar.classList.toggle("to-move", s.status === "active" && s.turn === color)
+        const toMove = s.status === "active" && s.turn === color
+        bar.classList.toggle("to-move", toMove)
         let presence = ""
         if (color === seat) presence = t("you")
         else if (p) presence = opponentOnline ? t("online") : t("offline")
+        if (toMove) presence = `${t("to_move")} · ${presence}`
         bar.querySelector(".presence").textContent = presence
     }
 }

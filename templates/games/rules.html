@@ -24,7 +24,7 @@
     <ul><li>{% translate "Resign: you lose straight away." %}</li><li>{% translate "Draw offers: coming soon." %}</li></ul>
 
     <h2><span class="badge">{% translate "2" context "step number" %}</span>{% translate "Time controls" %}</h2>
-    <p>{% blocktranslate %}<code>5+3</code> means five minutes each, plus three seconds added after every move you make. Clocks are shown as a label for now; running clocks and loss on time are coming next.{% endblocktranslate %}</p>
+    <p>{% blocktranslate %}<code>5+3</code> means five minutes each, plus three seconds added after every move you make. Your clock starts after your first move. If it reaches zero you lose, unless your opponent has too little material left to ever checkmate: then it is a draw.{% endblocktranslate %}</p>
 
     <h2><span class="badge">{% translate "3" context "step number" %}</span>{% translate "Invitations and connections" %}</h2>
     <p>{% translate "The invitation link is the only way into a private game. The first person to open it and press Join takes the free seat; after that the link only lets the two players back in. If your connection drops, the page reconnects by itself and restores the game. A dropped connection never counts as resigning." %}</p>

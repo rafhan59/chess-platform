@@ -32,6 +32,16 @@ async def connect(player, game):
     return comm, connected, code
 
 
+async def close_code(comm, ok):
+    """Refused connections are accepted and then closed at once, so browsers see the
+    real close code (a close before the handshake shows up as 1006)."""
+    if not ok:
+        return None
+    out = await comm.receive_output(timeout=3)
+    assert out["type"] == "websocket.close", out
+    return out.get("code")
+
+
 async def receive_until(comm, type_):
     while True:
         msg = await comm.receive_json_from(timeout=3)
@@ -90,11 +100,10 @@ class ConsumerTests(TransactionTestCase):
     async def test_outsider_and_anonymous_are_refused(self):
         game, _, w, b = await self._setup()
         (c,) = await sync_to_async(make_players)(1)
-        _, ok, code = await connect(c, game)
-        self.assertFalse(ok)
-        self.assertEqual(code, 4403)
-        _, ok, code = await connect(None, game)
-        self.assertFalse(ok)
+        comm, ok, _ = await connect(c, game)
+        self.assertEqual(await close_code(comm, ok), 4403)
+        comm, ok, _ = await connect(None, game)
+        self.assertEqual(await close_code(comm, ok), 4403)
 
     async def test_reconnect_restores_state(self):
         game, _, w, b = await self._setup()
@@ -175,8 +184,8 @@ class FullStackSocketTests(TransactionTestCase):
 
     async def test_no_cookie_rejected(self):
         game, _, w, b = await sync_to_async(active_game)()
-        _, ok, _ = await self._open(game, None)
-        self.assertFalse(ok)
+        comm, ok, _ = await self._open(game, None)
+        self.assertEqual(await close_code(comm, ok), 4403)
 
     async def test_completed_game_rejects_moves(self):
         game, _, w, b = await sync_to_async(active_game)()
@@ -188,3 +197,43 @@ class FullStackSocketTests(TransactionTestCase):
         await comm.send_json_to({"type": "move", "uci": "e2e4", "ply": 0})
         self.assertEqual((await receive_until(comm, "error"))["code"], "not_active")
         await comm.disconnect()
+
+
+class PresenceTests(TransactionTestCase):
+    async def test_closing_a_second_tab_keeps_the_player_online(self):
+        game, _, w, b = await sync_to_async(active_game)()
+        cb, _, _ = await connect(b, game)
+        await receive_until(cb, "game_state")
+        tab1, _, _ = await connect(w, game)
+        tab2, _, _ = await connect(w, game)
+        await receive_until(tab1, "game_state")
+        await receive_until(tab2, "game_state")
+        await tab2.disconnect()
+        while (await receive_until(cb, "player_disconnected"))["color"] != "white":
+            pass
+        while (await receive_until(cb, "player_present"))["color"] != "white":
+            pass  # tab1 answers that White is still here
+        await tab1.disconnect()
+        await cb.disconnect()
+
+
+class ClockSocketTests(TransactionTestCase):
+    async def test_server_ends_the_game_when_a_clock_runs_out(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        game, _, w, b = await sync_to_async(active_game)(time_control="1+0")
+
+        def setup():
+            from .helpers import play
+            g = play(game, w, b, ["e2e4", "e7e5"])
+            # White's clock started 59.8 s ago: 0.2 s left.
+            services.Game.objects.filter(pk=g.pk).update(
+                clock_updated_at=timezone.now() - timedelta(milliseconds=59800))
+        await sync_to_async(setup)()
+        cb, _, _ = await connect(b, game)
+        state = await receive_until(cb, "game_state")
+        self.assertEqual(state["clock"]["running"], "white")
+        over = await receive_until(cb, "game_over")  # nobody sends anything
+        self.assertEqual((over["result"], over["termination"]), ("0-1", "timeout"))
+        self.assertEqual(over["clock"]["white_ms"], 0)
+        await cb.disconnect()

@@ -795,7 +795,13 @@ export class Board3D {
         const rect = this.renderer.domElement.getBoundingClientRect()
         this.pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1)
         this.raycaster.setFromCamera(this.pointer, this.camera)
-        // Intersect the board plane (y = 0) so pieces never block a click.
+        // A tap on a piece's body means that piece's square, even when the pointer is
+        // above the square behind it. Otherwise use the point on the board plane (y = 0).
+        const owner = new Map()
+        for (const [sq, mesh] of this.pieces) owner.set(mesh, sq)
+        for (const h of this.raycaster.intersectObjects([...this.pieces.values()], true)) {
+            for (let o = h.object; o; o = o.parent) if (owner.has(o)) return owner.get(o)
+        }
         const hit = new THREE.Vector3()
         if (!this.raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit)) return null
         const f = Math.floor(hit.x + 4), r = Math.floor(4 - hit.z)

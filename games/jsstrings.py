@@ -14,6 +14,7 @@ def js_strings():
         "not_connected": _("Not connected. Try again in a moment."),
         "move_not_sent": _("Not connected. Your move was not sent."),
         "you": _("You"),
+        "to_move": _("To move"),
         "online": _("Online"),
         "offline": _("Offline"),
         "waiting_opponent": _("Waiting for opponent"),

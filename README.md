@@ -5,7 +5,7 @@ legal moves and results; PostgreSQL is the permanent record; Redis carries live 
 between server processes.
 
 > **Status: Phase 1 + first milestone.** Two browsers, one invitation link, live legal moves,
-> reconnect after a server restart. Clocks, draw offers, history, statistics, browser caching,
+> reconnect after a server restart, running clocks with loss on time. Draw offers, history, statistics, browser caching,
 > admin tooling and production hardening come in later phases (see the checklist below).
 > This is **not production-ready yet**.
 
@@ -145,7 +145,7 @@ Before enabling ads for visitors in the EU/UK you need a Google-certified consen
 | Token redaction in logs | Implemented, tested (dev server; daphne CLI access log: see limitations) |
 | Board UI: orientation, click/drag/touch, legal-move dots, last move, check, promotion dialog, flip | Implemented, checked in headless Chrome (desktop + mobile size) |
 | Sign up / sign in / sign out | Implemented (basic) |
-| Clocks, increments, time forfeits, timeout vs insufficient material | **Pending (Phase 5)**: fields exist, no ticking yet |
+| Clocks, increments, time forfeits, timeout vs insufficient material | **Done**: server-side clocks, each side's clock starts after its first move, server timer ends the game on time |
 | Draw offers / accept / withdraw | **Pending (Phase 5)**: model exists |
 | Captured pieces display | Pending (Phase 6) |
 | History, replay, PGN, filtering | Pending (Phase 6) |

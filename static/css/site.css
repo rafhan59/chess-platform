@@ -229,7 +229,10 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
 .player-bar .clock { font-variant-numeric: tabular-nums; font-size: 1.25rem; font-weight: 900; color: var(--ink); }
 .player-bar .clock:not(:empty) { background: var(--card); padding: .15rem .55rem; border-radius: 5px; }
 .player-bar.to-move { border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--key)); }
-.player-bar.to-move .presence::before { content: "To move · "; color: var(--green-dark); }
+.player-bar.to-move .presence { color: var(--green-dark); }
+.player-bar .clock.running { background: var(--ink); color: var(--card); }
+.player-bar .clock.low { color: var(--red); }
+.player-bar .clock.low.running { background: var(--red); color: #fff; }
 [data-theme="dark"] .player-bar.to-move .presence::before { color: var(--green); }
 
 .side { display: grid; gap: .9rem; }

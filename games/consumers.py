@@ -4,6 +4,7 @@ Inbound messages (JSON):
   {"type": "move", "uci": "e2e4", "ply": 0, "request_id": "abc"}
   {"type": "resign"}
   {"type": "claim_draw"}
+  {"type": "flag"}                      -> the client's clock shows zero; server checks
   {"type": "sync"}                      -> server replies with game_state
 
 Outbound messages (JSON): {"type": <event>, ...}
@@ -13,6 +14,7 @@ Outbound messages (JSON): {"type": <event>, ...}
 Who is speaking is decided by the session/user on the connection, never by the payload.
 Business rules live in games.services; this class only translates messages.
 """
+import asyncio
 import time
 import uuid
 
@@ -37,15 +39,14 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
         self.player = None
         self.color = None
         self.group = None
+        self._flag_timer = None
         try:
             self.game_id = uuid.UUID(self.scope["url_route"]["kwargs"]["game_id"])
         except ValueError:
-            await self.close(code=CLOSE_NOT_FOUND)
-            return
+            return await self._refuse(CLOSE_NOT_FOUND)
         self.player, self.color = await self._load_seat()
         if self.color is None:
-            await self.close(code=CLOSE_FORBIDDEN)
-            return
+            return await self._refuse(CLOSE_FORBIDDEN)
         self.group = group_name(self.game_id)
         self._window_start = time.monotonic()
         self._window_count = 0
@@ -56,11 +57,20 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
             self.group, {"type": "game.event", "event": "player_connected", "payload": {"color": self.color}}
         )
 
+    async def _refuse(self, code):
+        # Accept first: a close sent before the handshake reaches browsers as code 1006,
+        # and the page would keep reconnecting instead of showing "no access".
+        await self.accept()
+        await self.close(code=code)
+
     async def disconnect(self, code):
+        if self._flag_timer:
+            self._flag_timer.cancel()
         if self.group:
             await self.channel_layer.group_send(
                 self.group,
-                {"type": "game.event", "event": "player_disconnected", "payload": {"color": self.color}},
+                {"type": "game.event", "event": "player_disconnected", "payload": {"color": self.color},
+                 "channel": self.channel_name},
             )
             await self.channel_layer.group_discard(self.group, self.channel_name)
 
@@ -98,6 +108,9 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
             if not all(v is None or isinstance(v, str) for v in (piece_set, board_style)):
                 return await self.send_error("bad_request", "Style values must be strings.")
             await self._run(self._set_style, piece_set, board_style)
+        elif kind == "flag":
+            await self._check_flag()
+            await self.send_state("game_state")
         elif kind == "sync":
             await self.send_state("game_state")
         else:
@@ -118,6 +131,9 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
         if result.duplicate:
             await self.send_state("game_state")
             return
+        if result.timed_out:
+            await self._broadcast_state("game_over")
+            return
         await self._broadcast_state("move_made", {"move": {
             "ply": result.move.ply, "uci": result.move.uci, "san": result.move.san,
         }})
@@ -131,6 +147,28 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
     async def _claim_draw(self):
         await database_sync_to_async(services.claim_draw)(self.game_id, self.player)
         await self._broadcast_state("game_over")
+
+    async def _check_flag(self):
+        if await database_sync_to_async(services.check_flag)(self.game_id):
+            await self._broadcast_state("game_over")
+
+    def _schedule_flag_check(self, state):
+        """Wake up when the running clock should reach zero, so a game ends on time even
+        if nobody moves and both pages are idle. Every connection does this; the row
+        lock in check_flag makes sure only one of them ends the game."""
+        if self._flag_timer:
+            self._flag_timer.cancel()
+            self._flag_timer = None
+        clock = state.get("clock")
+        if state.get("status") != GameStatus.ACTIVE or not clock or not clock.get("running"):
+            return
+        left = clock[f"{clock['running']}_ms"] / 1000
+
+        async def wait_then_check():
+            await asyncio.sleep(max(0, left) + 0.05)
+            self._flag_timer = None
+            await self._check_flag()
+        self._flag_timer = asyncio.create_task(wait_then_check())
 
     async def _set_style(self, piece_set, board_style):
         game = await database_sync_to_async(services.set_style)(
@@ -158,11 +196,20 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
             # Tell the newcomer we are here too (answers are not answered again).
             await self.channel_layer.group_send(self.group, {
                 "type": "game.event", "event": "player_present", "payload": {"color": self.color}})
+        if event == "player_disconnected" and payload.get("color") == self.color \
+                and message.get("channel") != self.channel_name:
+            # Another tab of this same player closed (or an old tab of a reload went
+            # away late). This one is still here, so say so again.
+            await self.channel_layer.group_send(self.group, {
+                "type": "game.event", "event": "player_present", "payload": {"color": self.color}})
+        if "clock" in payload:
+            self._schedule_flag_check(payload)
         payload["you"] = self.color
         await self.send_json({"type": event, **payload})
 
     async def send_state(self, event):
         state = await self._state()
+        self._schedule_flag_check(state)
         await self.send_json({"type": event, **state})
 
     async def send_error(self, code, message):
