@@ -5,3 +5,6 @@ staticfiles/
 .venv/
 venv/
 dump.rdb
+.env.*
+!.env.example
+_backups/
