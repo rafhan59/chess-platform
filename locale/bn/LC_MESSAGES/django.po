@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chessly\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:57+0000\n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,215 +68,216 @@ msgstr "সংযোগ নেই। আপনার চাল পাঠান�
 msgid "You"
 msgstr "আপনি"
 
+#: games/jsstrings.py:17
 msgid "To move"
 msgstr "চালের পালা"
 
-#: games/jsstrings.py:17
+#: games/jsstrings.py:18
 msgid "Online"
 msgstr "অনলাইন"
 
-#: games/jsstrings.py:18
+#: games/jsstrings.py:19
 msgid "Offline"
 msgstr "অফলাইন"
 
-#: games/jsstrings.py:19 games/models.py:12
+#: games/jsstrings.py:20 games/models.py:12
 msgid "Waiting for opponent"
 msgstr "প্রতিপক্ষের অপেক্ষায়"
 
-#: games/jsstrings.py:20
+#: games/jsstrings.py:21
 msgid "Waiting for your friend to join…"
 msgstr "আপনার বন্ধুর যোগ দেওয়ার অপেক্ষা…"
 
-#: games/jsstrings.py:21
+#: games/jsstrings.py:22
 msgid "Your move."
 msgstr "আপনার চাল।"
 
-#: games/jsstrings.py:22
+#: games/jsstrings.py:23
 msgid "Opponent's move."
 msgstr "প্রতিপক্ষের চাল।"
 
-#: games/jsstrings.py:23
+#: games/jsstrings.py:24
 msgid "Check! Your move."
 msgstr "কিস্তি! আপনার চাল।"
 
-#: games/jsstrings.py:24
+#: games/jsstrings.py:25
 msgid "Check. Opponent's move."
 msgstr "কিস্তি। প্রতিপক্ষের চাল।"
 
-#: games/jsstrings.py:25
+#: games/jsstrings.py:26
 #, python-brace-format
 msgid "Game over: {result} ({reason})"
 msgstr "খেলা শেষ: {result} ({reason})"
 
-#: games/jsstrings.py:26
+#: games/jsstrings.py:27
 #, python-brace-format
 msgid "This game is {status}."
 msgstr "এই খেলাটি {status}।"
 
-#: games/jsstrings.py:27
+#: games/jsstrings.py:28
 #, python-brace-format
 msgid "Draw. {reason}."
 msgstr "ড্র। {reason}।"
 
-#: games/jsstrings.py:28
+#: games/jsstrings.py:29
 #, python-brace-format
 msgid "You won ({result}). {reason}."
 msgstr "আপনি জিতেছেন ({result})। {reason}।"
 
-#: games/jsstrings.py:29
+#: games/jsstrings.py:30
 #, python-brace-format
 msgid "You lost ({result}). {reason}."
 msgstr "আপনি হেরেছেন ({result})। {reason}।"
 
-#: games/jsstrings.py:30
+#: games/jsstrings.py:31
 msgid "Draw."
 msgstr "ড্র।"
 
-#: games/jsstrings.py:31
+#: games/jsstrings.py:32
 msgid "Your opponent resigned. You win."
 msgstr "প্রতিপক্ষ হার মেনেছেন। আপনি জিতেছেন।"
 
-#: games/jsstrings.py:32
+#: games/jsstrings.py:33
 msgid "You resigned."
 msgstr "আপনি হার মেনেছেন।"
 
-#: games/jsstrings.py:33
+#: games/jsstrings.py:34
 msgid "You win."
 msgstr "আপনি জিতেছেন।"
 
-#: games/jsstrings.py:34
+#: games/jsstrings.py:35
 msgid "You lose."
 msgstr "আপনি হেরেছেন।"
 
-#: games/jsstrings.py:35 games/models.py:28
+#: games/jsstrings.py:36 games/models.py:28
 msgid "Checkmate"
 msgstr "কিস্তিমাত"
 
-#: games/jsstrings.py:36
+#: games/jsstrings.py:37
 msgid "Resigned"
 msgstr "হার মানা"
 
-#: games/jsstrings.py:37 games/models.py:29
+#: games/jsstrings.py:38 games/models.py:29
 msgid "Stalemate"
 msgstr "অচলাবস্থা"
 
-#: games/jsstrings.py:38 games/models.py:23
+#: games/jsstrings.py:39 games/models.py:23
 msgid "Draw"
 msgstr "ড্র"
 
-#: games/jsstrings.py:39 templates/games/home.html:13
+#: games/jsstrings.py:40 templates/games/home.html:13
 #: templates/games/join.html:11
 msgid "Time"
 msgstr "সময়"
 
-#: games/jsstrings.py:40 games/jsstrings.py:42
+#: games/jsstrings.py:41 games/jsstrings.py:43
 msgid "Game over"
 msgstr "খেলা শেষ"
 
-#: games/jsstrings.py:41
+#: games/jsstrings.py:42
 msgid "You won"
 msgstr "আপনি জিতেছেন"
 
-#: games/jsstrings.py:43
+#: games/jsstrings.py:44
 msgid "Game drawn"
 msgstr "খেলা ড্র"
 
-#: games/jsstrings.py:44
+#: games/jsstrings.py:45
 msgid "View board"
 msgstr "বোর্ড দেখুন"
 
-#: games/jsstrings.py:45 templates/games/game.html:53
+#: games/jsstrings.py:46 templates/games/game.html:53
 msgid "New game"
 msgstr "নতুন খেলা"
 
-#: games/jsstrings.py:46
+#: games/jsstrings.py:47
 msgid "Connected"
 msgstr "সংযুক্ত"
 
-#: games/jsstrings.py:47 templates/games/game.html:30
+#: games/jsstrings.py:48 templates/games/game.html:30
 msgid "Connecting…"
 msgstr "সংযোগ হচ্ছে…"
 
-#: games/jsstrings.py:48
+#: games/jsstrings.py:49
 msgid "Reconnecting…"
 msgstr "আবার সংযোগ হচ্ছে…"
 
-#: games/jsstrings.py:49 templates/games/game.html:82
+#: games/jsstrings.py:50 templates/games/game.html:82
 msgid "2D board"
 msgstr "২ডি বোর্ড"
 
-#: games/jsstrings.py:50
+#: games/jsstrings.py:51
 msgid "3D board"
 msgstr "৩ডি বোর্ড"
 
-#: games/jsstrings.py:51
+#: games/jsstrings.py:52
 #, python-brace-format
 msgid "Promote to {piece}"
 msgstr "{piece} বানান"
 
-#: games/jsstrings.py:52
+#: games/jsstrings.py:53
 msgid "Queen"
 msgstr "মন্ত্রী"
 
-#: games/jsstrings.py:53
+#: games/jsstrings.py:54
 msgid "Rook"
 msgstr "নৌকা"
 
-#: games/jsstrings.py:54
+#: games/jsstrings.py:55
 msgid "Bishop"
 msgstr "হাতি"
 
-#: games/jsstrings.py:55
+#: games/jsstrings.py:56
 msgid "Knight"
 msgstr "ঘোড়া"
 
-#: games/jsstrings.py:56
+#: games/jsstrings.py:57
 msgid "Click again to resign"
 msgstr "হার মানতে আবার চাপুন"
 
-#: games/jsstrings.py:57
+#: games/jsstrings.py:58
 msgid "Link copied. Send it to your friend."
 msgstr "লিংক কপি হয়েছে। বন্ধুকে পাঠিয়ে দিন।"
 
-#: games/jsstrings.py:58
+#: games/jsstrings.py:59
 msgid ""
 "Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
 msgstr "নিজে থেকে কপি করা যায়নি। লিংকটি নির্বাচিত আছে: Ctrl+C (বা ⌘C) চাপুন।"
 
-#: games/jsstrings.py:59
+#: games/jsstrings.py:60
 msgid "cancelled"
 msgstr "বাতিল"
 
-#: games/jsstrings.py:60
+#: games/jsstrings.py:61
 msgid "expired"
 msgstr "মেয়াদোত্তীর্ণ"
 
-#: games/jsstrings.py:61 games/services.py:180
+#: games/jsstrings.py:62 games/services.py:270
 msgid "It is not your turn."
 msgstr "এখন আপনার চাল নয়।"
 
-#: games/jsstrings.py:62
+#: games/jsstrings.py:63
 msgid "That move is not legal."
 msgstr "এই চালটি বৈধ নয়।"
 
-#: games/jsstrings.py:63
+#: games/jsstrings.py:64
 msgid "The board changed. It has been refreshed."
 msgstr "বোর্ড বদলেছে। হালনাগাদ করা হয়েছে।"
 
-#: games/jsstrings.py:64
+#: games/jsstrings.py:65
 msgid "Too many messages. Slow down."
 msgstr "অনেক বেশি বার্তা। একটু ধীরে।"
 
-#: games/jsstrings.py:65 games/services.py:176 games/services.py:219
-#: games/services.py:234
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
 msgid "This game is not in progress."
 msgstr "এই খেলাটি এখন চলছে না।"
 
-#: games/jsstrings.py:66 games/services.py:239
+#: games/jsstrings.py:67 games/services.py:345
 msgid "There is no valid draw claim in this position."
 msgstr "এই অবস্থানে ড্র দাবি করা যায় না।"
 
-#: games/jsstrings.py:67 games/services.py:292
+#: games/jsstrings.py:68 games/services.py:409
 msgid "Only the player who created this game can change its look."
 msgstr "শুধু যিনি খেলাটি তৈরি করেছেন তিনিই চেহারা বদলাতে পারেন।"
 
@@ -376,59 +377,59 @@ msgstr "ক্লাসিক ওক"
 msgid "Rosewood"
 msgstr "রোজউড"
 
-#: games/services.py:41
+#: games/services.py:42
 msgid "Unknown time control."
 msgstr "অজানা সময় নিয়ন্ত্রণ।"
 
-#: games/services.py:43
+#: games/services.py:44
 msgid "Choose white, black or random."
 msgstr "সাদা, কালো বা যেকোনো একটি বেছে নিন।"
 
-#: games/services.py:100 games/views.py:117
+#: games/services.py:101 games/views.py:117
 msgid "This invitation has expired."
 msgstr "এই আমন্ত্রণের মেয়াদ শেষ।"
 
-#: games/services.py:102
+#: games/services.py:103
 msgid "This game is not open for new players."
 msgstr "এই খেলায় নতুন খেলোয়াড় যোগ দিতে পারবেন না।"
 
-#: games/services.py:108
+#: games/services.py:109
 msgid "Both seats are already taken."
 msgstr "দুটি আসনই ইতিমধ্যে নেওয়া হয়েছে।"
 
-#: games/services.py:124
+#: games/services.py:125
 msgid "Only the creator can cancel this room."
 msgstr "শুধু নির্মাতাই এই রুম বাতিল করতে পারেন।"
 
-#: games/services.py:128
+#: games/services.py:129
 msgid "Only a waiting room can be cancelled."
 msgstr "শুধু অপেক্ষমাণ রুম বাতিল করা যায়।"
 
-#: games/services.py:166 games/services.py:215 games/services.py:232
+#: games/services.py:252 games/services.py:313 games/services.py:334
 msgid "You are not playing in this game."
 msgstr "আপনি এই খেলায় খেলছেন না।"
 
-#: games/services.py:172
+#: games/services.py:258
 msgid "Invalid request id."
 msgstr "অবৈধ অনুরোধ আইডি।"
 
-#: games/services.py:178
+#: games/services.py:268
 msgid "Your board was out of date. It has been refreshed."
 msgstr "আপনার বোর্ড পুরোনো ছিল। হালনাগাদ করা হয়েছে।"
 
-#: games/services.py:201
+#: games/services.py:299
 msgid "Another move was committed first."
 msgstr "অন্য একটি চাল আগে জমা হয়েছে।"
 
-#: games/services.py:236
+#: games/services.py:338
 msgid "Only the player to move can claim a draw."
 msgstr "শুধু যার চাল তিনিই ড্র দাবি করতে পারেন।"
 
-#: games/services.py:286
+#: games/services.py:403
 msgid "Unknown piece set."
 msgstr "অজানা ঘুঁটির সেট।"
 
-#: games/services.py:288
+#: games/services.py:405
 msgid "Unknown board style."
 msgstr "অজানা বোর্ডের নকশা।"
 
@@ -503,8 +504,8 @@ msgid "The room was cancelled."
 msgstr "রুমটি বাতিল করা হয়েছে।"
 
 #: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:48
-#: templates/base.html:50
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
 msgid "Sign in"
 msgstr "সাইন ইন"
 
@@ -547,23 +548,27 @@ msgstr "Chessly প্রথম পাতা"
 msgid "Rules and help"
 msgstr "নিয়ম ও সাহায্য"
 
-#: templates/base.html:42
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "ভাষা"
+
+#: templates/base.html:52
 msgid "Switch light or dark theme"
 msgstr "আলো বা অন্ধকার থিম বদলান"
 
-#: templates/base.html:42
+#: templates/base.html:52
 msgid "Light or dark"
 msgstr "আলো বা অন্ধকার"
 
-#: templates/base.html:46
+#: templates/base.html:56
 msgid "Sign out"
 msgstr "সাইন আউট"
 
-#: templates/base.html:62
+#: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
 msgstr "Chessly · বন্ধুর সঙ্গে দাবা, সরাসরি ব্রাউজারে।"
 
-#: templates/base.html:63
+#: templates/base.html:73
 msgid "Rules &amp; help"
 msgstr "নিয়ম ও সাহায্য"
 
@@ -634,6 +639,11 @@ msgstr "ফলাফল"
 #: templates/games/game.html:57
 msgid "Moves"
 msgstr "চাল"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "এখনও কোনো চাল নেই।"
 
 #: templates/games/game.html:63
 msgid "Board look"
@@ -916,15 +926,9 @@ msgctxt "step number"
 msgid "5"
 msgstr "৫"
 
-#: templates/games/rules.html:36
-msgid "Language"
-msgstr "ভাষা"
-
 #: templates/games/rules.html:37
-msgid ""
-"Use the language button at the top of the page to switch between English and"
-" Bangla."
-msgstr "ইংরেজি ও বাংলার মধ্যে বদলাতে পাতার উপরের ভাষা বোতামটি ব্যবহার করুন।"
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr "আপনার ভাষা বেছে নিতে পাতার ওপরের ভাষা মেনু ব্যবহার করুন।"
 
 #: templates/games/unavailable.html:3
 msgid "Game unavailable"

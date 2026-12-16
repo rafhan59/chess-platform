@@ -255,7 +255,7 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
 .moves li::before { counter-increment: mv; content: counter(mv) "."; color: var(--muted); font-weight: 600; }
 .moves li span:not(:empty) { background: var(--key); border-radius: 5px; padding: .2rem .5rem; }
 .moves li:last-child span:not(:empty):last-of-type { background: var(--green); color: #fff; }
-.moves:empty::after { content: "No moves yet."; display: block; padding: .3rem 0; color: var(--muted); font-size: .9rem; }
+.moves:empty::after { content: attr(data-empty); display: block; padding: .3rem 0; color: var(--muted); font-size: .9rem; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .actions button { font-size: .85rem; padding: 0 .6rem; }
 
@@ -379,7 +379,7 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
 #board.board-2d .cm-chessboard .board .square.white { fill: var(--sq-light); }
 #board.board-2d .cm-chessboard .board .square.black { fill: var(--sq-dark); }
 
-/* ---------- Bangla ---------- */
+/* ---------- languages ---------- */
 @font-face {
   font-family: "Kalpurush";
   src: url("../fonts/kalpurush-bengali.woff2") format("woff2");
@@ -387,15 +387,62 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
   font-display: swap;
   unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
 }
-/* Kalpurush only has Bengali letters (subset), so Latin text and digits fall through to
-   Montserrat. Bengali is never letter-spaced (it breaks conjuncts) or upper-cased. */
-body, button, input, select, .logo, .icon-btn, .button, .prose code { font-family: "Kalpurush", "Montserrat", "Segoe UI", Arial, sans-serif; }
+/* Kalpurush only has Bengali letters (subset) and Montserrat only Latin, so every other script
+   falls through to --script-fonts: the system font for that script on Windows, macOS/iOS,
+   then Android/Linux (Noto). Set per language with :lang(), which also matches the menu items. */
+:root { --script-fonts: "Nirmala UI", "Noto Sans"; }
+:lang(zh) { --script-fonts: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC"; }
+:lang(ja) { --script-fonts: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"; }
+:lang(ko) { --script-fonts: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR"; }
+:lang(hi) { --script-fonts: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", Mangal; }
+:lang(ta) { --script-fonts: "Nirmala UI", "Tamil Sangam MN", "Noto Sans Tamil", Latha; }
+:lang(ml) { --script-fonts: "Nirmala UI", "Malayalam Sangam MN", "Noto Sans Malayalam", Kartika; }
+:lang(si) { --script-fonts: "Nirmala UI", "Sinhala Sangam MN", "Noto Sans Sinhala", "Iskoola Pota"; }
+:lang(my) { --script-fonts: "Myanmar Text", "Myanmar Sangam MN", "Noto Sans Myanmar", Padauk; }
+body, button, input, select, .logo, .icon-btn, .button, .prose code, .lang-list button {
+  font-family: "Kalpurush", "Montserrat", var(--script-fonts), "Segoe UI", Arial, sans-serif;
+}
 html[lang="bn"] body { font-size: 18.5px; }
-html[lang="bn"] :is(h1, h2, h3, .section-title, .legend, .field > span, .big, .outline, .block h2, .step h3, .mode h3, .keys.five span b,
+/* Non-Latin scripts: no letter-spacing (it breaks conjuncts and CJK rhythm), no upper-casing,
+   taller lines for stacked vowel signs. */
+html:is(:lang(bn), :lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my))
+  :is(h1, h2, h3, .section-title, .legend, .field > span, .big, .outline, .block h2, .step h3, .mode h3, .keys.five span b,
   .keys span small, .keys.four span b, .player-bar .presence, .gameover-label, .facts dt, .promotion p, .prose h2, .ad-label) {
   letter-spacing: 0; text-transform: none;
 }
-html[lang="bn"] :is(h1, h2, h3, .status, .section-title) { line-height: 1.35; }
-.lang-btn { font-size: .85rem; min-width: 52px; }
-.lang-btn[lang="bn"] { font-family: "Kalpurush", sans-serif; font-size: 1rem; font-weight: 400; }
-html[lang="bn"] :is(.legend, .field > span, .block h2, .gameover-label, .keys span small, .player-bar .presence) { font-size: .88rem; font-weight: 600; }
+html:is(:lang(bn), :lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my)) :is(h1, h2, h3, .status, .section-title) { line-height: 1.35; }
+html:lang(my) body { line-height: 1.75; }
+html:lang(my) :is(h1, h2, h3, .status, .section-title) { line-height: 1.6; }
+html[lang="bn"] .keys span small { font-size: .88rem; font-weight: 600; }
+html:is(:lang(bn), :lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my)) :is(.legend, .field > span, .block h2, .gameover-label, .player-bar .presence) { font-size: .88rem; font-weight: 600; }
+html:is(:lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span small { font-weight: 600; }
+/* Tamil, Malayalam, Sinhala and Burmese words run long: smaller key labels so whole words fit. */
+html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span { padding-inline: .25rem; text-align: center; }
+html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys.three span b { font-size: .88rem; font-weight: 700; }
+html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span small { font-size: .62rem; }
+.keys > label { min-width: 0; }
+.keys span small { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span small { font-size: .56rem; }
+}
+
+/* language menu */
+.lang-menu { position: relative; }
+.lang-menu > summary { list-style: none; user-select: none; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-btn { font-size: .85rem; font-weight: 600; }
+.lang-btn .caret { width: 14px; height: 14px; transition: transform .15s; }
+.lang-menu[open] > summary .caret { transform: rotate(180deg); }
+.lang-menu[open] > summary { background: var(--key-hover); }
+.flag { width: 22px; height: 16px; flex: none; border-radius: 3px; object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .14); }
+.lang-list { position: absolute; z-index: 50; right: 0; top: calc(100% + 6px); margin: 0; padding: .35rem;
+  min-width: 220px; max-height: min(70vh, 560px); overflow-y: auto; display: grid; gap: 2px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg, 12px); box-shadow: var(--shadow); }
+.lang-list button { justify-content: flex-start; gap: .7rem; width: 100%; min-height: 40px; padding: 0 .75rem;
+  background: transparent; color: var(--ink); font-size: .95rem; font-weight: 600; border-radius: var(--r); }
+.lang-list button:hover, .lang-list button:focus-visible { background: var(--key); }
+.lang-list button[aria-current="true"] { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.lang-list button[aria-current="true"]::after { content: ""; margin-left: auto; width: 7px; height: 12px;
+  border: solid var(--green); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.lang-list button:active { transform: none; }

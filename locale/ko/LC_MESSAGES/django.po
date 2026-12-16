@@ -1,0 +1,919 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chessly\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
+"PO-Revision-Date: 2026-12-16 09:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: games/forms.py:14
+msgid "Random"
+msgstr "무작위"
+
+#: games/forms.py:14 games/models.py:42 templates/games/join.html:12
+msgid "White"
+msgstr "백"
+
+#: games/forms.py:14 games/models.py:43 templates/games/join.html:12
+msgid "Black"
+msgstr "흑"
+
+#: games/forms.py:16 templates/games/home.html:25
+msgid "Play as"
+msgstr "내 색"
+
+#: games/forms.py:19 games/forms.py:24
+msgid "Your name (optional)"
+msgstr "이름 (선택)"
+
+#: games/forms.py:20
+msgid "Guest"
+msgstr "게스트"
+
+#: games/jsstrings.py:11
+msgid "You do not have access to this game."
+msgstr "이 대국에 접근할 수 없습니다."
+
+#: games/jsstrings.py:12 games/views.py:116
+msgid "The creator cancelled this room."
+msgstr "만든 사람이 이 방을 취소했습니다."
+
+#: games/jsstrings.py:13
+msgid "Your opponent lost connection. They can rejoin with the same link."
+msgstr "상대의 연결이 끊어졌습니다. 같은 링크로 다시 들어올 수 있습니다."
+
+#: games/jsstrings.py:14
+msgid "Not connected. Try again in a moment."
+msgstr "연결되지 않았습니다. 잠시 후 다시 시도하세요."
+
+#: games/jsstrings.py:15
+msgid "Not connected. Your move was not sent."
+msgstr "연결되지 않았습니다. 수가 전송되지 않았습니다."
+
+#: games/jsstrings.py:16
+msgid "You"
+msgstr "나"
+
+#: games/jsstrings.py:17
+msgid "To move"
+msgstr "차례"
+
+#: games/jsstrings.py:18
+msgid "Online"
+msgstr "온라인"
+
+#: games/jsstrings.py:19
+msgid "Offline"
+msgstr "오프라인"
+
+#: games/jsstrings.py:20 games/models.py:12
+msgid "Waiting for opponent"
+msgstr "상대를 기다리는 중"
+
+#: games/jsstrings.py:21
+msgid "Waiting for your friend to join…"
+msgstr "친구가 들어오기를 기다리는 중…"
+
+#: games/jsstrings.py:22
+msgid "Your move."
+msgstr "내 차례입니다."
+
+#: games/jsstrings.py:23
+msgid "Opponent's move."
+msgstr "상대 차례입니다."
+
+#: games/jsstrings.py:24
+msgid "Check! Your move."
+msgstr "체크! 내 차례입니다."
+
+#: games/jsstrings.py:25
+msgid "Check. Opponent's move."
+msgstr "체크. 상대 차례입니다."
+
+#: games/jsstrings.py:26
+#, python-brace-format
+msgid "Game over: {result} ({reason})"
+msgstr "대국 종료: {result} ({reason})"
+
+#: games/jsstrings.py:27
+#, python-brace-format
+msgid "This game is {status}."
+msgstr "이 대국은 {status} 상태입니다."
+
+#: games/jsstrings.py:28
+#, python-brace-format
+msgid "Draw. {reason}."
+msgstr "무승부. {reason}."
+
+#: games/jsstrings.py:29
+#, python-brace-format
+msgid "You won ({result}). {reason}."
+msgstr "승리했습니다 ({result}). {reason}."
+
+#: games/jsstrings.py:30
+#, python-brace-format
+msgid "You lost ({result}). {reason}."
+msgstr "패배했습니다 ({result}). {reason}."
+
+#: games/jsstrings.py:31
+msgid "Draw."
+msgstr "무승부."
+
+#: games/jsstrings.py:32
+msgid "Your opponent resigned. You win."
+msgstr "상대가 기권했습니다. 승리했습니다."
+
+#: games/jsstrings.py:33
+msgid "You resigned."
+msgstr "기권했습니다."
+
+#: games/jsstrings.py:34
+msgid "You win."
+msgstr "승리했습니다."
+
+#: games/jsstrings.py:35
+msgid "You lose."
+msgstr "패배했습니다."
+
+#: games/jsstrings.py:36 games/models.py:28
+msgid "Checkmate"
+msgstr "체크메이트"
+
+#: games/jsstrings.py:37
+msgid "Resigned"
+msgstr "기권"
+
+#: games/jsstrings.py:38 games/models.py:29
+msgid "Stalemate"
+msgstr "스테일메이트"
+
+#: games/jsstrings.py:39 games/models.py:23
+msgid "Draw"
+msgstr "무승부"
+
+#: games/jsstrings.py:40 templates/games/home.html:13
+#: templates/games/join.html:11
+msgid "Time"
+msgstr "시간"
+
+#: games/jsstrings.py:41 games/jsstrings.py:43
+msgid "Game over"
+msgstr "대국 종료"
+
+#: games/jsstrings.py:42
+msgid "You won"
+msgstr "승리"
+
+#: games/jsstrings.py:44
+msgid "Game drawn"
+msgstr "무승부"
+
+#: games/jsstrings.py:45
+msgid "View board"
+msgstr "보드 보기"
+
+#: games/jsstrings.py:46 templates/games/game.html:53
+msgid "New game"
+msgstr "새 대국"
+
+#: games/jsstrings.py:47
+msgid "Connected"
+msgstr "연결됨"
+
+#: games/jsstrings.py:48 templates/games/game.html:30
+msgid "Connecting…"
+msgstr "연결 중…"
+
+#: games/jsstrings.py:49
+msgid "Reconnecting…"
+msgstr "다시 연결 중…"
+
+#: games/jsstrings.py:50 templates/games/game.html:82
+msgid "2D board"
+msgstr "2D 보드"
+
+#: games/jsstrings.py:51
+msgid "3D board"
+msgstr "3D 보드"
+
+#: games/jsstrings.py:52
+#, python-brace-format
+msgid "Promote to {piece}"
+msgstr "{piece}(으)로 승진"
+
+#: games/jsstrings.py:53
+msgid "Queen"
+msgstr "퀸"
+
+#: games/jsstrings.py:54
+msgid "Rook"
+msgstr "룩"
+
+#: games/jsstrings.py:55
+msgid "Bishop"
+msgstr "비숍"
+
+#: games/jsstrings.py:56
+msgid "Knight"
+msgstr "나이트"
+
+#: games/jsstrings.py:57
+msgid "Click again to resign"
+msgstr "한 번 더 클릭하면 기권합니다"
+
+#: games/jsstrings.py:58
+msgid "Link copied. Send it to your friend."
+msgstr "링크를 복사했습니다. 친구에게 보내세요."
+
+#: games/jsstrings.py:59
+msgid ""
+"Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+msgstr "자동으로 복사하지 못했습니다. 링크가 선택되어 있으니 Ctrl+C(또는 ⌘C)를 누르세요."
+
+#: games/jsstrings.py:60
+msgid "cancelled"
+msgstr "취소됨"
+
+#: games/jsstrings.py:61
+msgid "expired"
+msgstr "만료됨"
+
+#: games/jsstrings.py:62 games/services.py:270
+msgid "It is not your turn."
+msgstr "내 차례가 아닙니다."
+
+#: games/jsstrings.py:63
+msgid "That move is not legal."
+msgstr "규칙에 맞지 않는 수입니다."
+
+#: games/jsstrings.py:64
+msgid "The board changed. It has been refreshed."
+msgstr "보드가 바뀌어 새로 고쳤습니다."
+
+#: games/jsstrings.py:65
+msgid "Too many messages. Slow down."
+msgstr "메시지가 너무 많습니다. 천천히 하세요."
+
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
+msgid "This game is not in progress."
+msgstr "진행 중인 대국이 아닙니다."
+
+#: games/jsstrings.py:67 games/services.py:345
+msgid "There is no valid draw claim in this position."
+msgstr "이 국면에서는 무승부를 요청할 수 없습니다."
+
+#: games/jsstrings.py:68 games/services.py:409
+msgid "Only the player who created this game can change its look."
+msgstr "이 대국을 만든 플레이어만 모양을 바꿀 수 있습니다."
+
+#: games/models.py:13
+msgid "In progress"
+msgstr "진행 중"
+
+#: games/models.py:14
+msgid "Completed"
+msgstr "완료"
+
+#: games/models.py:15
+msgid "Cancelled"
+msgstr "취소됨"
+
+#: games/models.py:16
+msgid "Expired"
+msgstr "만료됨"
+
+#: games/models.py:20
+msgid "No result"
+msgstr "결과 없음"
+
+#: games/models.py:21
+msgid "White wins"
+msgstr "백 승리"
+
+#: games/models.py:22
+msgid "Black wins"
+msgstr "흑 승리"
+
+#: games/models.py:27
+msgid "Not finished"
+msgstr "끝나지 않음"
+
+#: games/models.py:30
+msgid "Insufficient material"
+msgstr "기물 부족"
+
+#: games/models.py:31
+msgid "Seventy-five-move rule"
+msgstr "75수 규칙"
+
+#: games/models.py:32
+msgid "Fivefold repetition"
+msgstr "5회 동형 반복"
+
+#: games/models.py:33
+msgid "Threefold repetition (claimed)"
+msgstr "3회 동형 반복 (요청)"
+
+#: games/models.py:34
+msgid "Fifty-move rule (claimed)"
+msgstr "50수 규칙 (요청)"
+
+#: games/models.py:35
+msgid "Draw by agreement"
+msgstr "합의 무승부"
+
+#: games/models.py:36
+msgid "Resignation"
+msgstr "기권"
+
+#: games/models.py:37
+msgid "Loss on time"
+msgstr "시간패"
+
+#: games/models.py:38
+msgid "Time out, opponent cannot mate"
+msgstr "시간 초과, 상대가 메이트할 수 없음"
+
+#: games/models.py:47
+msgid "Black & white"
+msgstr "흑백"
+
+#: games/models.py:48
+msgid "Wood"
+msgstr "나무"
+
+#: games/models.py:49 games/models.py:57
+msgid "Glass"
+msgstr "유리"
+
+#: games/models.py:50 games/models.py:58
+msgid "Marble"
+msgstr "대리석"
+
+#: games/models.py:51
+msgid "Metal"
+msgstr "금속"
+
+#: games/models.py:55
+msgid "Classic oak"
+msgstr "클래식 오크"
+
+#: games/models.py:56
+msgid "Rosewood"
+msgstr "로즈우드"
+
+#: games/services.py:42
+msgid "Unknown time control."
+msgstr "알 수 없는 시간 제한입니다."
+
+#: games/services.py:44
+msgid "Choose white, black or random."
+msgstr "백, 흑, 무작위 중에서 고르세요."
+
+#: games/services.py:101 games/views.py:117
+msgid "This invitation has expired."
+msgstr "이 초대는 만료되었습니다."
+
+#: games/services.py:103
+msgid "This game is not open for new players."
+msgstr "이 대국은 새 플레이어를 받지 않습니다."
+
+#: games/services.py:109
+msgid "Both seats are already taken."
+msgstr "두 자리가 모두 찼습니다."
+
+#: games/services.py:125
+msgid "Only the creator can cancel this room."
+msgstr "방을 만든 사람만 취소할 수 있습니다."
+
+#: games/services.py:129
+msgid "Only a waiting room can be cancelled."
+msgstr "대기 중인 방만 취소할 수 있습니다."
+
+#: games/services.py:252 games/services.py:313 games/services.py:334
+msgid "You are not playing in this game."
+msgstr "이 대국의 플레이어가 아닙니다."
+
+#: games/services.py:258
+msgid "Invalid request id."
+msgstr "잘못된 요청 ID입니다."
+
+#: games/services.py:268
+msgid "Your board was out of date. It has been refreshed."
+msgstr "보드가 최신이 아니어서 새로 고쳤습니다."
+
+#: games/services.py:299
+msgid "Another move was committed first."
+msgstr "다른 수가 먼저 기록되었습니다."
+
+#: games/services.py:338
+msgid "Only the player to move can claim a draw."
+msgstr "차례인 플레이어만 무승부를 요청할 수 있습니다."
+
+#: games/services.py:403
+msgid "Unknown piece set."
+msgstr "알 수 없는 기물 세트입니다."
+
+#: games/services.py:405
+msgid "Unknown board style."
+msgstr "알 수 없는 보드 스타일입니다."
+
+#: games/timecontrols.py:6 games/views.py:26
+msgid "Bullet"
+msgstr "불릿"
+
+#: games/timecontrols.py:6 games/views.py:27
+msgid "Blitz"
+msgstr "블리츠"
+
+#: games/timecontrols.py:6 games/views.py:28
+msgid "Rapid"
+msgstr "래피드"
+
+#: games/timecontrols.py:7 games/views.py:29
+msgid "Classical"
+msgstr "클래식"
+
+#: games/timecontrols.py:7 games/views.py:30 templates/games/game.html:31
+#: templates/games/join.html:11
+msgid "No clock"
+msgstr "시간 제한 없음"
+
+#: games/views.py:26
+msgid "One minute each. Pure instinct."
+msgstr "각자 1분. 순수한 직감."
+
+#: games/views.py:27
+msgid "Three minutes, two seconds a move."
+msgstr "3분, 한 수마다 2초 추가."
+
+#: games/views.py:28
+msgid "Ten minutes. Time to think."
+msgstr "10분. 생각할 시간."
+
+#: games/views.py:29
+msgid "Half an hour each. Slow and deep."
+msgstr "각자 30분. 느리고 깊게."
+
+#: games/views.py:30
+msgid "Take as long as you like."
+msgstr "원하는 만큼 시간을 쓰세요."
+
+#: games/views.py:74
+msgid "You are creating games too quickly. Please wait a minute."
+msgstr "대국을 너무 빨리 만들고 있습니다. 1분만 기다려 주세요."
+
+#: games/views.py:94
+msgid "This invitation link is not valid."
+msgstr "유효하지 않은 초대 링크입니다."
+
+#: games/views.py:102
+#, python-brace-format
+msgid "This room was {status}."
+msgstr "이 방은 {status} 상태입니다."
+
+#: games/views.py:114
+msgid "Both seats in this game are taken. Spectating is not available."
+msgstr "이 대국의 두 자리가 모두 찼습니다. 관전은 지원하지 않습니다."
+
+#: games/views.py:115
+msgid "This game has finished."
+msgstr "이 대국은 끝났습니다."
+
+#: games/views.py:127
+msgid "Too many join attempts. Please wait a minute."
+msgstr "참가 시도가 너무 많습니다. 1분만 기다려 주세요."
+
+#: games/views.py:153
+msgid "The room was cancelled."
+msgstr "방이 취소되었습니다."
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
+msgid "Sign in"
+msgstr "로그인"
+
+#: templates/accounts/login.html:13
+#, python-format
+msgid ""
+"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
+"a guest."
+msgstr "계정이 없나요? <a href=\"%(signup_url)s\">계정 만들기</a>. 게스트로도 플레이할 수 있습니다."
+
+#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
+#: templates/accounts/signup.html:12
+msgid "Create account"
+msgstr "계정 만들기"
+
+#: templates/accounts/signup.html:8
+msgid ""
+"An account keeps your games across devices. Games you played as a guest in "
+"this browser come with you."
+msgstr "계정이 있으면 모든 기기에서 대국 기록이 유지됩니다. 이 브라우저에서 게스트로 둔 대국도 함께 옮겨집니다."
+
+#: templates/base.html:8
+msgid ""
+"Play chess with a friend in your browser. Create a game, send the link, play"
+" live."
+msgstr "브라우저에서 친구와 체스를 두세요. 대국을 만들고, 링크를 보내고, 실시간으로 두세요."
+
+#: templates/base.html:26
+msgid "Chessly home"
+msgstr "Chessly 홈"
+
+#: templates/base.html:34 templates/games/rules.html:3
+#: templates/games/rules.html:7
+msgid "Rules and help"
+msgstr "규칙 및 도움말"
+
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "언어"
+
+#: templates/base.html:52
+msgid "Switch light or dark theme"
+msgstr "밝은 테마와 어두운 테마 전환"
+
+#: templates/base.html:52
+msgid "Light or dark"
+msgstr "밝게 또는 어둡게"
+
+#: templates/base.html:56
+msgid "Sign out"
+msgstr "로그아웃"
+
+#: templates/base.html:72
+msgid "Chessly · chess with a friend, right in the browser."
+msgstr "Chessly · 브라우저에서 바로 친구와 두는 체스."
+
+#: templates/base.html:73
+msgid "Rules &amp; help"
+msgstr "규칙 및 도움말"
+
+#: templates/games/game.html:3
+msgid "Game"
+msgstr "대국"
+
+#: templates/games/game.html:11 templates/games/game.html:71
+msgid "Board"
+msgstr "보드"
+
+#: templates/games/game.html:14
+msgid "Chessboard. Tap a piece, then tap a marked square."
+msgstr "체스판. 기물을 누른 다음 표시된 칸을 누르세요."
+
+#: templates/games/game.html:15
+msgid "Choose a piece for promotion"
+msgstr "승진할 기물을 고르세요"
+
+#: templates/games/game.html:16
+msgid "Promote to"
+msgstr "승진"
+
+#: templates/games/game.html:18
+msgid "Cancel"
+msgstr "취소"
+
+#: templates/games/game.html:22
+msgid ""
+"Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
+" pinch to zoom."
+msgstr "기물을 누른 다음 표시된 칸을 누르세요. 3D에서는 드래그해서 카메라를 돌리고, 스크롤하거나 두 손가락으로 확대·축소하세요."
+
+#: templates/games/game.html:27
+msgid "Status"
+msgstr "상태"
+
+#: templates/games/game.html:28
+msgid "Loading game…"
+msgstr "대국 불러오는 중…"
+
+#: templates/games/game.html:36
+msgid "Invite"
+msgstr "초대"
+
+#: templates/games/game.html:37
+msgid "Send this link to your opponent. The game starts when they join."
+msgstr "이 링크를 상대에게 보내세요. 상대가 들어오면 대국이 시작됩니다."
+
+#: templates/games/game.html:39
+msgid "Invitation link"
+msgstr "초대 링크"
+
+#: templates/games/game.html:40
+msgid "Copy"
+msgstr "복사"
+
+#: templates/games/game.html:45
+msgid "Cancel room"
+msgstr "방 취소"
+
+#: templates/games/game.html:51
+msgid "Result"
+msgstr "결과"
+
+#: templates/games/game.html:57
+msgid "Moves"
+msgstr "기보"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "아직 둔 수가 없습니다."
+
+#: templates/games/game.html:63
+msgid "Board look"
+msgstr "보드 모양"
+
+#: templates/games/game.html:65
+msgid "Pieces"
+msgstr "기물"
+
+#: templates/games/game.html:76
+msgid "You made this game, so you pick the look. Your opponent sees it too."
+msgstr "이 대국을 만들었으니 모양을 고를 수 있습니다. 상대에게도 똑같이 보입니다."
+
+#: templates/games/game.html:81
+msgid "Flip"
+msgstr "뒤집기"
+
+#: templates/games/game.html:83
+msgid "Reset camera"
+msgstr "카메라 초기화"
+
+#: templates/games/game.html:84
+msgid "Claim draw"
+msgstr "무승부 요청"
+
+#: templates/games/game.html:85
+msgid "Resign"
+msgstr "기권하기"
+
+#: templates/games/home.html:3 templates/games/home.html:6
+msgid "Play chess with a friend"
+msgstr "친구와 체스 두기"
+
+#: templates/games/home.html:7
+msgid "Pick a speed, send the link, play live. No sign-up needed."
+msgstr "시간을 고르고, 링크를 보내고, 실시간으로 두세요. 가입은 필요 없습니다."
+
+#: templates/games/home.html:32 templates/games/join.html:16
+msgid "Your name"
+msgstr "이름"
+
+#: templates/games/home.html:34
+msgid "Create game"
+msgstr "대국 만들기"
+
+#: templates/games/home.html:42
+msgid "How to play"
+msgstr "두는 법"
+
+#: templates/games/home.html:44 templates/games/rules.html:10
+msgctxt "step number"
+msgid "1"
+msgstr "1"
+
+#: templates/games/home.html:44
+msgid "Create"
+msgstr "만들기"
+
+#: templates/games/home.html:44
+msgid ""
+"Pick a time control and a colour. You get a private link that only you know."
+msgstr "시간 제한과 색을 고르세요. 나만 아는 비공개 링크가 생깁니다."
+
+#: templates/games/home.html:45 templates/games/rules.html:26
+msgctxt "step number"
+msgid "2"
+msgstr "2"
+
+#: templates/games/home.html:45
+msgid "Send"
+msgstr "보내기"
+
+#: templates/games/home.html:45
+msgid ""
+"Share it in any chat. The first person to open it and press Join takes the "
+"other seat."
+msgstr "아무 채팅에서나 공유하세요. 링크를 처음 열고 참가를 누른 사람이 남은 자리에 앉습니다."
+
+#: templates/games/home.html:46 templates/games/rules.html:29
+msgctxt "step number"
+msgid "3"
+msgstr "3"
+
+#: templates/games/home.html:46 templates/games/home.html:66
+msgid "Play"
+msgstr "두기"
+
+#: templates/games/home.html:46
+msgid ""
+"Moves show up on both boards instantly. Nobody else can join once both seats"
+" are taken."
+msgstr "수는 두 보드에 즉시 나타납니다. 두 자리가 차면 다른 사람은 들어올 수 없습니다."
+
+#: templates/games/home.html:53
+msgid "Quick start"
+msgstr "빠른 시작"
+
+#: templates/games/home.html:54
+msgid "One tap makes a game with a random colour. Then send the link."
+msgstr "한 번만 누르면 무작위 색으로 대국이 만들어집니다. 그다음 링크를 보내세요."
+
+#: templates/games/home.html:77
+msgid "About Chessly"
+msgstr "Chessly 소개"
+
+#: templates/games/home.html:78
+msgid ""
+"Chessly is a small, quiet place to play chess with someone you know. There "
+"is no matchmaking and no feed: you make a game, send the link, and play."
+msgstr ""
+"Chessly는 아는 사람과 체스를 두는 작고 조용한 곳입니다. 매칭도 피드도 없습니다. 대국을 만들고, 링크를 보내고, 두면 됩니다."
+
+#: templates/games/home.html:79
+msgid ""
+"The server checks every move against the full rules, including castling, en "
+"passant, promotion and draws by repetition. If your connection drops, the "
+"page reconnects and puts you back where you were."
+msgstr ""
+"서버는 캐슬링, 앙파상, 승진, 반복에 의한 무승부를 포함한 모든 규칙으로 모든 수를 확인합니다. 연결이 끊어지면 페이지가 다시 연결해 "
+"원래 자리로 돌려놓습니다."
+
+#: templates/games/join.html:3 templates/games/join.html:17
+msgid "Join game"
+msgstr "대국 참가"
+
+#: templates/games/join.html:7
+msgid "You're invited"
+msgstr "초대받았습니다"
+
+#: templates/games/join.html:8
+#, python-format
+msgid "%(name)s wants to play a game."
+msgstr "%(name)s 님이 한 판 두고 싶어 합니다."
+
+#: templates/games/join.html:10
+msgid "Host"
+msgstr "호스트"
+
+#: templates/games/join.html:12
+msgid "You play"
+msgstr "내 색"
+
+#: templates/games/rules.html:8
+msgid ""
+"Games follow the FIDE Laws of Chess. The server checks every move, so "
+"illegal moves, moves out of turn and moves that leave your king in check are"
+" refused. Castling, en passant and promotion to queen, rook, bishop or "
+"knight all work."
+msgstr ""
+"대국은 FIDE 체스 규칙을 따릅니다. 서버가 모든 수를 확인하므로 규칙에 어긋난 수, 차례가 아닐 때 둔 수, 자기 킹을 체크 상태로 "
+"두는 수는 거부됩니다. 캐슬링, 앙파상, 퀸·룩·비숍·나이트로의 승진이 모두 됩니다."
+
+#: templates/games/rules.html:10
+msgid "How games end"
+msgstr "대국이 끝나는 방법"
+
+#: templates/games/rules.html:11
+msgid "Automatically"
+msgstr "자동"
+
+#: templates/games/rules.html:13
+msgid "Checkmate: the checkmated side loses."
+msgstr "체크메이트: 메이트당한 쪽이 집니다."
+
+#: templates/games/rules.html:14
+msgid "Stalemate: draw."
+msgstr "스테일메이트: 무승부."
+
+#: templates/games/rules.html:15
+msgid "Insufficient material: draw when neither side can possibly mate."
+msgstr "기물 부족: 어느 쪽도 메이트할 수 없으면 무승부."
+
+#: templates/games/rules.html:16
+msgid "Fivefold repetition and the seventy-five-move rule: draw."
+msgstr "5회 동형 반복과 75수 규칙: 무승부."
+
+#: templates/games/rules.html:18
+msgid "Only when the player to move claims it"
+msgstr "차례인 플레이어가 요청할 때만"
+
+#: templates/games/rules.html:20
+msgid ""
+"Threefold repetition: when the current position has appeared three times, "
+"press Claim draw."
+msgstr "3회 동형 반복: 현재 국면이 세 번 나오면 무승부 요청을 누르세요."
+
+#: templates/games/rules.html:21
+msgid ""
+"Fifty-move rule: after fifty moves by each side with no capture or pawn "
+"move, press Claim draw."
+msgstr "50수 규칙: 양쪽이 50수씩 두는 동안 기물을 잡거나 폰을 움직이지 않았다면 무승부 요청을 누르세요."
+
+#: templates/games/rules.html:23
+msgid "By the players"
+msgstr "플레이어가 결정"
+
+#: templates/games/rules.html:24
+msgid "Resign: you lose straight away."
+msgstr "기권: 즉시 패배합니다."
+
+#: templates/games/rules.html:24
+msgid "Draw offers: coming soon."
+msgstr "무승부 제안: 곧 지원 예정."
+
+#: templates/games/rules.html:26
+msgid "Time controls"
+msgstr "시간 제한"
+
+#: templates/games/rules.html:27
+msgid ""
+"<code>5+3</code> means five minutes each, plus three seconds added after "
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
+msgstr ""
+"<code>5+3</code>은 각자 5분이고, 내가 한 수를 둘 때마다 3초가 추가된다는 뜻입니다. 내 시계는 첫 수를 둔 뒤부터 "
+"갑니다. 0이 되면 패배하지만, 상대에게 메이트할 수 있는 기물이 없으면 무승부입니다."
+
+#: templates/games/rules.html:29
+msgid "Invitations and connections"
+msgstr "초대와 연결"
+
+#: templates/games/rules.html:30
+msgid ""
+"The invitation link is the only way into a private game. The first person to"
+" open it and press Join takes the free seat; after that the link only lets "
+"the two players back in. If your connection drops, the page reconnects by "
+"itself and restores the game. A dropped connection never counts as "
+"resigning."
+msgstr ""
+"초대 링크는 비공개 대국에 들어가는 유일한 방법입니다. 링크를 처음 열고 참가를 누른 사람이 빈자리에 앉고, 그 뒤로는 두 플레이어만 "
+"링크로 돌아올 수 있습니다. 연결이 끊어지면 페이지가 스스로 다시 연결해 대국을 복원합니다. 연결이 끊겨도 기권으로 처리되지 않습니다."
+
+#: templates/games/rules.html:32
+msgctxt "step number"
+msgid "4"
+msgstr "4"
+
+#: templates/games/rules.html:32
+msgid "The board"
+msgstr "보드"
+
+#: templates/games/rules.html:33
+msgid ""
+"Tap a piece, then tap one of the marked squares. In 3D you can drag to turn "
+"the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
+"to the flat 2D board at any time."
+msgstr ""
+"기물을 누른 다음 표시된 칸 중 하나를 누르세요. 3D에서는 드래그해서 카메라를 돌리고 두 손가락이나 스크롤로 확대·축소할 수 있으며, "
+"카메라 초기화를 누르면 원래대로 돌아옵니다. 언제든 평면 2D 보드로 바꿀 수 있습니다."
+
+#: templates/games/rules.html:34
+msgid ""
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
+msgstr ""
+"대국을 만든 사람은 대국 페이지에서 기물 세트(흑백, 나무, 유리, 대리석, 금속)와 보드 디자인을 바꿀 수 있습니다. 두 플레이어 모두"
+" 바로 바뀐 모습을 봅니다."
+
+#: templates/games/rules.html:36
+msgctxt "step number"
+msgid "5"
+msgstr "5"
+
+#: templates/games/rules.html:37
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr "페이지 위쪽의 언어 메뉴에서 언어를 고르세요."
+
+#: templates/games/unavailable.html:3
+msgid "Game unavailable"
+msgstr "대국을 열 수 없음"
+
+#: templates/games/unavailable.html:7
+msgid "Can't open this game"
+msgstr "이 대국을 열 수 없습니다"
+
+#: templates/games/unavailable.html:9
+msgid "Start a new game"
+msgstr "새 대국 시작"
+
+#: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
+msgid "Advertisement"
+msgstr "광고"

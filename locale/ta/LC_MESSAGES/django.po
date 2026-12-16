@@ -1,0 +1,972 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chessly\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
+"PO-Revision-Date: 2026-12-16 09:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: games/forms.py:14
+msgid "Random"
+msgstr "ஏதேனும்"
+
+#: games/forms.py:14 games/models.py:42 templates/games/join.html:12
+msgid "White"
+msgstr "வெள்ளை"
+
+#: games/forms.py:14 games/models.py:43 templates/games/join.html:12
+msgid "Black"
+msgstr "கருப்பு"
+
+#: games/forms.py:16 templates/games/home.html:25
+msgid "Play as"
+msgstr "ஆடும் நிறம்"
+
+#: games/forms.py:19 games/forms.py:24
+msgid "Your name (optional)"
+msgstr "உங்கள் பெயர் (விருப்பம்)"
+
+#: games/forms.py:20
+msgid "Guest"
+msgstr "விருந்தினர்"
+
+#: games/jsstrings.py:11
+msgid "You do not have access to this game."
+msgstr "இந்த ஆட்டத்தைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
+
+#: games/jsstrings.py:12 games/views.py:116
+msgid "The creator cancelled this room."
+msgstr "உருவாக்கியவர் இந்த அறையை ரத்து செய்தார்."
+
+#: games/jsstrings.py:13
+msgid "Your opponent lost connection. They can rejoin with the same link."
+msgstr ""
+"உங்கள் எதிராளியின் இணைப்பு துண்டிக்கப்பட்டது. அதே இணைப்பின் மூலம் அவர் "
+"மீண்டும் சேரலாம்."
+
+#: games/jsstrings.py:14
+msgid "Not connected. Try again in a moment."
+msgstr "இணைப்பு இல்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்."
+
+#: games/jsstrings.py:15
+msgid "Not connected. Your move was not sent."
+msgstr "இணைப்பு இல்லை. உங்கள் நகர்வு அனுப்பப்படவில்லை."
+
+#: games/jsstrings.py:16
+msgid "You"
+msgstr "நீங்கள்"
+
+#: games/jsstrings.py:17
+msgid "To move"
+msgstr "நகர்த்த வேண்டியவர்"
+
+#: games/jsstrings.py:18
+msgid "Online"
+msgstr "இணையத்தில்"
+
+#: games/jsstrings.py:19
+msgid "Offline"
+msgstr "இணைப்பில் இல்லை"
+
+#: games/jsstrings.py:20 games/models.py:12
+msgid "Waiting for opponent"
+msgstr "எதிராளிக்காகக் காத்திருக்கிறது"
+
+#: games/jsstrings.py:21
+msgid "Waiting for your friend to join…"
+msgstr "உங்கள் நண்பர் சேரக் காத்திருக்கிறது…"
+
+#: games/jsstrings.py:22
+msgid "Your move."
+msgstr "உங்கள் நகர்வு."
+
+#: games/jsstrings.py:23
+msgid "Opponent's move."
+msgstr "எதிராளியின் நகர்வு."
+
+#: games/jsstrings.py:24
+msgid "Check! Your move."
+msgstr "செக்! உங்கள் நகர்வு."
+
+#: games/jsstrings.py:25
+msgid "Check. Opponent's move."
+msgstr "செக். எதிராளியின் நகர்வு."
+
+#: games/jsstrings.py:26
+#, python-brace-format
+msgid "Game over: {result} ({reason})"
+msgstr "ஆட்டம் முடிந்தது: {result} ({reason})"
+
+#: games/jsstrings.py:27
+#, python-brace-format
+msgid "This game is {status}."
+msgstr "இந்த ஆட்டம் {status}."
+
+#: games/jsstrings.py:28
+#, python-brace-format
+msgid "Draw. {reason}."
+msgstr "சமநிலை. {reason}."
+
+#: games/jsstrings.py:29
+#, python-brace-format
+msgid "You won ({result}). {reason}."
+msgstr "நீங்கள் வென்றீர்கள் ({result}). {reason}."
+
+#: games/jsstrings.py:30
+#, python-brace-format
+msgid "You lost ({result}). {reason}."
+msgstr "நீங்கள் தோற்றீர்கள் ({result}). {reason}."
+
+#: games/jsstrings.py:31
+msgid "Draw."
+msgstr "சமநிலை."
+
+#: games/jsstrings.py:32
+msgid "Your opponent resigned. You win."
+msgstr "உங்கள் எதிராளி விலகினார். நீங்கள் வென்றீர்கள்."
+
+#: games/jsstrings.py:33
+msgid "You resigned."
+msgstr "நீங்கள் விலகினீர்கள்."
+
+#: games/jsstrings.py:34
+msgid "You win."
+msgstr "நீங்கள் வென்றீர்கள்."
+
+#: games/jsstrings.py:35
+msgid "You lose."
+msgstr "நீங்கள் தோற்றீர்கள்."
+
+#: games/jsstrings.py:36 games/models.py:28
+msgid "Checkmate"
+msgstr "செக்மேட்"
+
+#: games/jsstrings.py:37
+msgid "Resigned"
+msgstr "விலகல்"
+
+#: games/jsstrings.py:38 games/models.py:29
+msgid "Stalemate"
+msgstr "ஸ்டேல்மேட்"
+
+#: games/jsstrings.py:39 games/models.py:23
+msgid "Draw"
+msgstr "சமநிலை"
+
+#: games/jsstrings.py:40 templates/games/home.html:13
+#: templates/games/join.html:11
+msgid "Time"
+msgstr "நேரம்"
+
+#: games/jsstrings.py:41 games/jsstrings.py:43
+msgid "Game over"
+msgstr "ஆட்டம் முடிந்தது"
+
+#: games/jsstrings.py:42
+msgid "You won"
+msgstr "நீங்கள் வென்றீர்கள்"
+
+#: games/jsstrings.py:44
+msgid "Game drawn"
+msgstr "ஆட்டம் சமநிலை"
+
+#: games/jsstrings.py:45
+msgid "View board"
+msgstr "பலகையைப் பார்"
+
+#: games/jsstrings.py:46 templates/games/game.html:53
+msgid "New game"
+msgstr "புதிய ஆட்டம்"
+
+#: games/jsstrings.py:47
+msgid "Connected"
+msgstr "இணைக்கப்பட்டது"
+
+#: games/jsstrings.py:48 templates/games/game.html:30
+msgid "Connecting…"
+msgstr "இணைக்கிறது…"
+
+#: games/jsstrings.py:49
+msgid "Reconnecting…"
+msgstr "மீண்டும் இணைக்கிறது…"
+
+#: games/jsstrings.py:50 templates/games/game.html:82
+msgid "2D board"
+msgstr "2D பலகை"
+
+#: games/jsstrings.py:51
+msgid "3D board"
+msgstr "3D பலகை"
+
+#: games/jsstrings.py:52
+#, python-brace-format
+msgid "Promote to {piece}"
+msgstr "{piece} ஆக மாற்று"
+
+#: games/jsstrings.py:53
+msgid "Queen"
+msgstr "ராணி"
+
+#: games/jsstrings.py:54
+msgid "Rook"
+msgstr "ரூக்"
+
+#: games/jsstrings.py:55
+msgid "Bishop"
+msgstr "பிஷப்"
+
+#: games/jsstrings.py:56
+msgid "Knight"
+msgstr "குதிரை"
+
+#: games/jsstrings.py:57
+msgid "Click again to resign"
+msgstr "விலக மீண்டும் கிளிக் செய்யவும்"
+
+#: games/jsstrings.py:58
+msgid "Link copied. Send it to your friend."
+msgstr "இணைப்பு நகலெடுக்கப்பட்டது. உங்கள் நண்பருக்கு அனுப்புங்கள்."
+
+#: games/jsstrings.py:59
+msgid ""
+"Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+msgstr ""
+"தானாக நகலெடுக்க முடியவில்லை. இணைப்பு தேர்ந்தெடுக்கப்பட்டுள்ளது: Ctrl+C "
+"(அல்லது ⌘C) அழுத்தவும்."
+
+#: games/jsstrings.py:60
+msgid "cancelled"
+msgstr "ரத்து செய்யப்பட்டது"
+
+#: games/jsstrings.py:61
+msgid "expired"
+msgstr "காலாவதியானது"
+
+#: games/jsstrings.py:62 games/services.py:270
+msgid "It is not your turn."
+msgstr "இது உங்கள் முறை அல்ல."
+
+#: games/jsstrings.py:63
+msgid "That move is not legal."
+msgstr "அந்த நகர்வு விதிப்படி இல்லை."
+
+#: games/jsstrings.py:64
+msgid "The board changed. It has been refreshed."
+msgstr "பலகை மாறியது. அது புதுப்பிக்கப்பட்டது."
+
+#: games/jsstrings.py:65
+msgid "Too many messages. Slow down."
+msgstr "அதிகமான செய்திகள். கொஞ்சம் மெதுவாக."
+
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
+msgid "This game is not in progress."
+msgstr "இந்த ஆட்டம் நடைபெறவில்லை."
+
+#: games/jsstrings.py:67 games/services.py:345
+msgid "There is no valid draw claim in this position."
+msgstr "இந்த நிலையில் சமநிலையைக் கோர முடியாது."
+
+#: games/jsstrings.py:68 games/services.py:409
+msgid "Only the player who created this game can change its look."
+msgstr "இந்த ஆட்டத்தை உருவாக்கியவர் மட்டுமே அதன் தோற்றத்தை மாற்ற முடியும்."
+
+#: games/models.py:13
+msgid "In progress"
+msgstr "நடைபெறுகிறது"
+
+#: games/models.py:14
+msgid "Completed"
+msgstr "முடிந்தது"
+
+#: games/models.py:15
+msgid "Cancelled"
+msgstr "ரத்து செய்யப்பட்டது"
+
+#: games/models.py:16
+msgid "Expired"
+msgstr "காலாவதியானது"
+
+#: games/models.py:20
+msgid "No result"
+msgstr "முடிவு இல்லை"
+
+#: games/models.py:21
+msgid "White wins"
+msgstr "வெள்ளை வெற்றி"
+
+#: games/models.py:22
+msgid "Black wins"
+msgstr "கருப்பு வெற்றி"
+
+#: games/models.py:27
+msgid "Not finished"
+msgstr "முடியவில்லை"
+
+#: games/models.py:30
+msgid "Insufficient material"
+msgstr "போதுமான காய்கள் இல்லை"
+
+#: games/models.py:31
+msgid "Seventy-five-move rule"
+msgstr "75 நகர்வு விதி"
+
+#: games/models.py:32
+msgid "Fivefold repetition"
+msgstr "ஐந்து முறை மீண்டும் வந்த நிலை"
+
+#: games/models.py:33
+msgid "Threefold repetition (claimed)"
+msgstr "மூன்று முறை மீண்டும் வந்த நிலை (கோரப்பட்டது)"
+
+#: games/models.py:34
+msgid "Fifty-move rule (claimed)"
+msgstr "50 நகர்வு விதி (கோரப்பட்டது)"
+
+#: games/models.py:35
+msgid "Draw by agreement"
+msgstr "ஒப்புதலால் சமநிலை"
+
+#: games/models.py:36
+msgid "Resignation"
+msgstr "விலகல்"
+
+#: games/models.py:37
+msgid "Loss on time"
+msgstr "நேரத்தால் தோல்வி"
+
+#: games/models.py:38
+msgid "Time out, opponent cannot mate"
+msgstr "நேரம் முடிந்தது, எதிராளியால் மேட் செய்ய முடியாது"
+
+#: games/models.py:47
+msgid "Black & white"
+msgstr "கருப்பு வெள்ளை"
+
+#: games/models.py:48
+msgid "Wood"
+msgstr "மரம்"
+
+#: games/models.py:49 games/models.py:57
+msgid "Glass"
+msgstr "கண்ணாடி"
+
+#: games/models.py:50 games/models.py:58
+msgid "Marble"
+msgstr "பளிங்கு"
+
+#: games/models.py:51
+msgid "Metal"
+msgstr "உலோகம்"
+
+#: games/models.py:55
+msgid "Classic oak"
+msgstr "கிளாசிக் ஓக்"
+
+#: games/models.py:56
+msgid "Rosewood"
+msgstr "ரோஸ்வுட்"
+
+#: games/services.py:42
+msgid "Unknown time control."
+msgstr "தெரியாத நேரக் கட்டுப்பாடு."
+
+#: games/services.py:44
+msgid "Choose white, black or random."
+msgstr "வெள்ளை, கருப்பு அல்லது ஏதேனும் ஒன்றைத் தேர்வு செய்யவும்."
+
+#: games/services.py:101 games/views.py:117
+msgid "This invitation has expired."
+msgstr "இந்த அழைப்பு காலாவதியானது."
+
+#: games/services.py:103
+msgid "This game is not open for new players."
+msgstr "இந்த ஆட்டத்தில் புதிய வீரர்கள் சேர முடியாது."
+
+#: games/services.py:109
+msgid "Both seats are already taken."
+msgstr "இரண்டு இடங்களும் ஏற்கெனவே நிரம்பிவிட்டன."
+
+#: games/services.py:125
+msgid "Only the creator can cancel this room."
+msgstr "உருவாக்கியவர் மட்டுமே இந்த அறையை ரத்து செய்ய முடியும்."
+
+#: games/services.py:129
+msgid "Only a waiting room can be cancelled."
+msgstr "காத்திருக்கும் அறையை மட்டுமே ரத்து செய்ய முடியும்."
+
+#: games/services.py:252 games/services.py:313 games/services.py:334
+msgid "You are not playing in this game."
+msgstr "நீங்கள் இந்த ஆட்டத்தில் விளையாடவில்லை."
+
+#: games/services.py:258
+msgid "Invalid request id."
+msgstr "தவறான கோரிக்கை எண்."
+
+#: games/services.py:268
+msgid "Your board was out of date. It has been refreshed."
+msgstr "உங்கள் பலகை பழையதாக இருந்தது. அது புதுப்பிக்கப்பட்டது."
+
+#: games/services.py:299
+msgid "Another move was committed first."
+msgstr "மற்றொரு நகர்வு முதலில் பதிவானது."
+
+#: games/services.py:338
+msgid "Only the player to move can claim a draw."
+msgstr "நகர்த்த வேண்டிய வீரர் மட்டுமே சமநிலையைக் கோர முடியும்."
+
+#: games/services.py:403
+msgid "Unknown piece set."
+msgstr "தெரியாத காய்த் தொகுப்பு."
+
+#: games/services.py:405
+msgid "Unknown board style."
+msgstr "தெரியாத பலகை வடிவம்."
+
+#: games/timecontrols.py:6 games/views.py:26
+msgid "Bullet"
+msgstr "புல்லட்"
+
+#: games/timecontrols.py:6 games/views.py:27
+msgid "Blitz"
+msgstr "பிளிட்ஸ்"
+
+#: games/timecontrols.py:6 games/views.py:28
+msgid "Rapid"
+msgstr "ரேபிட்"
+
+#: games/timecontrols.py:7 games/views.py:29
+msgid "Classical"
+msgstr "கிளாசிக்கல்"
+
+#: games/timecontrols.py:7 games/views.py:30 templates/games/game.html:31
+#: templates/games/join.html:11
+msgid "No clock"
+msgstr "கடிகாரம் இல்லை"
+
+#: games/views.py:26
+msgid "One minute each. Pure instinct."
+msgstr "ஒவ்வொருவருக்கும் ஒரு நிமிடம். உள்ளுணர்வு மட்டுமே."
+
+#: games/views.py:27
+msgid "Three minutes, two seconds a move."
+msgstr "மூன்று நிமிடம், ஒரு நகர்வுக்கு இரண்டு விநாடி."
+
+#: games/views.py:28
+msgid "Ten minutes. Time to think."
+msgstr "பத்து நிமிடம். யோசிக்க நேரம்."
+
+#: games/views.py:29
+msgid "Half an hour each. Slow and deep."
+msgstr "ஒவ்வொருவருக்கும் அரை மணி நேரம். மெதுவாக, ஆழமாக."
+
+#: games/views.py:30
+msgid "Take as long as you like."
+msgstr "எவ்வளவு நேரம் வேண்டுமானாலும் எடுத்துக்கொள்ளுங்கள்."
+
+#: games/views.py:74
+msgid "You are creating games too quickly. Please wait a minute."
+msgstr ""
+"நீங்கள் மிக வேகமாக ஆட்டங்களை உருவாக்குகிறீர்கள். ஒரு நிமிடம் "
+"காத்திருக்கவும்."
+
+#: games/views.py:94
+msgid "This invitation link is not valid."
+msgstr "இந்த அழைப்பு இணைப்பு செல்லாது."
+
+#: games/views.py:102
+#, python-brace-format
+msgid "This room was {status}."
+msgstr "இந்த அறை {status}."
+
+#: games/views.py:114
+msgid "Both seats in this game are taken. Spectating is not available."
+msgstr ""
+"இந்த ஆட்டத்தின் இரண்டு இடங்களும் நிரம்பிவிட்டன. பார்வையாளராகப் பார்க்க வசதி "
+"இல்லை."
+
+#: games/views.py:115
+msgid "This game has finished."
+msgstr "இந்த ஆட்டம் முடிந்துவிட்டது."
+
+#: games/views.py:127
+msgid "Too many join attempts. Please wait a minute."
+msgstr "சேர அதிக முயற்சிகள். ஒரு நிமிடம் காத்திருக்கவும்."
+
+#: games/views.py:153
+msgid "The room was cancelled."
+msgstr "அறை ரத்து செய்யப்பட்டது."
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
+msgid "Sign in"
+msgstr "உள்நுழை"
+
+#: templates/accounts/login.html:13
+#, python-format
+msgid ""
+"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
+"a guest."
+msgstr ""
+"கணக்கு இல்லையா? <a href=\"%(signup_url)s\">ஒன்றை உருவாக்குங்கள்</a>. "
+"விருந்தினராகவும் விளையாடலாம்."
+
+#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
+#: templates/accounts/signup.html:12
+msgid "Create account"
+msgstr "கணக்கை உருவாக்கு"
+
+#: templates/accounts/signup.html:8
+msgid ""
+"An account keeps your games across devices. Games you played as a guest in "
+"this browser come with you."
+msgstr ""
+"கணக்கு இருந்தால் உங்கள் ஆட்டங்கள் எல்லா சாதனங்களிலும் இருக்கும். இந்த "
+"உலாவியில் விருந்தினராக ஆடிய ஆட்டங்களும் உங்களுடன் வரும்."
+
+#: templates/base.html:8
+msgid ""
+"Play chess with a friend in your browser. Create a game, send the link, play"
+" live."
+msgstr ""
+"உங்கள் உலாவியில் நண்பருடன் சதுரங்கம் விளையாடுங்கள். ஆட்டத்தை உருவாக்கி, "
+"இணைப்பை அனுப்பி, நேரலையில் விளையாடுங்கள்."
+
+#: templates/base.html:26
+msgid "Chessly home"
+msgstr "Chessly முகப்பு"
+
+#: templates/base.html:34 templates/games/rules.html:3
+#: templates/games/rules.html:7
+msgid "Rules and help"
+msgstr "விதிகளும் உதவியும்"
+
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "மொழி"
+
+#: templates/base.html:52
+msgid "Switch light or dark theme"
+msgstr "வெளிர் அல்லது இருண்ட தீமை மாற்று"
+
+#: templates/base.html:52
+msgid "Light or dark"
+msgstr "வெளிர் அல்லது இருள்"
+
+#: templates/base.html:56
+msgid "Sign out"
+msgstr "வெளியேறு"
+
+#: templates/base.html:72
+msgid "Chessly · chess with a friend, right in the browser."
+msgstr "Chessly · நண்பருடன் சதுரங்கம், நேரடியாக உலாவியில்."
+
+#: templates/base.html:73
+msgid "Rules &amp; help"
+msgstr "விதிகளும் உதவியும்"
+
+#: templates/games/game.html:3
+msgid "Game"
+msgstr "ஆட்டம்"
+
+#: templates/games/game.html:11 templates/games/game.html:71
+msgid "Board"
+msgstr "பலகை"
+
+#: templates/games/game.html:14
+msgid "Chessboard. Tap a piece, then tap a marked square."
+msgstr ""
+"சதுரங்கப் பலகை. ஒரு காயைத் தொட்டு, பிறகு குறிக்கப்பட்ட கட்டத்தைத் தொடவும்."
+
+#: templates/games/game.html:15
+msgid "Choose a piece for promotion"
+msgstr "பதவி உயர்வுக்கு ஒரு காயைத் தேர்வு செய்யவும்"
+
+#: templates/games/game.html:16
+msgid "Promote to"
+msgstr "இதாக மாற்று"
+
+#: templates/games/game.html:18
+msgid "Cancel"
+msgstr "ரத்து"
+
+#: templates/games/game.html:22
+msgid ""
+"Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
+" pinch to zoom."
+msgstr ""
+"ஒரு காயைத் தொட்டு, பிறகு குறிக்கப்பட்ட கட்டத்தைத் தொடவும். 3D-யில் கேமராவைத்"
+" திருப்ப இழுக்கவும், பெரிதாக்க உருட்டவும் அல்லது கிள்ளவும்."
+
+#: templates/games/game.html:27
+msgid "Status"
+msgstr "நிலை"
+
+#: templates/games/game.html:28
+msgid "Loading game…"
+msgstr "ஆட்டம் ஏற்றப்படுகிறது…"
+
+#: templates/games/game.html:36
+msgid "Invite"
+msgstr "அழை"
+
+#: templates/games/game.html:37
+msgid "Send this link to your opponent. The game starts when they join."
+msgstr ""
+"இந்த இணைப்பை உங்கள் எதிராளிக்கு அனுப்புங்கள். அவர் சேர்ந்ததும் ஆட்டம் "
+"தொடங்கும்."
+
+#: templates/games/game.html:39
+msgid "Invitation link"
+msgstr "அழைப்பு இணைப்பு"
+
+#: templates/games/game.html:40
+msgid "Copy"
+msgstr "நகலெடு"
+
+#: templates/games/game.html:45
+msgid "Cancel room"
+msgstr "அறையை ரத்து செய்"
+
+#: templates/games/game.html:51
+msgid "Result"
+msgstr "முடிவு"
+
+#: templates/games/game.html:57
+msgid "Moves"
+msgstr "நகர்வுகள்"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "இன்னும் நகர்வுகள் இல்லை."
+
+#: templates/games/game.html:63
+msgid "Board look"
+msgstr "பலகைத் தோற்றம்"
+
+#: templates/games/game.html:65
+msgid "Pieces"
+msgstr "காய்கள்"
+
+#: templates/games/game.html:76
+msgid "You made this game, so you pick the look. Your opponent sees it too."
+msgstr ""
+"இந்த ஆட்டத்தை நீங்கள் உருவாக்கியதால், தோற்றத்தை நீங்கள் தேர்வு செய்யலாம். "
+"உங்கள் எதிராளியும் அதையே பார்ப்பார்."
+
+#: templates/games/game.html:81
+msgid "Flip"
+msgstr "திருப்பு"
+
+#: templates/games/game.html:83
+msgid "Reset camera"
+msgstr "கேமராவை மீட்டமை"
+
+#: templates/games/game.html:84
+msgid "Claim draw"
+msgstr "சமநிலையைக் கோரு"
+
+#: templates/games/game.html:85
+msgid "Resign"
+msgstr "விலகு"
+
+#: templates/games/home.html:3 templates/games/home.html:6
+msgid "Play chess with a friend"
+msgstr "நண்பருடன் சதுரங்கம் விளையாடுங்கள்"
+
+#: templates/games/home.html:7
+msgid "Pick a speed, send the link, play live. No sign-up needed."
+msgstr ""
+"வேகத்தைத் தேர்வு செய்து, இணைப்பை அனுப்பி, நேரலையில் விளையாடுங்கள். பதிவு "
+"தேவையில்லை."
+
+#: templates/games/home.html:32 templates/games/join.html:16
+msgid "Your name"
+msgstr "உங்கள் பெயர்"
+
+#: templates/games/home.html:34
+msgid "Create game"
+msgstr "ஆட்டத்தை உருவாக்கு"
+
+#: templates/games/home.html:42
+msgid "How to play"
+msgstr "எப்படி விளையாடுவது"
+
+#: templates/games/home.html:44 templates/games/rules.html:10
+msgctxt "step number"
+msgid "1"
+msgstr "1"
+
+#: templates/games/home.html:44
+msgid "Create"
+msgstr "உருவாக்கு"
+
+#: templates/games/home.html:44
+msgid ""
+"Pick a time control and a colour. You get a private link that only you know."
+msgstr ""
+"நேரக் கட்டுப்பாட்டையும் நிறத்தையும் தேர்வு செய்யுங்கள். உங்களுக்கு மட்டுமே "
+"தெரிந்த ஒரு தனிப்பட்ட இணைப்பு கிடைக்கும்."
+
+#: templates/games/home.html:45 templates/games/rules.html:26
+msgctxt "step number"
+msgid "2"
+msgstr "2"
+
+#: templates/games/home.html:45
+msgid "Send"
+msgstr "அனுப்பு"
+
+#: templates/games/home.html:45
+msgid ""
+"Share it in any chat. The first person to open it and press Join takes the "
+"other seat."
+msgstr ""
+"எந்த அரட்டையிலும் பகிருங்கள். அதை முதலில் திறந்து சேர் அழுத்துபவர் மற்ற "
+"இடத்தைப் பெறுவார்."
+
+#: templates/games/home.html:46 templates/games/rules.html:29
+msgctxt "step number"
+msgid "3"
+msgstr "3"
+
+#: templates/games/home.html:46 templates/games/home.html:66
+msgid "Play"
+msgstr "விளையாடு"
+
+#: templates/games/home.html:46
+msgid ""
+"Moves show up on both boards instantly. Nobody else can join once both seats"
+" are taken."
+msgstr ""
+"நகர்வுகள் இரண்டு பலகைகளிலும் உடனே தெரியும். இரண்டு இடங்களும் நிரம்பியதும் "
+"வேறு யாரும் சேர முடியாது."
+
+#: templates/games/home.html:53
+msgid "Quick start"
+msgstr "விரைவுத் தொடக்கம்"
+
+#: templates/games/home.html:54
+msgid "One tap makes a game with a random colour. Then send the link."
+msgstr ""
+"ஒரே தட்டலில் ஏதேனும் ஒரு நிறத்துடன் ஆட்டம் உருவாகும். பிறகு இணைப்பை "
+"அனுப்புங்கள்."
+
+#: templates/games/home.html:77
+msgid "About Chessly"
+msgstr "Chessly பற்றி"
+
+#: templates/games/home.html:78
+msgid ""
+"Chessly is a small, quiet place to play chess with someone you know. There "
+"is no matchmaking and no feed: you make a game, send the link, and play."
+msgstr ""
+"Chessly என்பது உங்களுக்குத் தெரிந்தவருடன் சதுரங்கம் விளையாட ஒரு சிறிய, "
+"அமைதியான இடம். ஜோடி சேர்ப்பும் இல்லை, ஃபீடும் இல்லை: ஆட்டத்தை உருவாக்கி, "
+"இணைப்பை அனுப்பி, விளையாடுங்கள்."
+
+#: templates/games/home.html:79
+msgid ""
+"The server checks every move against the full rules, including castling, en "
+"passant, promotion and draws by repetition. If your connection drops, the "
+"page reconnects and puts you back where you were."
+msgstr ""
+"கேஸ்லிங், என் பசான், பதவி உயர்வு, மீண்டும் வரும் நிலையால் சமநிலை உட்பட எல்லா"
+" விதிகளின்படியும் ஒவ்வொரு நகர்வையும் சர்வர் சரிபார்க்கிறது. உங்கள் இணைப்பு "
+"துண்டிக்கப்பட்டால், பக்கம் மீண்டும் இணைந்து நீங்கள் இருந்த இடத்திற்கே "
+"உங்களைக் கொண்டுவரும்."
+
+#: templates/games/join.html:3 templates/games/join.html:17
+msgid "Join game"
+msgstr "ஆட்டத்தில் சேர்"
+
+#: templates/games/join.html:7
+msgid "You're invited"
+msgstr "உங்களுக்கு அழைப்பு"
+
+#: templates/games/join.html:8
+#, python-format
+msgid "%(name)s wants to play a game."
+msgstr "%(name)s உங்களுடன் ஒரு ஆட்டம் விளையாட விரும்புகிறார்."
+
+#: templates/games/join.html:10
+msgid "Host"
+msgstr "அழைப்பவர்"
+
+#: templates/games/join.html:12
+msgid "You play"
+msgstr "நீங்கள் ஆடும் நிறம்"
+
+#: templates/games/rules.html:8
+msgid ""
+"Games follow the FIDE Laws of Chess. The server checks every move, so "
+"illegal moves, moves out of turn and moves that leave your king in check are"
+" refused. Castling, en passant and promotion to queen, rook, bishop or "
+"knight all work."
+msgstr ""
+"ஆட்டங்கள் FIDE சதுரங்க விதிகளைப் பின்பற்றுகின்றன. சர்வர் ஒவ்வொரு நகர்வையும் "
+"சரிபார்க்கிறது; விதிமீறிய நகர்வுகள், முறை இல்லாதபோது செய்யும் நகர்வுகள், "
+"உங்கள் ராஜாவை செக்கில் விடும் நகர்வுகள் ஏற்கப்படாது. கேஸ்லிங், என் பசான், "
+"ராணி, ரூக், பிஷப் அல்லது குதிரையாகப் பதவி உயர்வு ஆகிய அனைத்தும் வேலை "
+"செய்யும்."
+
+#: templates/games/rules.html:10
+msgid "How games end"
+msgstr "ஆட்டங்கள் எப்படி முடிகின்றன"
+
+#: templates/games/rules.html:11
+msgid "Automatically"
+msgstr "தானாக"
+
+#: templates/games/rules.html:13
+msgid "Checkmate: the checkmated side loses."
+msgstr "செக்மேட்: மேட் ஆன பக்கம் தோற்கும்."
+
+#: templates/games/rules.html:14
+msgid "Stalemate: draw."
+msgstr "ஸ்டேல்மேட்: சமநிலை."
+
+#: templates/games/rules.html:15
+msgid "Insufficient material: draw when neither side can possibly mate."
+msgstr "போதுமான காய்கள் இல்லை: எந்தப் பக்கமும் மேட் செய்ய முடியாதபோது சமநிலை."
+
+#: templates/games/rules.html:16
+msgid "Fivefold repetition and the seventy-five-move rule: draw."
+msgstr "ஐந்து முறை மீண்டும் வந்த நிலையும் 75 நகர்வு விதியும்: சமநிலை."
+
+#: templates/games/rules.html:18
+msgid "Only when the player to move claims it"
+msgstr "நகர்த்த வேண்டிய வீரர் கோரினால் மட்டும்"
+
+#: templates/games/rules.html:20
+msgid ""
+"Threefold repetition: when the current position has appeared three times, "
+"press Claim draw."
+msgstr ""
+"மூன்று முறை மீண்டும் வந்த நிலை: தற்போதைய நிலை மூன்று முறை வந்திருந்தால், "
+"சமநிலையைக் கோரு அழுத்தவும்."
+
+#: templates/games/rules.html:21
+msgid ""
+"Fifty-move rule: after fifty moves by each side with no capture or pawn "
+"move, press Claim draw."
+msgstr ""
+"50 நகர்வு விதி: இரு பக்கமும் தலா ஐம்பது நகர்வுகள் வெட்டாமலும் சிப்பாயை "
+"நகர்த்தாமலும் இருந்தால், சமநிலையைக் கோரு அழுத்தவும்."
+
+#: templates/games/rules.html:23
+msgid "By the players"
+msgstr "வீரர்களால்"
+
+#: templates/games/rules.html:24
+msgid "Resign: you lose straight away."
+msgstr "விலகு: நீங்கள் உடனே தோற்பீர்கள்."
+
+#: templates/games/rules.html:24
+msgid "Draw offers: coming soon."
+msgstr "சமநிலை வாய்ப்புகள்: விரைவில் வரும்."
+
+#: templates/games/rules.html:26
+msgid "Time controls"
+msgstr "நேரக் கட்டுப்பாடுகள்"
+
+#: templates/games/rules.html:27
+msgid ""
+"<code>5+3</code> means five minutes each, plus three seconds added after "
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
+msgstr ""
+"<code>5+3</code> என்றால் ஒவ்வொருவருக்கும் ஐந்து நிமிடம், நீங்கள் செய்யும் "
+"ஒவ்வொரு நகர்வுக்குப் பிறகும் மூன்று விநாடி சேர்க்கப்படும். உங்கள் முதல் "
+"நகர்வுக்குப் பிறகு உங்கள் கடிகாரம் தொடங்கும். அது பூஜ்ஜியத்தை அடைந்தால் "
+"நீங்கள் தோற்பீர்கள்; ஆனால் உங்கள் எதிராளியிடம் மேட் செய்யப் போதுமான காய்கள் "
+"இல்லையென்றால் சமநிலை."
+
+#: templates/games/rules.html:29
+msgid "Invitations and connections"
+msgstr "அழைப்புகளும் இணைப்புகளும்"
+
+#: templates/games/rules.html:30
+msgid ""
+"The invitation link is the only way into a private game. The first person to"
+" open it and press Join takes the free seat; after that the link only lets "
+"the two players back in. If your connection drops, the page reconnects by "
+"itself and restores the game. A dropped connection never counts as "
+"resigning."
+msgstr ""
+"தனிப்பட்ட ஆட்டத்தில் நுழைய அழைப்பு இணைப்பு மட்டுமே வழி. அதை முதலில் திறந்து "
+"சேர் அழுத்துபவர் காலியான இடத்தைப் பெறுவார்; அதன் பிறகு அந்த இணைப்பு இரண்டு "
+"வீரர்களை மட்டுமே மீண்டும் உள்ளே விடும். இணைப்பு துண்டிக்கப்பட்டால், பக்கம் "
+"தானாக மீண்டும் இணைந்து ஆட்டத்தை மீட்டெடுக்கும். இணைப்பு துண்டிப்பு ஒருபோதும்"
+" விலகலாகக் கருதப்படாது."
+
+#: templates/games/rules.html:32
+msgctxt "step number"
+msgid "4"
+msgstr "4"
+
+#: templates/games/rules.html:32
+msgid "The board"
+msgstr "பலகை"
+
+#: templates/games/rules.html:33
+msgid ""
+"Tap a piece, then tap one of the marked squares. In 3D you can drag to turn "
+"the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
+"to the flat 2D board at any time."
+msgstr ""
+"ஒரு காயைத் தொட்டு, பிறகு குறிக்கப்பட்ட கட்டங்களில் ஒன்றைத் தொடவும். 3D-யில் "
+"கேமராவைத் திருப்ப இழுக்கலாம், பெரிதாக்கக் கிள்ளலாம் அல்லது உருட்டலாம்; "
+"கேமராவை மீட்டமை அதைப் பழைய நிலைக்குக் கொண்டுவரும். எப்போது வேண்டுமானாலும் "
+"தட்டையான 2D பலகைக்கு மாறலாம்."
+
+#: templates/games/rules.html:34
+msgid ""
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
+msgstr ""
+"ஆட்டத்தை உருவாக்கியவர் ஆட்டப் பக்கத்திலிருந்து காய்த் தொகுப்பையும் (கருப்பு "
+"வெள்ளை, மரம், கண்ணாடி, பளிங்கு அல்லது உலோகம்) பலகை வடிவமைப்பையும் மாற்றலாம்."
+" இரு வீரர்களும் மாற்றத்தை உடனே பார்ப்பார்கள்."
+
+#: templates/games/rules.html:36
+msgctxt "step number"
+msgid "5"
+msgstr "5"
+
+#: templates/games/rules.html:37
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr ""
+"உங்கள் மொழியைத் தேர்வு செய்ய பக்கத்தின் மேலே உள்ள மொழி மெனுவைப் "
+"பயன்படுத்தவும்."
+
+#: templates/games/unavailable.html:3
+msgid "Game unavailable"
+msgstr "ஆட்டம் கிடைக்கவில்லை"
+
+#: templates/games/unavailable.html:7
+msgid "Can't open this game"
+msgstr "இந்த ஆட்டத்தைத் திறக்க முடியவில்லை"
+
+#: templates/games/unavailable.html:9
+msgid "Start a new game"
+msgstr "புதிய ஆட்டத்தைத் தொடங்கு"
+
+#: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
+msgid "Advertisement"
+msgstr "விளம்பரம்"

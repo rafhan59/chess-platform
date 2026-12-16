@@ -1,0 +1,962 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chessly\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
+"PO-Revision-Date: 2026-12-16 09:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: my\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: games/forms.py:14
+msgid "Random"
+msgstr "ကျပန်း"
+
+#: games/forms.py:14 games/models.py:42 templates/games/join.html:12
+msgid "White"
+msgstr "အဖြူ"
+
+#: games/forms.py:14 games/models.py:43 templates/games/join.html:12
+msgid "Black"
+msgstr "အမည်း"
+
+#: games/forms.py:16 templates/games/home.html:25
+msgid "Play as"
+msgstr "ကစားမည့်အရောင်"
+
+#: games/forms.py:19 games/forms.py:24
+msgid "Your name (optional)"
+msgstr "သင့်အမည် (မဖြစ်မနေမဟုတ်)"
+
+#: games/forms.py:20
+msgid "Guest"
+msgstr "ဧည့်သည်"
+
+#: games/jsstrings.py:11
+msgid "You do not have access to this game."
+msgstr "ဤပွဲကို သင်ဝင်ရောက်ခွင့်မရှိပါ။"
+
+#: games/jsstrings.py:12 games/views.py:116
+msgid "The creator cancelled this room."
+msgstr "ဖန်တီးသူက ဤအခန်းကို ပယ်ဖျက်လိုက်ပါပြီ။"
+
+#: games/jsstrings.py:13
+msgid "Your opponent lost connection. They can rejoin with the same link."
+msgstr ""
+"သင့်ပြိုင်ဘက်၏ ချိတ်ဆက်မှု ပြတ်သွားပါပြီ။ ၎င်းတို့သည် လင့်ခ်တစ်ခုတည်းဖြင့် "
+"ပြန်ဝင်နိုင်ပါသည်။"
+
+#: games/jsstrings.py:14
+msgid "Not connected. Try again in a moment."
+msgstr "ချိတ်ဆက်မထားပါ။ ခဏအကြာတွင် ထပ်စမ်းကြည့်ပါ။"
+
+#: games/jsstrings.py:15
+msgid "Not connected. Your move was not sent."
+msgstr "ချိတ်ဆက်မထားပါ။ သင့်ရွှေ့ကွက်ကို မပို့ရသေးပါ။"
+
+#: games/jsstrings.py:16
+msgid "You"
+msgstr "သင်"
+
+#: games/jsstrings.py:17
+msgid "To move"
+msgstr "ရွှေ့ရမည့်သူ"
+
+#: games/jsstrings.py:18
+msgid "Online"
+msgstr "အွန်လိုင်း"
+
+#: games/jsstrings.py:19
+msgid "Offline"
+msgstr "အော့ဖ်လိုင်း"
+
+#: games/jsstrings.py:20 games/models.py:12
+msgid "Waiting for opponent"
+msgstr "ပြိုင်ဘက်ကို စောင့်နေသည်"
+
+#: games/jsstrings.py:21
+msgid "Waiting for your friend to join…"
+msgstr "သင့်သူငယ်ချင်း ဝင်လာရန် စောင့်နေသည်…"
+
+#: games/jsstrings.py:22
+msgid "Your move."
+msgstr "သင့်အလှည့်။"
+
+#: games/jsstrings.py:23
+msgid "Opponent's move."
+msgstr "ပြိုင်ဘက်၏အလှည့်။"
+
+#: games/jsstrings.py:24
+msgid "Check! Your move."
+msgstr "ချက်! သင့်အလှည့်။"
+
+#: games/jsstrings.py:25
+msgid "Check. Opponent's move."
+msgstr "ချက်။ ပြိုင်ဘက်၏အလှည့်။"
+
+#: games/jsstrings.py:26
+#, python-brace-format
+msgid "Game over: {result} ({reason})"
+msgstr "ပွဲပြီးပါပြီ- {result} ({reason})"
+
+#: games/jsstrings.py:27
+#, python-brace-format
+msgid "This game is {status}."
+msgstr "ဤပွဲသည် {status}။"
+
+#: games/jsstrings.py:28
+#, python-brace-format
+msgid "Draw. {reason}."
+msgstr "သရေ။ {reason}။"
+
+#: games/jsstrings.py:29
+#, python-brace-format
+msgid "You won ({result}). {reason}."
+msgstr "သင်နိုင်သည် ({result})။ {reason}။"
+
+#: games/jsstrings.py:30
+#, python-brace-format
+msgid "You lost ({result}). {reason}."
+msgstr "သင်ရှုံးသည် ({result})။ {reason}။"
+
+#: games/jsstrings.py:31
+msgid "Draw."
+msgstr "သရေ။"
+
+#: games/jsstrings.py:32
+msgid "Your opponent resigned. You win."
+msgstr "သင့်ပြိုင်ဘက် အရှုံးပေးလိုက်ပါပြီ။ သင်နိုင်သည်။"
+
+#: games/jsstrings.py:33
+msgid "You resigned."
+msgstr "သင် အရှုံးပေးလိုက်ပါပြီ။"
+
+#: games/jsstrings.py:34
+msgid "You win."
+msgstr "သင်နိုင်သည်။"
+
+#: games/jsstrings.py:35
+msgid "You lose."
+msgstr "သင်ရှုံးသည်။"
+
+#: games/jsstrings.py:36 games/models.py:28
+msgid "Checkmate"
+msgstr "ချက်မိတ်"
+
+#: games/jsstrings.py:37
+msgid "Resigned"
+msgstr "အရှုံးပေး"
+
+#: games/jsstrings.py:38 games/models.py:29
+msgid "Stalemate"
+msgstr "စတေးလ်မိတ်"
+
+#: games/jsstrings.py:39 games/models.py:23
+msgid "Draw"
+msgstr "သရေ"
+
+#: games/jsstrings.py:40 templates/games/home.html:13
+#: templates/games/join.html:11
+msgid "Time"
+msgstr "အချိန်"
+
+#: games/jsstrings.py:41 games/jsstrings.py:43
+msgid "Game over"
+msgstr "ပွဲပြီး"
+
+#: games/jsstrings.py:42
+msgid "You won"
+msgstr "သင်နိုင်သည်"
+
+#: games/jsstrings.py:44
+msgid "Game drawn"
+msgstr "သရေကျ"
+
+#: games/jsstrings.py:45
+msgid "View board"
+msgstr "ဘုတ်ကိုကြည့်ရန်"
+
+#: games/jsstrings.py:46 templates/games/game.html:53
+msgid "New game"
+msgstr "ပွဲအသစ်"
+
+#: games/jsstrings.py:47
+msgid "Connected"
+msgstr "ချိတ်ဆက်ပြီး"
+
+#: games/jsstrings.py:48 templates/games/game.html:30
+msgid "Connecting…"
+msgstr "ချိတ်ဆက်နေသည်…"
+
+#: games/jsstrings.py:49
+msgid "Reconnecting…"
+msgstr "ပြန်ချိတ်ဆက်နေသည်…"
+
+#: games/jsstrings.py:50 templates/games/game.html:82
+msgid "2D board"
+msgstr "2D ဘုတ်"
+
+#: games/jsstrings.py:51
+msgid "3D board"
+msgstr "3D ဘုတ်"
+
+#: games/jsstrings.py:52
+#, python-brace-format
+msgid "Promote to {piece}"
+msgstr "{piece} အဖြစ် ပြောင်းရန်"
+
+#: games/jsstrings.py:53
+msgid "Queen"
+msgstr "ဘုရင်မ"
+
+#: games/jsstrings.py:54
+msgid "Rook"
+msgstr "ရထား"
+
+#: games/jsstrings.py:55
+msgid "Bishop"
+msgstr "ဆင်"
+
+#: games/jsstrings.py:56
+msgid "Knight"
+msgstr "မြင်း"
+
+#: games/jsstrings.py:57
+msgid "Click again to resign"
+msgstr "အရှုံးပေးရန် ထပ်နှိပ်ပါ"
+
+#: games/jsstrings.py:58
+msgid "Link copied. Send it to your friend."
+msgstr "လင့်ခ်ကို ကူးယူပြီးပါပြီ။ သူငယ်ချင်းထံ ပို့ပါ။"
+
+#: games/jsstrings.py:59
+msgid ""
+"Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+msgstr ""
+"အလိုအလျောက် ကူးယူ၍မရပါ။ လင့်ခ်ကို ရွေးထားပါသည်- Ctrl+C (သို့မဟုတ် ⌘C) ကို "
+"နှိပ်ပါ။"
+
+#: games/jsstrings.py:60
+msgid "cancelled"
+msgstr "ပယ်ဖျက်ပြီး"
+
+#: games/jsstrings.py:61
+msgid "expired"
+msgstr "သက်တမ်းကုန်"
+
+#: games/jsstrings.py:62 games/services.py:270
+msgid "It is not your turn."
+msgstr "သင့်အလှည့် မဟုတ်သေးပါ။"
+
+#: games/jsstrings.py:63
+msgid "That move is not legal."
+msgstr "ထိုရွှေ့ကွက်သည် စည်းမျဉ်းနှင့် မကိုက်ညီပါ။"
+
+#: games/jsstrings.py:64
+msgid "The board changed. It has been refreshed."
+msgstr "ဘုတ်ပြောင်းသွားသဖြင့် ပြန်လည်ပြင်ဆင်ပြီးပါပြီ။"
+
+#: games/jsstrings.py:65
+msgid "Too many messages. Slow down."
+msgstr "စာများလွန်းပါသည်။ ဖြည်းဖြည်းလုပ်ပါ။"
+
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
+msgid "This game is not in progress."
+msgstr "ဤပွဲသည် ကစားနေဆဲ မဟုတ်ပါ။"
+
+#: games/jsstrings.py:67 games/services.py:345
+msgid "There is no valid draw claim in this position."
+msgstr "ဤအနေအထားတွင် သရေတောင်းခံ၍ မရပါ။"
+
+#: games/jsstrings.py:68 games/services.py:409
+msgid "Only the player who created this game can change its look."
+msgstr "ဤပွဲကို ဖန်တီးသူသာ ၎င်း၏အသွင်ကို ပြောင်းနိုင်ပါသည်။"
+
+#: games/models.py:13
+msgid "In progress"
+msgstr "ကစားနေဆဲ"
+
+#: games/models.py:14
+msgid "Completed"
+msgstr "ပြီးဆုံး"
+
+#: games/models.py:15
+msgid "Cancelled"
+msgstr "ပယ်ဖျက်ပြီး"
+
+#: games/models.py:16
+msgid "Expired"
+msgstr "သက်တမ်းကုန်"
+
+#: games/models.py:20
+msgid "No result"
+msgstr "ရလဒ်မရှိ"
+
+#: games/models.py:21
+msgid "White wins"
+msgstr "အဖြူနိုင်"
+
+#: games/models.py:22
+msgid "Black wins"
+msgstr "အမည်းနိုင်"
+
+#: games/models.py:27
+msgid "Not finished"
+msgstr "မပြီးသေး"
+
+#: games/models.py:30
+msgid "Insufficient material"
+msgstr "အရုပ်မလုံလောက်"
+
+#: games/models.py:31
+msgid "Seventy-five-move rule"
+msgstr "ရွှေ့ကွက် ၇၅ စည်းမျဉ်း"
+
+#: games/models.py:32
+msgid "Fivefold repetition"
+msgstr "ငါးကြိမ်ထပ်ခြင်း"
+
+#: games/models.py:33
+msgid "Threefold repetition (claimed)"
+msgstr "သုံးကြိမ်ထပ်ခြင်း (တောင်းခံ)"
+
+#: games/models.py:34
+msgid "Fifty-move rule (claimed)"
+msgstr "ရွှေ့ကွက် ၅၀ စည်းမျဉ်း (တောင်းခံ)"
+
+#: games/models.py:35
+msgid "Draw by agreement"
+msgstr "သဘောတူ သရေ"
+
+#: games/models.py:36
+msgid "Resignation"
+msgstr "အရှုံးပေးခြင်း"
+
+#: games/models.py:37
+msgid "Loss on time"
+msgstr "အချိန်ကုန်၍ ရှုံး"
+
+#: games/models.py:38
+msgid "Time out, opponent cannot mate"
+msgstr "အချိန်ကုန်၊ ပြိုင်ဘက် မိတ်မပေးနိုင်"
+
+#: games/models.py:47
+msgid "Black & white"
+msgstr "အမည်းနှင့်အဖြူ"
+
+#: games/models.py:48
+msgid "Wood"
+msgstr "သစ်သား"
+
+#: games/models.py:49 games/models.py:57
+msgid "Glass"
+msgstr "ဖန်"
+
+#: games/models.py:50 games/models.py:58
+msgid "Marble"
+msgstr "စကျင်ကျောက်"
+
+#: games/models.py:51
+msgid "Metal"
+msgstr "သတ္တု"
+
+#: games/models.py:55
+msgid "Classic oak"
+msgstr "ဂန္ထဝင် ဝက်သစ်ချ"
+
+#: games/models.py:56
+msgid "Rosewood"
+msgstr "နှင်းဆီသား"
+
+#: games/services.py:42
+msgid "Unknown time control."
+msgstr "မသိသော အချိန်သတ်မှတ်ချက်။"
+
+#: games/services.py:44
+msgid "Choose white, black or random."
+msgstr "အဖြူ၊ အမည်း သို့မဟုတ် ကျပန်း ကိုရွေးပါ။"
+
+#: games/services.py:101 games/views.py:117
+msgid "This invitation has expired."
+msgstr "ဤဖိတ်ကြားချက် သက်တမ်းကုန်သွားပါပြီ။"
+
+#: games/services.py:103
+msgid "This game is not open for new players."
+msgstr "ဤပွဲတွင် ကစားသမားအသစ် ဝင်၍မရတော့ပါ။"
+
+#: games/services.py:109
+msgid "Both seats are already taken."
+msgstr "နေရာနှစ်ခုလုံး ပြည့်နေပါပြီ။"
+
+#: games/services.py:125
+msgid "Only the creator can cancel this room."
+msgstr "ဖန်တီးသူသာ ဤအခန်းကို ပယ်ဖျက်နိုင်ပါသည်။"
+
+#: games/services.py:129
+msgid "Only a waiting room can be cancelled."
+msgstr "စောင့်နေသော အခန်းကိုသာ ပယ်ဖျက်နိုင်ပါသည်။"
+
+#: games/services.py:252 games/services.py:313 games/services.py:334
+msgid "You are not playing in this game."
+msgstr "သင်သည် ဤပွဲတွင် ကစားနေသူ မဟုတ်ပါ။"
+
+#: games/services.py:258
+msgid "Invalid request id."
+msgstr "တောင်းဆိုမှု ID မမှန်ပါ။"
+
+#: games/services.py:268
+msgid "Your board was out of date. It has been refreshed."
+msgstr "သင့်ဘုတ်သည် နောက်ကျနေသဖြင့် ပြန်လည်ပြင်ဆင်ပြီးပါပြီ။"
+
+#: games/services.py:299
+msgid "Another move was committed first."
+msgstr "အခြားရွှေ့ကွက်တစ်ခု အရင်မှတ်တမ်းဝင်သွားပါသည်။"
+
+#: games/services.py:338
+msgid "Only the player to move can claim a draw."
+msgstr "ရွှေ့ရမည့် ကစားသမားသာ သရေတောင်းခံနိုင်ပါသည်။"
+
+#: games/services.py:403
+msgid "Unknown piece set."
+msgstr "မသိသော အရုပ်အစုံ။"
+
+#: games/services.py:405
+msgid "Unknown board style."
+msgstr "မသိသော ဘုတ်ပုံစံ။"
+
+#: games/timecontrols.py:6 games/views.py:26
+msgid "Bullet"
+msgstr "ဘူးလက်"
+
+#: games/timecontrols.py:6 games/views.py:27
+msgid "Blitz"
+msgstr "ဘလစ်ဇ်"
+
+#: games/timecontrols.py:6 games/views.py:28
+msgid "Rapid"
+msgstr "ရက်ပစ်"
+
+#: games/timecontrols.py:7 games/views.py:29
+msgid "Classical"
+msgstr "ဂန္ထဝင်"
+
+#: games/timecontrols.py:7 games/views.py:30 templates/games/game.html:31
+#: templates/games/join.html:11
+msgid "No clock"
+msgstr "နာရီမရှိ"
+
+#: games/views.py:26
+msgid "One minute each. Pure instinct."
+msgstr "တစ်ဦးလျှင် တစ်မိနစ်။ ပင်ကိုယ်ဉာဏ်သက်သက်။"
+
+#: games/views.py:27
+msgid "Three minutes, two seconds a move."
+msgstr "သုံးမိနစ်၊ တစ်ကွက်လျှင် နှစ်စက္ကန့်။"
+
+#: games/views.py:28
+msgid "Ten minutes. Time to think."
+msgstr "ဆယ်မိနစ်။ စဉ်းစားချိန်ရှိသည်။"
+
+#: games/views.py:29
+msgid "Half an hour each. Slow and deep."
+msgstr "တစ်ဦးလျှင် နာရီဝက်။ ဖြည်းဖြည်း နက်နက်ရှိုင်းရှိုင်း။"
+
+#: games/views.py:30
+msgid "Take as long as you like."
+msgstr "လိုသလောက် အချိန်ယူပါ။"
+
+#: games/views.py:74
+msgid "You are creating games too quickly. Please wait a minute."
+msgstr "သင်သည် ပွဲများကို အလွန်မြန်မြန် ဖန်တီးနေပါသည်။ တစ်မိနစ်စောင့်ပါ။"
+
+#: games/views.py:94
+msgid "This invitation link is not valid."
+msgstr "ဤဖိတ်ကြားလင့်ခ် မမှန်ကန်ပါ။"
+
+#: games/views.py:102
+#, python-brace-format
+msgid "This room was {status}."
+msgstr "ဤအခန်းသည် {status}။"
+
+#: games/views.py:114
+msgid "Both seats in this game are taken. Spectating is not available."
+msgstr "ဤပွဲ၏ နေရာနှစ်ခုလုံး ပြည့်နေပါသည်။ ပွဲကြည့်ခြင်း မရနိုင်ပါ။"
+
+#: games/views.py:115
+msgid "This game has finished."
+msgstr "ဤပွဲ ပြီးဆုံးသွားပါပြီ။"
+
+#: games/views.py:127
+msgid "Too many join attempts. Please wait a minute."
+msgstr "ဝင်ရန် ကြိုးစားမှု များလွန်းပါသည်။ တစ်မိနစ်စောင့်ပါ။"
+
+#: games/views.py:153
+msgid "The room was cancelled."
+msgstr "အခန်းကို ပယ်ဖျက်လိုက်ပါပြီ။"
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
+msgid "Sign in"
+msgstr "ဝင်ရောက်ရန်"
+
+#: templates/accounts/login.html:13
+#, python-format
+msgid ""
+"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
+"a guest."
+msgstr ""
+"အကောင့်မရှိဘူးလား? <a href=\"%(signup_url)s\">တစ်ခုဖွင့်ပါ</a>။ "
+"ဧည့်သည်အဖြစ်လည်း ကစားနိုင်ပါသည်။"
+
+#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
+#: templates/accounts/signup.html:12
+msgid "Create account"
+msgstr "အကောင့်ဖွင့်ရန်"
+
+#: templates/accounts/signup.html:8
+msgid ""
+"An account keeps your games across devices. Games you played as a guest in "
+"this browser come with you."
+msgstr ""
+"အကောင့်ရှိလျှင် သင့်ပွဲများကို စက်အားလုံးတွင် ရရှိမည်။ ဤဘရောက်ဆာတွင် "
+"ဧည့်သည်အဖြစ် ကစားခဲ့သော ပွဲများလည်း ပါလာပါမည်။"
+
+#: templates/base.html:8
+msgid ""
+"Play chess with a friend in your browser. Create a game, send the link, play"
+" live."
+msgstr ""
+"ဘရောက်ဆာထဲတွင် သူငယ်ချင်းနှင့် စစ်တုရင်ကစားပါ။ ပွဲဖန်တီး၊ လင့်ခ်ပို့၊ "
+"တိုက်ရိုက်ကစားပါ။"
+
+#: templates/base.html:26
+msgid "Chessly home"
+msgstr "Chessly ပင်မစာမျက်နှာ"
+
+#: templates/base.html:34 templates/games/rules.html:3
+#: templates/games/rules.html:7
+msgid "Rules and help"
+msgstr "စည်းမျဉ်းနှင့် အကူအညီ"
+
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "ဘာသာစကား"
+
+#: templates/base.html:52
+msgid "Switch light or dark theme"
+msgstr "အလင်း သို့မဟုတ် အမှောင် အပြင်အဆင်ပြောင်းရန်"
+
+#: templates/base.html:52
+msgid "Light or dark"
+msgstr "အလင်း သို့မဟုတ် အမှောင်"
+
+#: templates/base.html:56
+msgid "Sign out"
+msgstr "ထွက်ရန်"
+
+#: templates/base.html:72
+msgid "Chessly · chess with a friend, right in the browser."
+msgstr "Chessly · သူငယ်ချင်းနှင့် စစ်တုရင်၊ ဘရောက်ဆာထဲတွင်ပင်။"
+
+#: templates/base.html:73
+msgid "Rules &amp; help"
+msgstr "စည်းမျဉ်းနှင့် အကူအညီ"
+
+#: templates/games/game.html:3
+msgid "Game"
+msgstr "ပွဲ"
+
+#: templates/games/game.html:11 templates/games/game.html:71
+msgid "Board"
+msgstr "ဘုတ်"
+
+#: templates/games/game.html:14
+msgid "Chessboard. Tap a piece, then tap a marked square."
+msgstr ""
+"စစ်တုရင်ဘုတ်။ အရုပ်တစ်ခုကို နှိပ်ပြီး အမှတ်အသားပြထားသော ကွက်ကို နှိပ်ပါ။"
+
+#: templates/games/game.html:15
+msgid "Choose a piece for promotion"
+msgstr "ရာထူးတိုးရန် အရုပ်ရွေးပါ"
+
+#: templates/games/game.html:16
+msgid "Promote to"
+msgstr "အဖြစ်ပြောင်းရန်"
+
+#: templates/games/game.html:18
+msgid "Cancel"
+msgstr "မလုပ်တော့ပါ"
+
+#: templates/games/game.html:22
+msgid ""
+"Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
+" pinch to zoom."
+msgstr ""
+"အရုပ်တစ်ခုကို နှိပ်ပြီး အမှတ်အသားပြထားသော ကွက်ကို နှိပ်ပါ။ 3D တွင် "
+"ကင်မရာလှည့်ရန် ဆွဲပါ၊ ချဲ့ရန် လှိမ့်ပါ သို့မဟုတ် လက်နှစ်ချောင်းဖြင့် "
+"ဆွဲချဲ့ပါ။"
+
+#: templates/games/game.html:27
+msgid "Status"
+msgstr "အခြေအနေ"
+
+#: templates/games/game.html:28
+msgid "Loading game…"
+msgstr "ပွဲကို ဖွင့်နေသည်…"
+
+#: templates/games/game.html:36
+msgid "Invite"
+msgstr "ဖိတ်ရန်"
+
+#: templates/games/game.html:37
+msgid "Send this link to your opponent. The game starts when they join."
+msgstr "ဤလင့်ခ်ကို ပြိုင်ဘက်ထံ ပို့ပါ။ ၎င်းတို့ဝင်လာသည်နှင့် ပွဲစပါမည်။"
+
+#: templates/games/game.html:39
+msgid "Invitation link"
+msgstr "ဖိတ်ကြားလင့်ခ်"
+
+#: templates/games/game.html:40
+msgid "Copy"
+msgstr "ကူးယူရန်"
+
+#: templates/games/game.html:45
+msgid "Cancel room"
+msgstr "အခန်းပယ်ဖျက်ရန်"
+
+#: templates/games/game.html:51
+msgid "Result"
+msgstr "ရလဒ်"
+
+#: templates/games/game.html:57
+msgid "Moves"
+msgstr "ရွှေ့ကွက်များ"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "ရွှေ့ကွက် မရှိသေးပါ။"
+
+#: templates/games/game.html:63
+msgid "Board look"
+msgstr "ဘုတ်အသွင်"
+
+#: templates/games/game.html:65
+msgid "Pieces"
+msgstr "အရုပ်များ"
+
+#: templates/games/game.html:76
+msgid "You made this game, so you pick the look. Your opponent sees it too."
+msgstr ""
+"ဤပွဲကို သင်ဖန်တီးသဖြင့် အသွင်ကို သင်ရွေးနိုင်ပါသည်။ ပြိုင်ဘက်လည်း "
+"အတူတူမြင်ရပါမည်။"
+
+#: templates/games/game.html:81
+msgid "Flip"
+msgstr "လှန်ရန်"
+
+#: templates/games/game.html:83
+msgid "Reset camera"
+msgstr "ကင်မရာ ပြန်ချိန်ရန်"
+
+#: templates/games/game.html:84
+msgid "Claim draw"
+msgstr "သရေတောင်းခံရန်"
+
+#: templates/games/game.html:85
+msgid "Resign"
+msgstr "အရှုံးပေးရန်"
+
+#: templates/games/home.html:3 templates/games/home.html:6
+msgid "Play chess with a friend"
+msgstr "သူငယ်ချင်းနှင့် စစ်တုရင်ကစားပါ"
+
+#: templates/games/home.html:7
+msgid "Pick a speed, send the link, play live. No sign-up needed."
+msgstr "အမြန်နှုန်းရွေး၊ လင့်ခ်ပို့၊ တိုက်ရိုက်ကစားပါ။ စာရင်းသွင်းရန် မလိုပါ။"
+
+#: templates/games/home.html:32 templates/games/join.html:16
+msgid "Your name"
+msgstr "သင့်အမည်"
+
+#: templates/games/home.html:34
+msgid "Create game"
+msgstr "ပွဲဖန်တီးရန်"
+
+#: templates/games/home.html:42
+msgid "How to play"
+msgstr "ကစားနည်း"
+
+#: templates/games/home.html:44 templates/games/rules.html:10
+msgctxt "step number"
+msgid "1"
+msgstr "၁"
+
+#: templates/games/home.html:44
+msgid "Create"
+msgstr "ဖန်တီး"
+
+#: templates/games/home.html:44
+msgid ""
+"Pick a time control and a colour. You get a private link that only you know."
+msgstr ""
+"အချိန်သတ်မှတ်ချက်နှင့် အရောင်ကို ရွေးပါ။ သင်တစ်ဦးတည်းသာ သိသော "
+"သီးသန့်လင့်ခ်ကို ရရှိပါမည်။"
+
+#: templates/games/home.html:45 templates/games/rules.html:26
+msgctxt "step number"
+msgid "2"
+msgstr "၂"
+
+#: templates/games/home.html:45
+msgid "Send"
+msgstr "ပို့"
+
+#: templates/games/home.html:45
+msgid ""
+"Share it in any chat. The first person to open it and press Join takes the "
+"other seat."
+msgstr ""
+"မည်သည့်ချက်တွင်မဆို မျှဝေပါ။ ၎င်းကို ပထမဆုံးဖွင့်ပြီး ဝင်ရန် နှိပ်သူက "
+"ကျန်နေရာကို ယူပါမည်။"
+
+#: templates/games/home.html:46 templates/games/rules.html:29
+msgctxt "step number"
+msgid "3"
+msgstr "၃"
+
+#: templates/games/home.html:46 templates/games/home.html:66
+msgid "Play"
+msgstr "ကစား"
+
+#: templates/games/home.html:46
+msgid ""
+"Moves show up on both boards instantly. Nobody else can join once both seats"
+" are taken."
+msgstr ""
+"ရွှေ့ကွက်များသည် ဘုတ်နှစ်ခုလုံးတွင် ချက်ချင်းပေါ်ပါသည်။ "
+"နေရာနှစ်ခုလုံးပြည့်လျှင် အခြားမည်သူမျှ ဝင်၍မရပါ။"
+
+#: templates/games/home.html:53
+msgid "Quick start"
+msgstr "အမြန်စတင်ရန်"
+
+#: templates/games/home.html:54
+msgid "One tap makes a game with a random colour. Then send the link."
+msgstr ""
+"တစ်ချက်နှိပ်ရုံဖြင့် ကျပန်းအရောင်ဖြင့် ပွဲတစ်ပွဲ ဖန်တီးပေးပါသည်။ ထို့နောက် "
+"လင့်ခ်ကို ပို့ပါ။"
+
+#: templates/games/home.html:77
+msgid "About Chessly"
+msgstr "Chessly အကြောင်း"
+
+#: templates/games/home.html:78
+msgid ""
+"Chessly is a small, quiet place to play chess with someone you know. There "
+"is no matchmaking and no feed: you make a game, send the link, and play."
+msgstr ""
+"Chessly သည် သင်သိသူတစ်ဦးနှင့် စစ်တုရင်ကစားရန် သေးငယ်ပြီး တိတ်ဆိတ်သော "
+"နေရာတစ်ခုဖြစ်သည်။ ပြိုင်ဘက်ရှာပေးခြင်းနှင့် ဖိဒ်မရှိပါ- ပွဲဖန်တီး၊ "
+"လင့်ခ်ပို့၊ ကစားရုံပါပဲ။"
+
+#: templates/games/home.html:79
+msgid ""
+"The server checks every move against the full rules, including castling, en "
+"passant, promotion and draws by repetition. If your connection drops, the "
+"page reconnects and puts you back where you were."
+msgstr ""
+"ဆာဗာသည် ကာဆယ်လင်း၊ အန်ပါဆန့်၊ ရာထူးတိုးခြင်းနှင့် ထပ်ခါထပ်ခါဖြစ်၍ သရေကျခြင်း"
+" အပါအဝင် စည်းမျဉ်းအားလုံးနှင့် ရွှေ့ကွက်တိုင်းကို စစ်ဆေးပါသည်။ "
+"ချိတ်ဆက်မှုပြတ်လျှင် စာမျက်နှာက ပြန်ချိတ်ဆက်ပြီး သင်ရှိခဲ့သည့်နေရာသို့ "
+"ပြန်ပို့ပေးပါသည်။"
+
+#: templates/games/join.html:3 templates/games/join.html:17
+msgid "Join game"
+msgstr "ပွဲဝင်ရန်"
+
+#: templates/games/join.html:7
+msgid "You're invited"
+msgstr "သင့်ကို ဖိတ်ကြားထားပါသည်"
+
+#: templates/games/join.html:8
+#, python-format
+msgid "%(name)s wants to play a game."
+msgstr "%(name)s က ပွဲတစ်ပွဲ ကစားချင်ပါသည်။"
+
+#: templates/games/join.html:10
+msgid "Host"
+msgstr "အိမ်ရှင်"
+
+#: templates/games/join.html:12
+msgid "You play"
+msgstr "သင်ကစားမည့်အရောင်"
+
+#: templates/games/rules.html:8
+msgid ""
+"Games follow the FIDE Laws of Chess. The server checks every move, so "
+"illegal moves, moves out of turn and moves that leave your king in check are"
+" refused. Castling, en passant and promotion to queen, rook, bishop or "
+"knight all work."
+msgstr ""
+"ပွဲများသည် FIDE စစ်တုရင် စည်းမျဉ်းများကို လိုက်နာပါသည်။ ဆာဗာက "
+"ရွှေ့ကွက်တိုင်းကို စစ်ဆေးသဖြင့် စည်းမျဉ်းနှင့်မကိုက်သော ရွှေ့ကွက်၊ "
+"အလှည့်မဟုတ်ဘဲ ရွှေ့သော ရွှေ့ကွက်နှင့် ကိုယ့်ဘုရင်ကို ချက်ခံရသည့်အနေအထားတွင် "
+"ထားခဲ့သော ရွှေ့ကွက်များကို ငြင်းပယ်ပါသည်။ ကာဆယ်လင်း၊ အန်ပါဆန့်နှင့် ဘုရင်မ၊ "
+"ရထား၊ ဆင် သို့မဟုတ် မြင်းအဖြစ် ရာထူးတိုးခြင်း အားလုံး အလုပ်လုပ်ပါသည်။"
+
+#: templates/games/rules.html:10
+msgid "How games end"
+msgstr "ပွဲများ ပြီးဆုံးပုံ"
+
+#: templates/games/rules.html:11
+msgid "Automatically"
+msgstr "အလိုအလျောက်"
+
+#: templates/games/rules.html:13
+msgid "Checkmate: the checkmated side loses."
+msgstr "ချက်မိတ်- မိတ်ခံရသောဘက် ရှုံးသည်။"
+
+#: templates/games/rules.html:14
+msgid "Stalemate: draw."
+msgstr "စတေးလ်မိတ်- သရေ။"
+
+#: templates/games/rules.html:15
+msgid "Insufficient material: draw when neither side can possibly mate."
+msgstr "အရုပ်မလုံလောက်- မည်သည့်ဘက်မျှ မိတ်မပေးနိုင်လျှင် သရေ။"
+
+#: templates/games/rules.html:16
+msgid "Fivefold repetition and the seventy-five-move rule: draw."
+msgstr "ငါးကြိမ်ထပ်ခြင်းနှင့် ရွှေ့ကွက် ၇၅ စည်းမျဉ်း- သရေ။"
+
+#: templates/games/rules.html:18
+msgid "Only when the player to move claims it"
+msgstr "ရွှေ့ရမည့် ကစားသမားက တောင်းခံမှသာ"
+
+#: templates/games/rules.html:20
+msgid ""
+"Threefold repetition: when the current position has appeared three times, "
+"press Claim draw."
+msgstr ""
+"သုံးကြိမ်ထပ်ခြင်း- လက်ရှိအနေအထား သုံးကြိမ်ပေါ်ပြီးလျှင် သရေတောင်းခံရန် ကို "
+"နှိပ်ပါ။"
+
+#: templates/games/rules.html:21
+msgid ""
+"Fifty-move rule: after fifty moves by each side with no capture or pawn "
+"move, press Claim draw."
+msgstr ""
+"ရွှေ့ကွက် ၅၀ စည်းမျဉ်း- နှစ်ဘက်စလုံး အရုပ်မစား၊ နယ်မရွှေ့ဘဲ ငါးဆယ်ကွက်စီ "
+"ရွှေ့ပြီးလျှင် သရေတောင်းခံရန် ကို နှိပ်ပါ။"
+
+#: templates/games/rules.html:23
+msgid "By the players"
+msgstr "ကစားသမားများမှ"
+
+#: templates/games/rules.html:24
+msgid "Resign: you lose straight away."
+msgstr "အရှုံးပေး- ချက်ချင်း ရှုံးပါမည်။"
+
+#: templates/games/rules.html:24
+msgid "Draw offers: coming soon."
+msgstr "သရေကမ်းလှမ်းခြင်း- မကြာမီ လာမည်။"
+
+#: templates/games/rules.html:26
+msgid "Time controls"
+msgstr "အချိန်သတ်မှတ်ချက်များ"
+
+#: templates/games/rules.html:27
+msgid ""
+"<code>5+3</code> means five minutes each, plus three seconds added after "
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
+msgstr ""
+"<code>5+3</code> ဆိုသည်မှာ တစ်ဦးလျှင် ငါးမိနစ်နှင့် သင်ရွှေ့သည့် "
+"ရွှေ့ကွက်တိုင်းပြီးနောက် သုံးစက္ကန့် ပေါင်းထည့်ခြင်း ဖြစ်သည်။ သင့်နာရီသည် "
+"သင့်ပထမရွှေ့ကွက်ပြီးမှ စတင်ပါသည်။ သုညရောက်လျှင် သင်ရှုံးပါမည်၊ သို့သော် "
+"ပြိုင်ဘက်တွင် မိတ်ပေးနိုင်လောက်သော အရုပ်မကျန်လျှင် သရေဖြစ်ပါသည်။"
+
+#: templates/games/rules.html:29
+msgid "Invitations and connections"
+msgstr "ဖိတ်ကြားချက်နှင့် ချိတ်ဆက်မှု"
+
+#: templates/games/rules.html:30
+msgid ""
+"The invitation link is the only way into a private game. The first person to"
+" open it and press Join takes the free seat; after that the link only lets "
+"the two players back in. If your connection drops, the page reconnects by "
+"itself and restores the game. A dropped connection never counts as "
+"resigning."
+msgstr ""
+"ဖိတ်ကြားလင့်ခ်သည် သီးသန့်ပွဲသို့ ဝင်ရန် တစ်ခုတည်းသော နည်းလမ်းဖြစ်သည်။ "
+"၎င်းကို ပထမဆုံးဖွင့်ပြီး ဝင်ရန် နှိပ်သူက လွတ်နေသောနေရာကို ယူပါမည်။ ထို့နောက်"
+" လင့်ခ်သည် ကစားသမားနှစ်ဦးကိုသာ ပြန်ဝင်ခွင့်ပြုပါသည်။ ချိတ်ဆက်မှုပြတ်လျှင် "
+"စာမျက်နှာက အလိုအလျောက် ပြန်ချိတ်ဆက်ပြီး ပွဲကို ပြန်ယူပေးပါသည်။ "
+"ချိတ်ဆက်မှုပြတ်ခြင်းကို အရှုံးပေးခြင်းအဖြစ် ဘယ်တော့မှ မသတ်မှတ်ပါ။"
+
+#: templates/games/rules.html:32
+msgctxt "step number"
+msgid "4"
+msgstr "၄"
+
+#: templates/games/rules.html:32
+msgid "The board"
+msgstr "ဘုတ်"
+
+#: templates/games/rules.html:33
+msgid ""
+"Tap a piece, then tap one of the marked squares. In 3D you can drag to turn "
+"the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
+"to the flat 2D board at any time."
+msgstr ""
+"အရုပ်တစ်ခုကို နှိပ်ပြီး အမှတ်အသားပြထားသော ကွက်တစ်ကွက်ကို နှိပ်ပါ။ 3D တွင် "
+"ကင်မရာလှည့်ရန် ဆွဲနိုင်ပြီး ချဲ့ရန် လက်နှစ်ချောင်းဖြင့်ဆွဲ သို့မဟုတ် "
+"လှိမ့်နိုင်ပါသည်။ ကင်မရာ ပြန်ချိန်ရန် က မူလအတိုင်း ပြန်ထားပေးပါသည်။ "
+"မည်သည့်အချိန်တွင်မဆို ပြားသော 2D ဘုတ်သို့ ပြောင်းနိုင်ပါသည်။"
+
+#: templates/games/rules.html:34
+msgid ""
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
+msgstr ""
+"ပွဲဖန်တီးသူသည် ပွဲစာမျက်နှာမှ အရုပ်အစုံ (အမည်းနှင့်အဖြူ၊ သစ်သား၊ ဖန်၊ "
+"စကျင်ကျောက် သို့မဟုတ် သတ္တု) နှင့် ဘုတ်ဒီဇိုင်းကို ပြောင်းနိုင်ပါသည်။ "
+"ကစားသမားနှစ်ဦးလုံး အပြောင်းအလဲကို ချက်ချင်းမြင်ရပါမည်။"
+
+#: templates/games/rules.html:36
+msgctxt "step number"
+msgid "5"
+msgstr "၅"
+
+#: templates/games/rules.html:37
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr "သင့်ဘာသာစကားကို ရွေးရန် စာမျက်နှာထိပ်ရှိ ဘာသာစကားမီနူးကို သုံးပါ။"
+
+#: templates/games/unavailable.html:3
+msgid "Game unavailable"
+msgstr "ပွဲကို မရနိုင်ပါ"
+
+#: templates/games/unavailable.html:7
+msgid "Can't open this game"
+msgstr "ဤပွဲကို ဖွင့်၍မရပါ"
+
+#: templates/games/unavailable.html:9
+msgid "Start a new game"
+msgstr "ပွဲအသစ်စတင်ရန်"
+
+#: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
+msgid "Advertisement"
+msgstr "ကြော်ငြာ"

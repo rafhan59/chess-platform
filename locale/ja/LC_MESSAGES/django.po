@@ -1,0 +1,915 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chessly\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
+"PO-Revision-Date: 2026-12-16 09:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: games/forms.py:14
+msgid "Random"
+msgstr "ランダム"
+
+#: games/forms.py:14 games/models.py:42 templates/games/join.html:12
+msgid "White"
+msgstr "白"
+
+#: games/forms.py:14 games/models.py:43 templates/games/join.html:12
+msgid "Black"
+msgstr "黒"
+
+#: games/forms.py:16 templates/games/home.html:25
+msgid "Play as"
+msgstr "手番の色"
+
+#: games/forms.py:19 games/forms.py:24
+msgid "Your name (optional)"
+msgstr "名前（任意）"
+
+#: games/forms.py:20
+msgid "Guest"
+msgstr "ゲスト"
+
+#: games/jsstrings.py:11
+msgid "You do not have access to this game."
+msgstr "この対局にはアクセスできません。"
+
+#: games/jsstrings.py:12 games/views.py:116
+msgid "The creator cancelled this room."
+msgstr "作成者がこのルームを取り消しました。"
+
+#: games/jsstrings.py:13
+msgid "Your opponent lost connection. They can rejoin with the same link."
+msgstr "相手の接続が切れました。同じリンクで戻ってこられます。"
+
+#: games/jsstrings.py:14
+msgid "Not connected. Try again in a moment."
+msgstr "接続されていません。少し待ってからもう一度お試しください。"
+
+#: games/jsstrings.py:15
+msgid "Not connected. Your move was not sent."
+msgstr "接続されていません。指し手は送信されませんでした。"
+
+#: games/jsstrings.py:16
+msgid "You"
+msgstr "あなた"
+
+#: games/jsstrings.py:17
+msgid "To move"
+msgstr "手番"
+
+#: games/jsstrings.py:18
+msgid "Online"
+msgstr "オンライン"
+
+#: games/jsstrings.py:19
+msgid "Offline"
+msgstr "オフライン"
+
+#: games/jsstrings.py:20 games/models.py:12
+msgid "Waiting for opponent"
+msgstr "対戦相手を待っています"
+
+#: games/jsstrings.py:21
+msgid "Waiting for your friend to join…"
+msgstr "友だちの参加を待っています…"
+
+#: games/jsstrings.py:22
+msgid "Your move."
+msgstr "あなたの番です。"
+
+#: games/jsstrings.py:23
+msgid "Opponent's move."
+msgstr "相手の番です。"
+
+#: games/jsstrings.py:24
+msgid "Check! Your move."
+msgstr "チェック！あなたの番です。"
+
+#: games/jsstrings.py:25
+msgid "Check. Opponent's move."
+msgstr "チェック。相手の番です。"
+
+#: games/jsstrings.py:26
+#, python-brace-format
+msgid "Game over: {result} ({reason})"
+msgstr "対局終了：{result}（{reason}）"
+
+#: games/jsstrings.py:27
+#, python-brace-format
+msgid "This game is {status}."
+msgstr "この対局は{status}です。"
+
+#: games/jsstrings.py:28
+#, python-brace-format
+msgid "Draw. {reason}."
+msgstr "引き分け。{reason}。"
+
+#: games/jsstrings.py:29
+#, python-brace-format
+msgid "You won ({result}). {reason}."
+msgstr "あなたの勝ち（{result}）。{reason}。"
+
+#: games/jsstrings.py:30
+#, python-brace-format
+msgid "You lost ({result}). {reason}."
+msgstr "あなたの負け（{result}）。{reason}。"
+
+#: games/jsstrings.py:31
+msgid "Draw."
+msgstr "引き分け。"
+
+#: games/jsstrings.py:32
+msgid "Your opponent resigned. You win."
+msgstr "相手が投了しました。あなたの勝ちです。"
+
+#: games/jsstrings.py:33
+msgid "You resigned."
+msgstr "投了しました。"
+
+#: games/jsstrings.py:34
+msgid "You win."
+msgstr "あなたの勝ちです。"
+
+#: games/jsstrings.py:35
+msgid "You lose."
+msgstr "あなたの負けです。"
+
+#: games/jsstrings.py:36 games/models.py:28
+msgid "Checkmate"
+msgstr "チェックメイト"
+
+#: games/jsstrings.py:37
+msgid "Resigned"
+msgstr "投了"
+
+#: games/jsstrings.py:38 games/models.py:29
+msgid "Stalemate"
+msgstr "ステイルメイト"
+
+#: games/jsstrings.py:39 games/models.py:23
+msgid "Draw"
+msgstr "引き分け"
+
+#: games/jsstrings.py:40 templates/games/home.html:13
+#: templates/games/join.html:11
+msgid "Time"
+msgstr "時間"
+
+#: games/jsstrings.py:41 games/jsstrings.py:43
+msgid "Game over"
+msgstr "対局終了"
+
+#: games/jsstrings.py:42
+msgid "You won"
+msgstr "あなたの勝ち"
+
+#: games/jsstrings.py:44
+msgid "Game drawn"
+msgstr "引き分け"
+
+#: games/jsstrings.py:45
+msgid "View board"
+msgstr "盤面を見る"
+
+#: games/jsstrings.py:46 templates/games/game.html:53
+msgid "New game"
+msgstr "新しい対局"
+
+#: games/jsstrings.py:47
+msgid "Connected"
+msgstr "接続済み"
+
+#: games/jsstrings.py:48 templates/games/game.html:30
+msgid "Connecting…"
+msgstr "接続中…"
+
+#: games/jsstrings.py:49
+msgid "Reconnecting…"
+msgstr "再接続中…"
+
+#: games/jsstrings.py:50 templates/games/game.html:82
+msgid "2D board"
+msgstr "2D盤"
+
+#: games/jsstrings.py:51
+msgid "3D board"
+msgstr "3D盤"
+
+#: games/jsstrings.py:52
+#, python-brace-format
+msgid "Promote to {piece}"
+msgstr "{piece}に昇格"
+
+#: games/jsstrings.py:53
+msgid "Queen"
+msgstr "クイーン"
+
+#: games/jsstrings.py:54
+msgid "Rook"
+msgstr "ルーク"
+
+#: games/jsstrings.py:55
+msgid "Bishop"
+msgstr "ビショップ"
+
+#: games/jsstrings.py:56
+msgid "Knight"
+msgstr "ナイト"
+
+#: games/jsstrings.py:57
+msgid "Click again to resign"
+msgstr "もう一度クリックすると投了します"
+
+#: games/jsstrings.py:58
+msgid "Link copied. Send it to your friend."
+msgstr "リンクをコピーしました。友だちに送ってください。"
+
+#: games/jsstrings.py:59
+msgid ""
+"Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+msgstr "自動でコピーできませんでした。リンクを選択済みです：Ctrl+C（または ⌘C）を押してください。"
+
+#: games/jsstrings.py:60
+msgid "cancelled"
+msgstr "取り消し済み"
+
+#: games/jsstrings.py:61
+msgid "expired"
+msgstr "期限切れ"
+
+#: games/jsstrings.py:62 games/services.py:270
+msgid "It is not your turn."
+msgstr "あなたの番ではありません。"
+
+#: games/jsstrings.py:63
+msgid "That move is not legal."
+msgstr "その手は反則です。"
+
+#: games/jsstrings.py:64
+msgid "The board changed. It has been refreshed."
+msgstr "盤面が変わったため、更新しました。"
+
+#: games/jsstrings.py:65
+msgid "Too many messages. Slow down."
+msgstr "メッセージが多すぎます。少し待ってください。"
+
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
+msgid "This game is not in progress."
+msgstr "この対局は進行中ではありません。"
+
+#: games/jsstrings.py:67 games/services.py:345
+msgid "There is no valid draw claim in this position."
+msgstr "この局面では引き分けを申請できません。"
+
+#: games/jsstrings.py:68 games/services.py:409
+msgid "Only the player who created this game can change its look."
+msgstr "外観を変更できるのは、この対局を作成したプレイヤーだけです。"
+
+#: games/models.py:13
+msgid "In progress"
+msgstr "対局中"
+
+#: games/models.py:14
+msgid "Completed"
+msgstr "終了"
+
+#: games/models.py:15
+msgid "Cancelled"
+msgstr "取り消し"
+
+#: games/models.py:16
+msgid "Expired"
+msgstr "期限切れ"
+
+#: games/models.py:20
+msgid "No result"
+msgstr "結果なし"
+
+#: games/models.py:21
+msgid "White wins"
+msgstr "白の勝ち"
+
+#: games/models.py:22
+msgid "Black wins"
+msgstr "黒の勝ち"
+
+#: games/models.py:27
+msgid "Not finished"
+msgstr "未終了"
+
+#: games/models.py:30
+msgid "Insufficient material"
+msgstr "戦力不足"
+
+#: games/models.py:31
+msgid "Seventy-five-move rule"
+msgstr "75手ルール"
+
+#: games/models.py:32
+msgid "Fivefold repetition"
+msgstr "5回同形"
+
+#: games/models.py:33
+msgid "Threefold repetition (claimed)"
+msgstr "3回同形（申請）"
+
+#: games/models.py:34
+msgid "Fifty-move rule (claimed)"
+msgstr "50手ルール（申請）"
+
+#: games/models.py:35
+msgid "Draw by agreement"
+msgstr "合意による引き分け"
+
+#: games/models.py:36
+msgid "Resignation"
+msgstr "投了"
+
+#: games/models.py:37
+msgid "Loss on time"
+msgstr "時間切れ負け"
+
+#: games/models.py:38
+msgid "Time out, opponent cannot mate"
+msgstr "時間切れ（相手にメイトの可能性なし）"
+
+#: games/models.py:47
+msgid "Black & white"
+msgstr "白黒"
+
+#: games/models.py:48
+msgid "Wood"
+msgstr "木"
+
+#: games/models.py:49 games/models.py:57
+msgid "Glass"
+msgstr "ガラス"
+
+#: games/models.py:50 games/models.py:58
+msgid "Marble"
+msgstr "大理石"
+
+#: games/models.py:51
+msgid "Metal"
+msgstr "金属"
+
+#: games/models.py:55
+msgid "Classic oak"
+msgstr "クラシックオーク"
+
+#: games/models.py:56
+msgid "Rosewood"
+msgstr "ローズウッド"
+
+#: games/services.py:42
+msgid "Unknown time control."
+msgstr "不明な持ち時間です。"
+
+#: games/services.py:44
+msgid "Choose white, black or random."
+msgstr "白、黒、ランダムから選んでください。"
+
+#: games/services.py:101 games/views.py:117
+msgid "This invitation has expired."
+msgstr "この招待は期限切れです。"
+
+#: games/services.py:103
+msgid "This game is not open for new players."
+msgstr "この対局は新しいプレイヤーを受け付けていません。"
+
+#: games/services.py:109
+msgid "Both seats are already taken."
+msgstr "両方の席がすでに埋まっています。"
+
+#: games/services.py:125
+msgid "Only the creator can cancel this room."
+msgstr "このルームを取り消せるのは作成者だけです。"
+
+#: games/services.py:129
+msgid "Only a waiting room can be cancelled."
+msgstr "取り消せるのは待機中のルームだけです。"
+
+#: games/services.py:252 games/services.py:313 games/services.py:334
+msgid "You are not playing in this game."
+msgstr "あなたはこの対局のプレイヤーではありません。"
+
+#: games/services.py:258
+msgid "Invalid request id."
+msgstr "リクエストIDが無効です。"
+
+#: games/services.py:268
+msgid "Your board was out of date. It has been refreshed."
+msgstr "盤面が古くなっていたため、更新しました。"
+
+#: games/services.py:299
+msgid "Another move was committed first."
+msgstr "別の手が先に確定しました。"
+
+#: games/services.py:338
+msgid "Only the player to move can claim a draw."
+msgstr "引き分けを申請できるのは手番のプレイヤーだけです。"
+
+#: games/services.py:403
+msgid "Unknown piece set."
+msgstr "不明な駒セットです。"
+
+#: games/services.py:405
+msgid "Unknown board style."
+msgstr "不明な盤のスタイルです。"
+
+#: games/timecontrols.py:6 games/views.py:26
+msgid "Bullet"
+msgstr "バレット"
+
+#: games/timecontrols.py:6 games/views.py:27
+msgid "Blitz"
+msgstr "ブリッツ"
+
+#: games/timecontrols.py:6 games/views.py:28
+msgid "Rapid"
+msgstr "ラピッド"
+
+#: games/timecontrols.py:7 games/views.py:29
+msgid "Classical"
+msgstr "クラシカル"
+
+#: games/timecontrols.py:7 games/views.py:30 templates/games/game.html:31
+#: templates/games/join.html:11
+msgid "No clock"
+msgstr "時間制限なし"
+
+#: games/views.py:26
+msgid "One minute each. Pure instinct."
+msgstr "各1分。直感勝負。"
+
+#: games/views.py:27
+msgid "Three minutes, two seconds a move."
+msgstr "3分、1手ごとに2秒加算。"
+
+#: games/views.py:28
+msgid "Ten minutes. Time to think."
+msgstr "10分。考える時間あり。"
+
+#: games/views.py:29
+msgid "Half an hour each. Slow and deep."
+msgstr "各30分。じっくり深く。"
+
+#: games/views.py:30
+msgid "Take as long as you like."
+msgstr "好きなだけ時間をかけてください。"
+
+#: games/views.py:74
+msgid "You are creating games too quickly. Please wait a minute."
+msgstr "対局の作成が速すぎます。1分ほどお待ちください。"
+
+#: games/views.py:94
+msgid "This invitation link is not valid."
+msgstr "この招待リンクは無効です。"
+
+#: games/views.py:102
+#, python-brace-format
+msgid "This room was {status}."
+msgstr "このルームは{status}になりました。"
+
+#: games/views.py:114
+msgid "Both seats in this game are taken. Spectating is not available."
+msgstr "この対局は両方の席が埋まっています。観戦はできません。"
+
+#: games/views.py:115
+msgid "This game has finished."
+msgstr "この対局は終了しました。"
+
+#: games/views.py:127
+msgid "Too many join attempts. Please wait a minute."
+msgstr "参加の試行が多すぎます。1分ほどお待ちください。"
+
+#: games/views.py:153
+msgid "The room was cancelled."
+msgstr "ルームは取り消されました。"
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
+msgid "Sign in"
+msgstr "ログイン"
+
+#: templates/accounts/login.html:13
+#, python-format
+msgid ""
+"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
+"a guest."
+msgstr "アカウントがない場合は<a href=\"%(signup_url)s\">作成</a>できます。ゲストとしてプレイすることもできます。"
+
+#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
+#: templates/accounts/signup.html:12
+msgid "Create account"
+msgstr "アカウント作成"
+
+#: templates/accounts/signup.html:8
+msgid ""
+"An account keeps your games across devices. Games you played as a guest in "
+"this browser come with you."
+msgstr "アカウントがあれば、どの端末でも対局が引き継がれます。このブラウザでゲストとしてプレイした対局も引き継がれます。"
+
+#: templates/base.html:8
+msgid ""
+"Play chess with a friend in your browser. Create a game, send the link, play"
+" live."
+msgstr "ブラウザで友だちとチェスを指そう。対局を作って、リンクを送って、リアルタイムで対戦。"
+
+#: templates/base.html:26
+msgid "Chessly home"
+msgstr "Chessly ホーム"
+
+#: templates/base.html:34 templates/games/rules.html:3
+#: templates/games/rules.html:7
+msgid "Rules and help"
+msgstr "ルールとヘルプ"
+
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "言語"
+
+#: templates/base.html:52
+msgid "Switch light or dark theme"
+msgstr "ライト／ダークテーマを切り替え"
+
+#: templates/base.html:52
+msgid "Light or dark"
+msgstr "ライトまたはダーク"
+
+#: templates/base.html:56
+msgid "Sign out"
+msgstr "ログアウト"
+
+#: templates/base.html:72
+msgid "Chessly · chess with a friend, right in the browser."
+msgstr "Chessly · ブラウザで友だちとチェス。"
+
+#: templates/base.html:73
+msgid "Rules &amp; help"
+msgstr "ルールとヘルプ"
+
+#: templates/games/game.html:3
+msgid "Game"
+msgstr "対局"
+
+#: templates/games/game.html:11 templates/games/game.html:71
+msgid "Board"
+msgstr "盤"
+
+#: templates/games/game.html:14
+msgid "Chessboard. Tap a piece, then tap a marked square."
+msgstr "チェス盤。駒をタップしてから、印の付いたマスをタップします。"
+
+#: templates/games/game.html:15
+msgid "Choose a piece for promotion"
+msgstr "昇格する駒を選んでください"
+
+#: templates/games/game.html:16
+msgid "Promote to"
+msgstr "昇格先"
+
+#: templates/games/game.html:18
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: templates/games/game.html:22
+msgid ""
+"Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
+" pinch to zoom."
+msgstr "駒をタップしてから、印の付いたマスをタップします。3Dではドラッグでカメラを回し、スクロールやピンチでズームできます。"
+
+#: templates/games/game.html:27
+msgid "Status"
+msgstr "状況"
+
+#: templates/games/game.html:28
+msgid "Loading game…"
+msgstr "対局を読み込み中…"
+
+#: templates/games/game.html:36
+msgid "Invite"
+msgstr "招待"
+
+#: templates/games/game.html:37
+msgid "Send this link to your opponent. The game starts when they join."
+msgstr "このリンクを対戦相手に送ってください。相手が参加すると対局が始まります。"
+
+#: templates/games/game.html:39
+msgid "Invitation link"
+msgstr "招待リンク"
+
+#: templates/games/game.html:40
+msgid "Copy"
+msgstr "コピー"
+
+#: templates/games/game.html:45
+msgid "Cancel room"
+msgstr "ルームを取り消す"
+
+#: templates/games/game.html:51
+msgid "Result"
+msgstr "結果"
+
+#: templates/games/game.html:57
+msgid "Moves"
+msgstr "棋譜"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "まだ指し手はありません。"
+
+#: templates/games/game.html:63
+msgid "Board look"
+msgstr "盤の外観"
+
+#: templates/games/game.html:65
+msgid "Pieces"
+msgstr "駒"
+
+#: templates/games/game.html:76
+msgid "You made this game, so you pick the look. Your opponent sees it too."
+msgstr "この対局を作ったのはあなたなので、外観を選べます。相手にも同じ外観が表示されます。"
+
+#: templates/games/game.html:81
+msgid "Flip"
+msgstr "反転"
+
+#: templates/games/game.html:83
+msgid "Reset camera"
+msgstr "カメラをリセット"
+
+#: templates/games/game.html:84
+msgid "Claim draw"
+msgstr "引き分けを申請"
+
+#: templates/games/game.html:85
+msgid "Resign"
+msgstr "投了する"
+
+#: templates/games/home.html:3 templates/games/home.html:6
+msgid "Play chess with a friend"
+msgstr "友だちとチェスを指そう"
+
+#: templates/games/home.html:7
+msgid "Pick a speed, send the link, play live. No sign-up needed."
+msgstr "持ち時間を選んで、リンクを送って、リアルタイムで対戦。登録は不要です。"
+
+#: templates/games/home.html:32 templates/games/join.html:16
+msgid "Your name"
+msgstr "名前"
+
+#: templates/games/home.html:34
+msgid "Create game"
+msgstr "対局を作成"
+
+#: templates/games/home.html:42
+msgid "How to play"
+msgstr "遊び方"
+
+#: templates/games/home.html:44 templates/games/rules.html:10
+msgctxt "step number"
+msgid "1"
+msgstr "1"
+
+#: templates/games/home.html:44
+msgid "Create"
+msgstr "作る"
+
+#: templates/games/home.html:44
+msgid ""
+"Pick a time control and a colour. You get a private link that only you know."
+msgstr "持ち時間と色を選ぶと、あなただけが知っている専用リンクができます。"
+
+#: templates/games/home.html:45 templates/games/rules.html:26
+msgctxt "step number"
+msgid "2"
+msgstr "2"
+
+#: templates/games/home.html:45
+msgid "Send"
+msgstr "送る"
+
+#: templates/games/home.html:45
+msgid ""
+"Share it in any chat. The first person to open it and press Join takes the "
+"other seat."
+msgstr "好きなチャットで共有してください。最初にリンクを開いて「参加」を押した人がもう一方の席に着きます。"
+
+#: templates/games/home.html:46 templates/games/rules.html:29
+msgctxt "step number"
+msgid "3"
+msgstr "3"
+
+#: templates/games/home.html:46 templates/games/home.html:66
+msgid "Play"
+msgstr "指す"
+
+#: templates/games/home.html:46
+msgid ""
+"Moves show up on both boards instantly. Nobody else can join once both seats"
+" are taken."
+msgstr "指し手は両方の盤に即座に反映されます。両方の席が埋まると、ほかの人は参加できません。"
+
+#: templates/games/home.html:53
+msgid "Quick start"
+msgstr "クイックスタート"
+
+#: templates/games/home.html:54
+msgid "One tap makes a game with a random colour. Then send the link."
+msgstr "ワンタップで色ランダムの対局を作成。あとはリンクを送るだけです。"
+
+#: templates/games/home.html:77
+msgid "About Chessly"
+msgstr "Chessly について"
+
+#: templates/games/home.html:78
+msgid ""
+"Chessly is a small, quiet place to play chess with someone you know. There "
+"is no matchmaking and no feed: you make a game, send the link, and play."
+msgstr ""
+"Chessly は、知り合いとチェスを指すための小さく静かな場所です。マッチングもタイムラインもありません。対局を作り、リンクを送り、指すだけです。"
+
+#: templates/games/home.html:79
+msgid ""
+"The server checks every move against the full rules, including castling, en "
+"passant, promotion and draws by repetition. If your connection drops, the "
+"page reconnects and puts you back where you were."
+msgstr ""
+"サーバーはキャスリング、アンパッサン、昇格、同形反復による引き分けを含むすべてのルールに照らして、一手ずつ確認します。接続が切れても、ページが自動で再接続し、元の状態に戻します。"
+
+#: templates/games/join.html:3 templates/games/join.html:17
+msgid "Join game"
+msgstr "対局に参加"
+
+#: templates/games/join.html:7
+msgid "You're invited"
+msgstr "招待が届いています"
+
+#: templates/games/join.html:8
+#, python-format
+msgid "%(name)s wants to play a game."
+msgstr "%(name)sさんが対局を希望しています。"
+
+#: templates/games/join.html:10
+msgid "Host"
+msgstr "ホスト"
+
+#: templates/games/join.html:12
+msgid "You play"
+msgstr "あなたの色"
+
+#: templates/games/rules.html:8
+msgid ""
+"Games follow the FIDE Laws of Chess. The server checks every move, so "
+"illegal moves, moves out of turn and moves that leave your king in check are"
+" refused. Castling, en passant and promotion to queen, rook, bishop or "
+"knight all work."
+msgstr ""
+"対局は FIDE "
+"のチェス規則に従います。サーバーがすべての手を確認するため、反則手、手番でない手、自分のキングがチェックされたままになる手は拒否されます。キャスリング、アンパッサン、クイーン・ルーク・ビショップ・ナイトへの昇格にすべて対応しています。"
+
+#: templates/games/rules.html:10
+msgid "How games end"
+msgstr "対局の終わり方"
+
+#: templates/games/rules.html:11
+msgid "Automatically"
+msgstr "自動的に終わる場合"
+
+#: templates/games/rules.html:13
+msgid "Checkmate: the checkmated side loses."
+msgstr "チェックメイト：メイトされた側の負け。"
+
+#: templates/games/rules.html:14
+msgid "Stalemate: draw."
+msgstr "ステイルメイト：引き分け。"
+
+#: templates/games/rules.html:15
+msgid "Insufficient material: draw when neither side can possibly mate."
+msgstr "戦力不足：どちらもメイトできない場合は引き分け。"
+
+#: templates/games/rules.html:16
+msgid "Fivefold repetition and the seventy-five-move rule: draw."
+msgstr "5回同形と75手ルール：引き分け。"
+
+#: templates/games/rules.html:18
+msgid "Only when the player to move claims it"
+msgstr "手番のプレイヤーが申請した場合のみ"
+
+#: templates/games/rules.html:20
+msgid ""
+"Threefold repetition: when the current position has appeared three times, "
+"press Claim draw."
+msgstr "3回同形：現在の局面が3回現れたら「引き分けを申請」を押します。"
+
+#: templates/games/rules.html:21
+msgid ""
+"Fifty-move rule: after fifty moves by each side with no capture or pawn "
+"move, press Claim draw."
+msgstr "50手ルール：双方が50手ずつ、駒を取らずポーンも動かさずに指したら「引き分けを申請」を押します。"
+
+#: templates/games/rules.html:23
+msgid "By the players"
+msgstr "プレイヤーによる場合"
+
+#: templates/games/rules.html:24
+msgid "Resign: you lose straight away."
+msgstr "投了：その場で負けになります。"
+
+#: templates/games/rules.html:24
+msgid "Draw offers: coming soon."
+msgstr "引き分けの提案：近日対応予定。"
+
+#: templates/games/rules.html:26
+msgid "Time controls"
+msgstr "持ち時間"
+
+#: templates/games/rules.html:27
+msgid ""
+"<code>5+3</code> means five minutes each, plus three seconds added after "
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
+msgstr ""
+"<code>5+3</code> "
+"は各5分で、自分が1手指すごとに3秒加算されるという意味です。あなたの時計は最初の1手を指したあとに動き始めます。時間が0になると負けですが、相手の残りの駒ではメイトが不可能な場合は引き分けになります。"
+
+#: templates/games/rules.html:29
+msgid "Invitations and connections"
+msgstr "招待と接続"
+
+#: templates/games/rules.html:30
+msgid ""
+"The invitation link is the only way into a private game. The first person to"
+" open it and press Join takes the free seat; after that the link only lets "
+"the two players back in. If your connection drops, the page reconnects by "
+"itself and restores the game. A dropped connection never counts as "
+"resigning."
+msgstr ""
+"招待リンクは非公開の対局に入る唯一の方法です。最初にリンクを開いて「参加」を押した人が空いている席に着きます。その後は、2人のプレイヤーだけがそのリンクで戻れます。接続が切れても、ページが自動で再接続して対局を復元します。接続切れが投了扱いになることはありません。"
+
+#: templates/games/rules.html:32
+msgctxt "step number"
+msgid "4"
+msgstr "4"
+
+#: templates/games/rules.html:32
+msgid "The board"
+msgstr "盤"
+
+#: templates/games/rules.html:33
+msgid ""
+"Tap a piece, then tap one of the marked squares. In 3D you can drag to turn "
+"the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
+"to the flat 2D board at any time."
+msgstr ""
+"駒をタップしてから、印の付いたマスをタップします。3Dではドラッグでカメラを回し、ピンチやスクロールでズームできます。「カメラをリセット」で元に戻ります。平面の2D盤にはいつでも切り替えられます。"
+
+#: templates/games/rules.html:34
+msgid ""
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
+msgstr ""
+"対局を作成した人は、対局ページから駒セット（白黒、木、ガラス、大理石、金属）と盤のデザインを変更できます。変更はすぐに両方のプレイヤーに反映されます。"
+
+#: templates/games/rules.html:36
+msgctxt "step number"
+msgid "5"
+msgstr "5"
+
+#: templates/games/rules.html:37
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr "ページ上部の言語メニューから言語を選べます。"
+
+#: templates/games/unavailable.html:3
+msgid "Game unavailable"
+msgstr "対局を表示できません"
+
+#: templates/games/unavailable.html:7
+msgid "Can't open this game"
+msgstr "この対局を開けません"
+
+#: templates/games/unavailable.html:9
+msgid "Start a new game"
+msgstr "新しい対局を始める"
+
+#: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
+msgid "Advertisement"
+msgstr "広告"

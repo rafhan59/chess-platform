@@ -34,11 +34,21 @@ Chessly</a>
         <a class="icon-btn" href="{% url 'rules' %}" aria-label="{% translate "Rules and help" %}" title="{% translate "Rules and help" %}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 4"/><path d="M12 17.4h.01"/></svg>
         </a>
-        <form method="post" action="{% url 'set_language' %}" class="inline lang-form">{% csrf_token %}
-          <input type="hidden" name="next" value="{{ request.get_full_path }}">
-          {% if LANG == "bn" %}<button class="icon-btn lang-btn" type="submit" name="language" value="en" lang="en" title="Switch to English">EN</button>
-          {% else %}<button class="icon-btn lang-btn" type="submit" name="language" value="bn" lang="bn" title="বাংলায় দেখুন">বাংলা</button>{% endif %}
-        </form>
+        <details class="lang-menu" id="lang-menu">
+          {% for l in language_menu %}{% if l.code == LANG %}<summary class="icon-btn lang-btn" aria-label="{% translate "Language" %}: {{ l.name }}" title="{% translate "Language" %}">
+            <img class="flag" src="{% static 'vendor/flag-icons/'|add:l.flag|add:'.svg' %}" alt="" width="22" height="16">
+            <span class="lang-current hide-sm" lang="{{ l.code }}">{{ l.name }}</span>
+            <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>{% endif %}{% endfor %}
+          <form method="post" action="{% url 'set_language' %}" class="lang-list">{% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            {% for l in language_menu %}<button type="submit" name="language" value="{{ l.code }}" lang="{{ l.code }}"{% if l.code == LANG %} aria-current="true"{% endif %}>
+              <img class="flag" src="{% static 'vendor/flag-icons/'|add:l.flag|add:'.svg' %}" alt="" width="22" height="16" loading="lazy">
+              <span>{{ l.name }}</span>
+            </button>
+            {% endfor %}
+          </form>
+        </details>
         <button class="icon-btn" type="button" id="theme-toggle" aria-label="{% translate "Switch light or dark theme" %}" title="{% translate "Light or dark" %}">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.2 2.4a9.8 9.8 0 1 0 11.4 11.4A8.2 8.2 0 0 1 10.2 2.4Z"/></svg>
         </button>
@@ -64,6 +74,14 @@ Chessly</a>
     </div>
   </footer>
   <script>
+    (function () {
+      // Language menu: close on outside click or Escape.
+      var menu = document.getElementById("lang-menu");
+      document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+      });
+    })();
     document.getElementById("theme-toggle").addEventListener("click", function () {
       var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = t;

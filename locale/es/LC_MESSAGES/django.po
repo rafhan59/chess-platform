@@ -1,0 +1,956 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chessly\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
+"PO-Revision-Date: 2026-12-16 09:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: games/forms.py:14
+msgid "Random"
+msgstr "Al azar"
+
+#: games/forms.py:14 games/models.py:42 templates/games/join.html:12
+msgid "White"
+msgstr "Blancas"
+
+#: games/forms.py:14 games/models.py:43 templates/games/join.html:12
+msgid "Black"
+msgstr "Negras"
+
+#: games/forms.py:16 templates/games/home.html:25
+msgid "Play as"
+msgstr "Jugar con"
+
+#: games/forms.py:19 games/forms.py:24
+msgid "Your name (optional)"
+msgstr "Tu nombre (opcional)"
+
+#: games/forms.py:20
+msgid "Guest"
+msgstr "Invitado"
+
+#: games/jsstrings.py:11
+msgid "You do not have access to this game."
+msgstr "No tienes acceso a esta partida."
+
+#: games/jsstrings.py:12 games/views.py:116
+msgid "The creator cancelled this room."
+msgstr "El creador canceló esta sala."
+
+#: games/jsstrings.py:13
+msgid "Your opponent lost connection. They can rejoin with the same link."
+msgstr "Tu rival perdió la conexión. Puede volver con el mismo enlace."
+
+#: games/jsstrings.py:14
+msgid "Not connected. Try again in a moment."
+msgstr "Sin conexión. Inténtalo de nuevo en un momento."
+
+#: games/jsstrings.py:15
+msgid "Not connected. Your move was not sent."
+msgstr "Sin conexión. Tu jugada no se envió."
+
+#: games/jsstrings.py:16
+msgid "You"
+msgstr "Tú"
+
+#: games/jsstrings.py:17
+msgid "To move"
+msgstr "Le toca"
+
+#: games/jsstrings.py:18
+msgid "Online"
+msgstr "En línea"
+
+#: games/jsstrings.py:19
+msgid "Offline"
+msgstr "Desconectado"
+
+#: games/jsstrings.py:20 games/models.py:12
+msgid "Waiting for opponent"
+msgstr "Esperando rival"
+
+#: games/jsstrings.py:21
+msgid "Waiting for your friend to join…"
+msgstr "Esperando a que se una tu amigo…"
+
+#: games/jsstrings.py:22
+msgid "Your move."
+msgstr "Te toca mover."
+
+#: games/jsstrings.py:23
+msgid "Opponent's move."
+msgstr "Le toca a tu rival."
+
+#: games/jsstrings.py:24
+msgid "Check! Your move."
+msgstr "¡Jaque! Te toca mover."
+
+#: games/jsstrings.py:25
+msgid "Check. Opponent's move."
+msgstr "Jaque. Le toca a tu rival."
+
+#: games/jsstrings.py:26
+#, python-brace-format
+msgid "Game over: {result} ({reason})"
+msgstr "Partida terminada: {result} ({reason})"
+
+#: games/jsstrings.py:27
+#, python-brace-format
+msgid "This game is {status}."
+msgstr "Esta partida está {status}."
+
+#: games/jsstrings.py:28
+#, python-brace-format
+msgid "Draw. {reason}."
+msgstr "Tablas. {reason}."
+
+#: games/jsstrings.py:29
+#, python-brace-format
+msgid "You won ({result}). {reason}."
+msgstr "Ganaste ({result}). {reason}."
+
+#: games/jsstrings.py:30
+#, python-brace-format
+msgid "You lost ({result}). {reason}."
+msgstr "Perdiste ({result}). {reason}."
+
+#: games/jsstrings.py:31
+msgid "Draw."
+msgstr "Tablas."
+
+#: games/jsstrings.py:32
+msgid "Your opponent resigned. You win."
+msgstr "Tu rival abandonó. Ganas."
+
+#: games/jsstrings.py:33
+msgid "You resigned."
+msgstr "Abandonaste."
+
+#: games/jsstrings.py:34
+msgid "You win."
+msgstr "Ganas."
+
+#: games/jsstrings.py:35
+msgid "You lose."
+msgstr "Pierdes."
+
+#: games/jsstrings.py:36 games/models.py:28
+msgid "Checkmate"
+msgstr "Jaque mate"
+
+#: games/jsstrings.py:37
+msgid "Resigned"
+msgstr "Abandono"
+
+#: games/jsstrings.py:38 games/models.py:29
+msgid "Stalemate"
+msgstr "Ahogado"
+
+#: games/jsstrings.py:39 games/models.py:23
+msgid "Draw"
+msgstr "Tablas"
+
+#: games/jsstrings.py:40 templates/games/home.html:13
+#: templates/games/join.html:11
+msgid "Time"
+msgstr "Tiempo"
+
+#: games/jsstrings.py:41 games/jsstrings.py:43
+msgid "Game over"
+msgstr "Fin de la partida"
+
+#: games/jsstrings.py:42
+msgid "You won"
+msgstr "Ganaste"
+
+#: games/jsstrings.py:44
+msgid "Game drawn"
+msgstr "Partida en tablas"
+
+#: games/jsstrings.py:45
+msgid "View board"
+msgstr "Ver tablero"
+
+#: games/jsstrings.py:46 templates/games/game.html:53
+msgid "New game"
+msgstr "Nueva partida"
+
+#: games/jsstrings.py:47
+msgid "Connected"
+msgstr "Conectado"
+
+#: games/jsstrings.py:48 templates/games/game.html:30
+msgid "Connecting…"
+msgstr "Conectando…"
+
+#: games/jsstrings.py:49
+msgid "Reconnecting…"
+msgstr "Reconectando…"
+
+#: games/jsstrings.py:50 templates/games/game.html:82
+msgid "2D board"
+msgstr "Tablero 2D"
+
+#: games/jsstrings.py:51
+msgid "3D board"
+msgstr "Tablero 3D"
+
+#: games/jsstrings.py:52
+#, python-brace-format
+msgid "Promote to {piece}"
+msgstr "Coronar como {piece}"
+
+#: games/jsstrings.py:53
+msgid "Queen"
+msgstr "Dama"
+
+#: games/jsstrings.py:54
+msgid "Rook"
+msgstr "Torre"
+
+#: games/jsstrings.py:55
+msgid "Bishop"
+msgstr "Alfil"
+
+#: games/jsstrings.py:56
+msgid "Knight"
+msgstr "Caballo"
+
+#: games/jsstrings.py:57
+msgid "Click again to resign"
+msgstr "Haz clic otra vez para abandonar"
+
+#: games/jsstrings.py:58
+msgid "Link copied. Send it to your friend."
+msgstr "Enlace copiado. Envíaselo a tu amigo."
+
+#: games/jsstrings.py:59
+msgid ""
+"Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+msgstr ""
+"No se pudo copiar automáticamente. El enlace está seleccionado: pulsa Ctrl+C"
+" (o ⌘C)."
+
+#: games/jsstrings.py:60
+msgid "cancelled"
+msgstr "cancelada"
+
+#: games/jsstrings.py:61
+msgid "expired"
+msgstr "caducada"
+
+#: games/jsstrings.py:62 games/services.py:270
+msgid "It is not your turn."
+msgstr "No es tu turno."
+
+#: games/jsstrings.py:63
+msgid "That move is not legal."
+msgstr "Esa jugada no es legal."
+
+#: games/jsstrings.py:64
+msgid "The board changed. It has been refreshed."
+msgstr "El tablero cambió. Se ha actualizado."
+
+#: games/jsstrings.py:65
+msgid "Too many messages. Slow down."
+msgstr "Demasiados mensajes. Ve más despacio."
+
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
+msgid "This game is not in progress."
+msgstr "Esta partida no está en curso."
+
+#: games/jsstrings.py:67 games/services.py:345
+msgid "There is no valid draw claim in this position."
+msgstr "No hay tablas válidas que reclamar en esta posición."
+
+#: games/jsstrings.py:68 games/services.py:409
+msgid "Only the player who created this game can change its look."
+msgstr "Solo quien creó esta partida puede cambiar su aspecto."
+
+#: games/models.py:13
+msgid "In progress"
+msgstr "En curso"
+
+#: games/models.py:14
+msgid "Completed"
+msgstr "Terminada"
+
+#: games/models.py:15
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#: games/models.py:16
+msgid "Expired"
+msgstr "Caducada"
+
+#: games/models.py:20
+msgid "No result"
+msgstr "Sin resultado"
+
+#: games/models.py:21
+msgid "White wins"
+msgstr "Ganan las blancas"
+
+#: games/models.py:22
+msgid "Black wins"
+msgstr "Ganan las negras"
+
+#: games/models.py:27
+msgid "Not finished"
+msgstr "Sin terminar"
+
+#: games/models.py:30
+msgid "Insufficient material"
+msgstr "Material insuficiente"
+
+#: games/models.py:31
+msgid "Seventy-five-move rule"
+msgstr "Regla de los 75 movimientos"
+
+#: games/models.py:32
+msgid "Fivefold repetition"
+msgstr "Quíntuple repetición"
+
+#: games/models.py:33
+msgid "Threefold repetition (claimed)"
+msgstr "Triple repetición (reclamada)"
+
+#: games/models.py:34
+msgid "Fifty-move rule (claimed)"
+msgstr "Regla de los 50 movimientos (reclamada)"
+
+#: games/models.py:35
+msgid "Draw by agreement"
+msgstr "Tablas de mutuo acuerdo"
+
+#: games/models.py:36
+msgid "Resignation"
+msgstr "Abandono"
+
+#: games/models.py:37
+msgid "Loss on time"
+msgstr "Derrota por tiempo"
+
+#: games/models.py:38
+msgid "Time out, opponent cannot mate"
+msgstr "Tiempo agotado, el rival no puede dar mate"
+
+#: games/models.py:47
+msgid "Black & white"
+msgstr "Blanco y negro"
+
+#: games/models.py:48
+msgid "Wood"
+msgstr "Madera"
+
+#: games/models.py:49 games/models.py:57
+msgid "Glass"
+msgstr "Cristal"
+
+#: games/models.py:50 games/models.py:58
+msgid "Marble"
+msgstr "Mármol"
+
+#: games/models.py:51
+msgid "Metal"
+msgstr "Metal"
+
+#: games/models.py:55
+msgid "Classic oak"
+msgstr "Roble clásico"
+
+#: games/models.py:56
+msgid "Rosewood"
+msgstr "Palisandro"
+
+#: games/services.py:42
+msgid "Unknown time control."
+msgstr "Ritmo de juego desconocido."
+
+#: games/services.py:44
+msgid "Choose white, black or random."
+msgstr "Elige blancas, negras o al azar."
+
+#: games/services.py:101 games/views.py:117
+msgid "This invitation has expired."
+msgstr "Esta invitación ha caducado."
+
+#: games/services.py:103
+msgid "This game is not open for new players."
+msgstr "Esta partida no admite nuevos jugadores."
+
+#: games/services.py:109
+msgid "Both seats are already taken."
+msgstr "Los dos puestos ya están ocupados."
+
+#: games/services.py:125
+msgid "Only the creator can cancel this room."
+msgstr "Solo el creador puede cancelar esta sala."
+
+#: games/services.py:129
+msgid "Only a waiting room can be cancelled."
+msgstr "Solo se puede cancelar una sala en espera."
+
+#: games/services.py:252 games/services.py:313 games/services.py:334
+msgid "You are not playing in this game."
+msgstr "No juegas en esta partida."
+
+#: games/services.py:258
+msgid "Invalid request id."
+msgstr "Identificador de solicitud no válido."
+
+#: games/services.py:268
+msgid "Your board was out of date. It has been refreshed."
+msgstr "Tu tablero estaba desactualizado. Se ha actualizado."
+
+#: games/services.py:299
+msgid "Another move was committed first."
+msgstr "Otra jugada se registró antes."
+
+#: games/services.py:338
+msgid "Only the player to move can claim a draw."
+msgstr "Solo el jugador al que le toca mover puede reclamar tablas."
+
+#: games/services.py:403
+msgid "Unknown piece set."
+msgstr "Juego de piezas desconocido."
+
+#: games/services.py:405
+msgid "Unknown board style."
+msgstr "Estilo de tablero desconocido."
+
+#: games/timecontrols.py:6 games/views.py:26
+msgid "Bullet"
+msgstr "Bala"
+
+#: games/timecontrols.py:6 games/views.py:27
+msgid "Blitz"
+msgstr "Blitz"
+
+#: games/timecontrols.py:6 games/views.py:28
+msgid "Rapid"
+msgstr "Rápida"
+
+#: games/timecontrols.py:7 games/views.py:29
+msgid "Classical"
+msgstr "Clásica"
+
+#: games/timecontrols.py:7 games/views.py:30 templates/games/game.html:31
+#: templates/games/join.html:11
+msgid "No clock"
+msgstr "Sin reloj"
+
+#: games/views.py:26
+msgid "One minute each. Pure instinct."
+msgstr "Un minuto cada uno. Puro instinto."
+
+#: games/views.py:27
+msgid "Three minutes, two seconds a move."
+msgstr "Tres minutos, dos segundos por jugada."
+
+#: games/views.py:28
+msgid "Ten minutes. Time to think."
+msgstr "Diez minutos. Tiempo para pensar."
+
+#: games/views.py:29
+msgid "Half an hour each. Slow and deep."
+msgstr "Media hora cada uno. Lento y profundo."
+
+#: games/views.py:30
+msgid "Take as long as you like."
+msgstr "Tómate todo el tiempo que quieras."
+
+#: games/views.py:74
+msgid "You are creating games too quickly. Please wait a minute."
+msgstr "Estás creando partidas demasiado rápido. Espera un minuto."
+
+#: games/views.py:94
+msgid "This invitation link is not valid."
+msgstr "Este enlace de invitación no es válido."
+
+#: games/views.py:102
+#, python-brace-format
+msgid "This room was {status}."
+msgstr "Esta sala fue {status}."
+
+#: games/views.py:114
+msgid "Both seats in this game are taken. Spectating is not available."
+msgstr ""
+"Los dos puestos de esta partida están ocupados. No se puede ver como "
+"espectador."
+
+#: games/views.py:115
+msgid "This game has finished."
+msgstr "Esta partida ha terminado."
+
+#: games/views.py:127
+msgid "Too many join attempts. Please wait a minute."
+msgstr "Demasiados intentos de unirse. Espera un minuto."
+
+#: games/views.py:153
+msgid "The room was cancelled."
+msgstr "La sala fue cancelada."
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#: templates/accounts/login.html:13
+#, python-format
+msgid ""
+"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
+"a guest."
+msgstr ""
+"¿No tienes cuenta? <a href=\"%(signup_url)s\">Crea una</a>. También puedes "
+"jugar como invitado."
+
+#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
+#: templates/accounts/signup.html:12
+msgid "Create account"
+msgstr "Crear cuenta"
+
+#: templates/accounts/signup.html:8
+msgid ""
+"An account keeps your games across devices. Games you played as a guest in "
+"this browser come with you."
+msgstr ""
+"Una cuenta guarda tus partidas en todos tus dispositivos. Las partidas que "
+"jugaste como invitado en este navegador se vienen contigo."
+
+#: templates/base.html:8
+msgid ""
+"Play chess with a friend in your browser. Create a game, send the link, play"
+" live."
+msgstr ""
+"Juega al ajedrez con un amigo en tu navegador. Crea una partida, envía el "
+"enlace y juega en directo."
+
+#: templates/base.html:26
+msgid "Chessly home"
+msgstr "Inicio de Chessly"
+
+#: templates/base.html:34 templates/games/rules.html:3
+#: templates/games/rules.html:7
+msgid "Rules and help"
+msgstr "Reglas y ayuda"
+
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "Idioma"
+
+#: templates/base.html:52
+msgid "Switch light or dark theme"
+msgstr "Cambiar entre tema claro y oscuro"
+
+#: templates/base.html:52
+msgid "Light or dark"
+msgstr "Claro u oscuro"
+
+#: templates/base.html:56
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+#: templates/base.html:72
+msgid "Chessly · chess with a friend, right in the browser."
+msgstr "Chessly · ajedrez con un amigo, directamente en el navegador."
+
+#: templates/base.html:73
+msgid "Rules &amp; help"
+msgstr "Reglas y ayuda"
+
+#: templates/games/game.html:3
+msgid "Game"
+msgstr "Partida"
+
+#: templates/games/game.html:11 templates/games/game.html:71
+msgid "Board"
+msgstr "Tablero"
+
+#: templates/games/game.html:14
+msgid "Chessboard. Tap a piece, then tap a marked square."
+msgstr "Tablero de ajedrez. Toca una pieza y luego una casilla marcada."
+
+#: templates/games/game.html:15
+msgid "Choose a piece for promotion"
+msgstr "Elige una pieza para coronar"
+
+#: templates/games/game.html:16
+msgid "Promote to"
+msgstr "Coronar como"
+
+#: templates/games/game.html:18
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: templates/games/game.html:22
+msgid ""
+"Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
+" pinch to zoom."
+msgstr ""
+"Toca una pieza y luego una casilla marcada. En 3D, arrastra para girar la "
+"cámara y desplaza o pellizca para hacer zoom."
+
+#: templates/games/game.html:27
+msgid "Status"
+msgstr "Estado"
+
+#: templates/games/game.html:28
+msgid "Loading game…"
+msgstr "Cargando partida…"
+
+#: templates/games/game.html:36
+msgid "Invite"
+msgstr "Invitar"
+
+#: templates/games/game.html:37
+msgid "Send this link to your opponent. The game starts when they join."
+msgstr "Envía este enlace a tu rival. La partida empieza cuando se una."
+
+#: templates/games/game.html:39
+msgid "Invitation link"
+msgstr "Enlace de invitación"
+
+#: templates/games/game.html:40
+msgid "Copy"
+msgstr "Copiar"
+
+#: templates/games/game.html:45
+msgid "Cancel room"
+msgstr "Cancelar sala"
+
+#: templates/games/game.html:51
+msgid "Result"
+msgstr "Resultado"
+
+#: templates/games/game.html:57
+msgid "Moves"
+msgstr "Jugadas"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "Aún no hay jugadas."
+
+#: templates/games/game.html:63
+msgid "Board look"
+msgstr "Aspecto del tablero"
+
+#: templates/games/game.html:65
+msgid "Pieces"
+msgstr "Piezas"
+
+#: templates/games/game.html:76
+msgid "You made this game, so you pick the look. Your opponent sees it too."
+msgstr ""
+"Tú creaste esta partida, así que eliges el aspecto. Tu rival también lo ve."
+
+#: templates/games/game.html:81
+msgid "Flip"
+msgstr "Girar"
+
+#: templates/games/game.html:83
+msgid "Reset camera"
+msgstr "Restablecer cámara"
+
+#: templates/games/game.html:84
+msgid "Claim draw"
+msgstr "Reclamar tablas"
+
+#: templates/games/game.html:85
+msgid "Resign"
+msgstr "Abandonar"
+
+#: templates/games/home.html:3 templates/games/home.html:6
+msgid "Play chess with a friend"
+msgstr "Juega al ajedrez con un amigo"
+
+#: templates/games/home.html:7
+msgid "Pick a speed, send the link, play live. No sign-up needed."
+msgstr "Elige un ritmo, envía el enlace y juega en directo. Sin registro."
+
+#: templates/games/home.html:32 templates/games/join.html:16
+msgid "Your name"
+msgstr "Tu nombre"
+
+#: templates/games/home.html:34
+msgid "Create game"
+msgstr "Crear partida"
+
+#: templates/games/home.html:42
+msgid "How to play"
+msgstr "Cómo jugar"
+
+#: templates/games/home.html:44 templates/games/rules.html:10
+msgctxt "step number"
+msgid "1"
+msgstr "1"
+
+#: templates/games/home.html:44
+msgid "Create"
+msgstr "Crea"
+
+#: templates/games/home.html:44
+msgid ""
+"Pick a time control and a colour. You get a private link that only you know."
+msgstr ""
+"Elige un ritmo de juego y un color. Obtienes un enlace privado que solo tú "
+"conoces."
+
+#: templates/games/home.html:45 templates/games/rules.html:26
+msgctxt "step number"
+msgid "2"
+msgstr "2"
+
+#: templates/games/home.html:45
+msgid "Send"
+msgstr "Envía"
+
+#: templates/games/home.html:45
+msgid ""
+"Share it in any chat. The first person to open it and press Join takes the "
+"other seat."
+msgstr ""
+"Compártelo en cualquier chat. La primera persona que lo abra y pulse Unirse "
+"ocupa el otro puesto."
+
+#: templates/games/home.html:46 templates/games/rules.html:29
+msgctxt "step number"
+msgid "3"
+msgstr "3"
+
+#: templates/games/home.html:46 templates/games/home.html:66
+msgid "Play"
+msgstr "Juega"
+
+#: templates/games/home.html:46
+msgid ""
+"Moves show up on both boards instantly. Nobody else can join once both seats"
+" are taken."
+msgstr ""
+"Las jugadas aparecen al instante en ambos tableros. Nadie más puede unirse "
+"cuando los dos puestos están ocupados."
+
+#: templates/games/home.html:53
+msgid "Quick start"
+msgstr "Inicio rápido"
+
+#: templates/games/home.html:54
+msgid "One tap makes a game with a random colour. Then send the link."
+msgstr "Un toque crea una partida con color al azar. Luego envía el enlace."
+
+#: templates/games/home.html:77
+msgid "About Chessly"
+msgstr "Acerca de Chessly"
+
+#: templates/games/home.html:78
+msgid ""
+"Chessly is a small, quiet place to play chess with someone you know. There "
+"is no matchmaking and no feed: you make a game, send the link, and play."
+msgstr ""
+"Chessly es un lugar pequeño y tranquilo para jugar al ajedrez con alguien "
+"que conoces. No hay emparejamiento ni muro de publicaciones: creas una "
+"partida, envías el enlace y juegas."
+
+#: templates/games/home.html:79
+msgid ""
+"The server checks every move against the full rules, including castling, en "
+"passant, promotion and draws by repetition. If your connection drops, the "
+"page reconnects and puts you back where you were."
+msgstr ""
+"El servidor comprueba cada jugada con todas las reglas, incluidos el "
+"enroque, la captura al paso, la coronación y las tablas por repetición. Si "
+"se cae tu conexión, la página se reconecta y te devuelve a donde estabas."
+
+#: templates/games/join.html:3 templates/games/join.html:17
+msgid "Join game"
+msgstr "Unirse a la partida"
+
+#: templates/games/join.html:7
+msgid "You're invited"
+msgstr "Te han invitado"
+
+#: templates/games/join.html:8
+#, python-format
+msgid "%(name)s wants to play a game."
+msgstr "%(name)s quiere jugar una partida."
+
+#: templates/games/join.html:10
+msgid "Host"
+msgstr "Anfitrión"
+
+#: templates/games/join.html:12
+msgid "You play"
+msgstr "Juegas con"
+
+#: templates/games/rules.html:8
+msgid ""
+"Games follow the FIDE Laws of Chess. The server checks every move, so "
+"illegal moves, moves out of turn and moves that leave your king in check are"
+" refused. Castling, en passant and promotion to queen, rook, bishop or "
+"knight all work."
+msgstr ""
+"Las partidas siguen las Leyes del Ajedrez de la FIDE. El servidor comprueba "
+"cada jugada, así que se rechazan las jugadas ilegales, las que se hacen "
+"fuera de turno y las que dejan a tu rey en jaque. El enroque, la captura al "
+"paso y la coronación en dama, torre, alfil o caballo funcionan."
+
+#: templates/games/rules.html:10
+msgid "How games end"
+msgstr "Cómo terminan las partidas"
+
+#: templates/games/rules.html:11
+msgid "Automatically"
+msgstr "Automáticamente"
+
+#: templates/games/rules.html:13
+msgid "Checkmate: the checkmated side loses."
+msgstr "Jaque mate: pierde el bando que recibe el mate."
+
+#: templates/games/rules.html:14
+msgid "Stalemate: draw."
+msgstr "Ahogado: tablas."
+
+#: templates/games/rules.html:15
+msgid "Insufficient material: draw when neither side can possibly mate."
+msgstr "Material insuficiente: tablas cuando ningún bando puede dar mate."
+
+#: templates/games/rules.html:16
+msgid "Fivefold repetition and the seventy-five-move rule: draw."
+msgstr "Quíntuple repetición y regla de los 75 movimientos: tablas."
+
+#: templates/games/rules.html:18
+msgid "Only when the player to move claims it"
+msgstr "Solo si las reclama el jugador al que le toca mover"
+
+#: templates/games/rules.html:20
+msgid ""
+"Threefold repetition: when the current position has appeared three times, "
+"press Claim draw."
+msgstr ""
+"Triple repetición: cuando la posición actual se ha dado tres veces, pulsa "
+"Reclamar tablas."
+
+#: templates/games/rules.html:21
+msgid ""
+"Fifty-move rule: after fifty moves by each side with no capture or pawn "
+"move, press Claim draw."
+msgstr ""
+"Regla de los 50 movimientos: tras cincuenta jugadas de cada bando sin "
+"capturas ni movimientos de peón, pulsa Reclamar tablas."
+
+#: templates/games/rules.html:23
+msgid "By the players"
+msgstr "Por los jugadores"
+
+#: templates/games/rules.html:24
+msgid "Resign: you lose straight away."
+msgstr "Abandonar: pierdes al instante."
+
+#: templates/games/rules.html:24
+msgid "Draw offers: coming soon."
+msgstr "Ofertas de tablas: próximamente."
+
+#: templates/games/rules.html:26
+msgid "Time controls"
+msgstr "Ritmos de juego"
+
+#: templates/games/rules.html:27
+msgid ""
+"<code>5+3</code> means five minutes each, plus three seconds added after "
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
+msgstr ""
+"<code>5+3</code> significa cinco minutos cada uno, más tres segundos que se "
+"suman después de cada jugada tuya. Tu reloj empieza después de tu primera "
+"jugada. Si llega a cero pierdes, salvo que a tu rival le quede tan poco "
+"material que nunca pueda dar mate: entonces son tablas."
+
+#: templates/games/rules.html:29
+msgid "Invitations and connections"
+msgstr "Invitaciones y conexiones"
+
+#: templates/games/rules.html:30
+msgid ""
+"The invitation link is the only way into a private game. The first person to"
+" open it and press Join takes the free seat; after that the link only lets "
+"the two players back in. If your connection drops, the page reconnects by "
+"itself and restores the game. A dropped connection never counts as "
+"resigning."
+msgstr ""
+"El enlace de invitación es la única forma de entrar en una partida privada. "
+"La primera persona que lo abra y pulse Unirse ocupa el puesto libre; "
+"después, el enlace solo deja volver a los dos jugadores. Si se cae tu "
+"conexión, la página se reconecta sola y recupera la partida. Una desconexión"
+" nunca cuenta como abandono."
+
+#: templates/games/rules.html:32
+msgctxt "step number"
+msgid "4"
+msgstr "4"
+
+#: templates/games/rules.html:32
+msgid "The board"
+msgstr "El tablero"
+
+#: templates/games/rules.html:33
+msgid ""
+"Tap a piece, then tap one of the marked squares. In 3D you can drag to turn "
+"the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
+"to the flat 2D board at any time."
+msgstr ""
+"Toca una pieza y luego una de las casillas marcadas. En 3D puedes arrastrar "
+"para girar la cámara y pellizcar o desplazar para hacer zoom; Restablecer "
+"cámara la devuelve a su sitio. Cambia al tablero plano 2D cuando quieras."
+
+#: templates/games/rules.html:34
+msgid ""
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
+msgstr ""
+"Quien creó la partida puede cambiar el juego de piezas (blanco y negro, "
+"madera, cristal, mármol o metal) y el diseño del tablero desde la página de "
+"la partida. Ambos jugadores ven el cambio al momento."
+
+#: templates/games/rules.html:36
+msgctxt "step number"
+msgid "5"
+msgstr "5"
+
+#: templates/games/rules.html:37
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr ""
+"Usa el menú de idiomas en la parte superior de la página para elegir tu "
+"idioma."
+
+#: templates/games/unavailable.html:3
+msgid "Game unavailable"
+msgstr "Partida no disponible"
+
+#: templates/games/unavailable.html:7
+msgid "Can't open this game"
+msgstr "No se puede abrir esta partida"
+
+#: templates/games/unavailable.html:9
+msgid "Start a new game"
+msgstr "Empezar una partida nueva"
+
+#: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
+msgid "Advertisement"
+msgstr "Publicidad"

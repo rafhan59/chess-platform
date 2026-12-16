@@ -1,0 +1,911 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chessly\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
+"PO-Revision-Date: 2026-12-16 09:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: games/forms.py:14
+msgid "Random"
+msgstr "随机"
+
+#: games/forms.py:14 games/models.py:42 templates/games/join.html:12
+msgid "White"
+msgstr "白方"
+
+#: games/forms.py:14 games/models.py:43 templates/games/join.html:12
+msgid "Black"
+msgstr "黑方"
+
+#: games/forms.py:16 templates/games/home.html:25
+msgid "Play as"
+msgstr "执棋颜色"
+
+#: games/forms.py:19 games/forms.py:24
+msgid "Your name (optional)"
+msgstr "你的名字（可选）"
+
+#: games/forms.py:20
+msgid "Guest"
+msgstr "游客"
+
+#: games/jsstrings.py:11
+msgid "You do not have access to this game."
+msgstr "你无权访问这局棋。"
+
+#: games/jsstrings.py:12 games/views.py:116
+msgid "The creator cancelled this room."
+msgstr "创建者已取消此房间。"
+
+#: games/jsstrings.py:13
+msgid "Your opponent lost connection. They can rejoin with the same link."
+msgstr "对手已断开连接，可以用同一链接重新加入。"
+
+#: games/jsstrings.py:14
+msgid "Not connected. Try again in a moment."
+msgstr "未连接，请稍后再试。"
+
+#: games/jsstrings.py:15
+msgid "Not connected. Your move was not sent."
+msgstr "未连接，你的着法没有发送。"
+
+#: games/jsstrings.py:16
+msgid "You"
+msgstr "你"
+
+#: games/jsstrings.py:17
+msgid "To move"
+msgstr "轮到走棋"
+
+#: games/jsstrings.py:18
+msgid "Online"
+msgstr "在线"
+
+#: games/jsstrings.py:19
+msgid "Offline"
+msgstr "离线"
+
+#: games/jsstrings.py:20 games/models.py:12
+msgid "Waiting for opponent"
+msgstr "等待对手"
+
+#: games/jsstrings.py:21
+msgid "Waiting for your friend to join…"
+msgstr "等待你的朋友加入…"
+
+#: games/jsstrings.py:22
+msgid "Your move."
+msgstr "轮到你走棋。"
+
+#: games/jsstrings.py:23
+msgid "Opponent's move."
+msgstr "轮到对手走棋。"
+
+#: games/jsstrings.py:24
+msgid "Check! Your move."
+msgstr "将军！轮到你走棋。"
+
+#: games/jsstrings.py:25
+msgid "Check. Opponent's move."
+msgstr "将军。轮到对手走棋。"
+
+#: games/jsstrings.py:26
+#, python-brace-format
+msgid "Game over: {result} ({reason})"
+msgstr "对局结束：{result}（{reason}）"
+
+#: games/jsstrings.py:27
+#, python-brace-format
+msgid "This game is {status}."
+msgstr "这局棋已{status}。"
+
+#: games/jsstrings.py:28
+#, python-brace-format
+msgid "Draw. {reason}."
+msgstr "和棋。{reason}。"
+
+#: games/jsstrings.py:29
+#, python-brace-format
+msgid "You won ({result}). {reason}."
+msgstr "你赢了（{result}）。{reason}。"
+
+#: games/jsstrings.py:30
+#, python-brace-format
+msgid "You lost ({result}). {reason}."
+msgstr "你输了（{result}）。{reason}。"
+
+#: games/jsstrings.py:31
+msgid "Draw."
+msgstr "和棋。"
+
+#: games/jsstrings.py:32
+msgid "Your opponent resigned. You win."
+msgstr "对手认输，你赢了。"
+
+#: games/jsstrings.py:33
+msgid "You resigned."
+msgstr "你已认输。"
+
+#: games/jsstrings.py:34
+msgid "You win."
+msgstr "你赢了。"
+
+#: games/jsstrings.py:35
+msgid "You lose."
+msgstr "你输了。"
+
+#: games/jsstrings.py:36 games/models.py:28
+msgid "Checkmate"
+msgstr "将杀"
+
+#: games/jsstrings.py:37
+msgid "Resigned"
+msgstr "认输"
+
+#: games/jsstrings.py:38 games/models.py:29
+msgid "Stalemate"
+msgstr "逼和"
+
+#: games/jsstrings.py:39 games/models.py:23
+msgid "Draw"
+msgstr "和棋"
+
+#: games/jsstrings.py:40 templates/games/home.html:13
+#: templates/games/join.html:11
+msgid "Time"
+msgstr "时间"
+
+#: games/jsstrings.py:41 games/jsstrings.py:43
+msgid "Game over"
+msgstr "对局结束"
+
+#: games/jsstrings.py:42
+msgid "You won"
+msgstr "你赢了"
+
+#: games/jsstrings.py:44
+msgid "Game drawn"
+msgstr "和棋"
+
+#: games/jsstrings.py:45
+msgid "View board"
+msgstr "查看棋盘"
+
+#: games/jsstrings.py:46 templates/games/game.html:53
+msgid "New game"
+msgstr "新对局"
+
+#: games/jsstrings.py:47
+msgid "Connected"
+msgstr "已连接"
+
+#: games/jsstrings.py:48 templates/games/game.html:30
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: games/jsstrings.py:49
+msgid "Reconnecting…"
+msgstr "正在重新连接…"
+
+#: games/jsstrings.py:50 templates/games/game.html:82
+msgid "2D board"
+msgstr "2D 棋盘"
+
+#: games/jsstrings.py:51
+msgid "3D board"
+msgstr "3D 棋盘"
+
+#: games/jsstrings.py:52
+#, python-brace-format
+msgid "Promote to {piece}"
+msgstr "升变为{piece}"
+
+#: games/jsstrings.py:53
+msgid "Queen"
+msgstr "后"
+
+#: games/jsstrings.py:54
+msgid "Rook"
+msgstr "车"
+
+#: games/jsstrings.py:55
+msgid "Bishop"
+msgstr "象"
+
+#: games/jsstrings.py:56
+msgid "Knight"
+msgstr "马"
+
+#: games/jsstrings.py:57
+msgid "Click again to resign"
+msgstr "再点一次即认输"
+
+#: games/jsstrings.py:58
+msgid "Link copied. Send it to your friend."
+msgstr "链接已复制，发给你的朋友吧。"
+
+#: games/jsstrings.py:59
+msgid ""
+"Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+msgstr "无法自动复制。链接已选中：请按 Ctrl+C（或 ⌘C）。"
+
+#: games/jsstrings.py:60
+msgid "cancelled"
+msgstr "取消"
+
+#: games/jsstrings.py:61
+msgid "expired"
+msgstr "过期"
+
+#: games/jsstrings.py:62 games/services.py:270
+msgid "It is not your turn."
+msgstr "还没轮到你。"
+
+#: games/jsstrings.py:63
+msgid "That move is not legal."
+msgstr "这步棋不合规则。"
+
+#: games/jsstrings.py:64
+msgid "The board changed. It has been refreshed."
+msgstr "棋盘已变化，已为你刷新。"
+
+#: games/jsstrings.py:65
+msgid "Too many messages. Slow down."
+msgstr "消息太多，请慢一点。"
+
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
+msgid "This game is not in progress."
+msgstr "这局棋不在进行中。"
+
+#: games/jsstrings.py:67 games/services.py:345
+msgid "There is no valid draw claim in this position."
+msgstr "当前局面无法要求和棋。"
+
+#: games/jsstrings.py:68 games/services.py:409
+msgid "Only the player who created this game can change its look."
+msgstr "只有创建这局棋的玩家才能更改外观。"
+
+#: games/models.py:13
+msgid "In progress"
+msgstr "进行中"
+
+#: games/models.py:14
+msgid "Completed"
+msgstr "已结束"
+
+#: games/models.py:15
+msgid "Cancelled"
+msgstr "已取消"
+
+#: games/models.py:16
+msgid "Expired"
+msgstr "已过期"
+
+#: games/models.py:20
+msgid "No result"
+msgstr "无结果"
+
+#: games/models.py:21
+msgid "White wins"
+msgstr "白方胜"
+
+#: games/models.py:22
+msgid "Black wins"
+msgstr "黑方胜"
+
+#: games/models.py:27
+msgid "Not finished"
+msgstr "未结束"
+
+#: games/models.py:30
+msgid "Insufficient material"
+msgstr "子力不足"
+
+#: games/models.py:31
+msgid "Seventy-five-move rule"
+msgstr "七十五步规则"
+
+#: games/models.py:32
+msgid "Fivefold repetition"
+msgstr "五次重复局面"
+
+#: games/models.py:33
+msgid "Threefold repetition (claimed)"
+msgstr "三次重复局面（提和）"
+
+#: games/models.py:34
+msgid "Fifty-move rule (claimed)"
+msgstr "五十步规则（提和）"
+
+#: games/models.py:35
+msgid "Draw by agreement"
+msgstr "协议和棋"
+
+#: games/models.py:36
+msgid "Resignation"
+msgstr "认输"
+
+#: games/models.py:37
+msgid "Loss on time"
+msgstr "超时判负"
+
+#: games/models.py:38
+msgid "Time out, opponent cannot mate"
+msgstr "超时，但对手无法将杀"
+
+#: games/models.py:47
+msgid "Black & white"
+msgstr "黑白"
+
+#: games/models.py:48
+msgid "Wood"
+msgstr "木质"
+
+#: games/models.py:49 games/models.py:57
+msgid "Glass"
+msgstr "玻璃"
+
+#: games/models.py:50 games/models.py:58
+msgid "Marble"
+msgstr "大理石"
+
+#: games/models.py:51
+msgid "Metal"
+msgstr "金属"
+
+#: games/models.py:55
+msgid "Classic oak"
+msgstr "经典橡木"
+
+#: games/models.py:56
+msgid "Rosewood"
+msgstr "红木"
+
+#: games/services.py:42
+msgid "Unknown time control."
+msgstr "未知的时间控制。"
+
+#: games/services.py:44
+msgid "Choose white, black or random."
+msgstr "请选择白方、黑方或随机。"
+
+#: games/services.py:101 games/views.py:117
+msgid "This invitation has expired."
+msgstr "此邀请已过期。"
+
+#: games/services.py:103
+msgid "This game is not open for new players."
+msgstr "这局棋不再接受新玩家。"
+
+#: games/services.py:109
+msgid "Both seats are already taken."
+msgstr "两个座位都已有人。"
+
+#: games/services.py:125
+msgid "Only the creator can cancel this room."
+msgstr "只有创建者可以取消此房间。"
+
+#: games/services.py:129
+msgid "Only a waiting room can be cancelled."
+msgstr "只能取消等待中的房间。"
+
+#: games/services.py:252 games/services.py:313 games/services.py:334
+msgid "You are not playing in this game."
+msgstr "你没有参与这局棋。"
+
+#: games/services.py:258
+msgid "Invalid request id."
+msgstr "请求编号无效。"
+
+#: games/services.py:268
+msgid "Your board was out of date. It has been refreshed."
+msgstr "你的棋盘已过时，已为你刷新。"
+
+#: games/services.py:299
+msgid "Another move was committed first."
+msgstr "另一步棋已先提交。"
+
+#: games/services.py:338
+msgid "Only the player to move can claim a draw."
+msgstr "只有轮到走棋的一方可以要求和棋。"
+
+#: games/services.py:403
+msgid "Unknown piece set."
+msgstr "未知的棋子样式。"
+
+#: games/services.py:405
+msgid "Unknown board style."
+msgstr "未知的棋盘样式。"
+
+#: games/timecontrols.py:6 games/views.py:26
+msgid "Bullet"
+msgstr "子弹棋"
+
+#: games/timecontrols.py:6 games/views.py:27
+msgid "Blitz"
+msgstr "闪电棋"
+
+#: games/timecontrols.py:6 games/views.py:28
+msgid "Rapid"
+msgstr "快棋"
+
+#: games/timecontrols.py:7 games/views.py:29
+msgid "Classical"
+msgstr "慢棋"
+
+#: games/timecontrols.py:7 games/views.py:30 templates/games/game.html:31
+#: templates/games/join.html:11
+msgid "No clock"
+msgstr "不计时"
+
+#: games/views.py:26
+msgid "One minute each. Pure instinct."
+msgstr "每方一分钟，全凭直觉。"
+
+#: games/views.py:27
+msgid "Three minutes, two seconds a move."
+msgstr "三分钟，每步加两秒。"
+
+#: games/views.py:28
+msgid "Ten minutes. Time to think."
+msgstr "十分钟，有时间思考。"
+
+#: games/views.py:29
+msgid "Half an hour each. Slow and deep."
+msgstr "每方半小时，慢慢深思。"
+
+#: games/views.py:30
+msgid "Take as long as you like."
+msgstr "想下多久就下多久。"
+
+#: games/views.py:74
+msgid "You are creating games too quickly. Please wait a minute."
+msgstr "你创建对局太快了，请等一分钟。"
+
+#: games/views.py:94
+msgid "This invitation link is not valid."
+msgstr "此邀请链接无效。"
+
+#: games/views.py:102
+#, python-brace-format
+msgid "This room was {status}."
+msgstr "这个房间已{status}。"
+
+#: games/views.py:114
+msgid "Both seats in this game are taken. Spectating is not available."
+msgstr "这局棋的两个座位都已有人，暂不支持观战。"
+
+#: games/views.py:115
+msgid "This game has finished."
+msgstr "这局棋已结束。"
+
+#: games/views.py:127
+msgid "Too many join attempts. Please wait a minute."
+msgstr "加入尝试次数过多，请等一分钟。"
+
+#: games/views.py:153
+msgid "The room was cancelled."
+msgstr "房间已取消。"
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
+msgid "Sign in"
+msgstr "登录"
+
+#: templates/accounts/login.html:13
+#, python-format
+msgid ""
+"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
+"a guest."
+msgstr "还没有账号？<a href=\"%(signup_url)s\">注册一个</a>。你也可以以游客身份下棋。"
+
+#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
+#: templates/accounts/signup.html:12
+msgid "Create account"
+msgstr "注册账号"
+
+#: templates/accounts/signup.html:8
+msgid ""
+"An account keeps your games across devices. Games you played as a guest in "
+"this browser come with you."
+msgstr "有了账号，你的对局可以在各个设备间同步。你在此浏览器以游客身份下过的棋也会一并保留。"
+
+#: templates/base.html:8
+msgid ""
+"Play chess with a friend in your browser. Create a game, send the link, play"
+" live."
+msgstr "在浏览器里和朋友下国际象棋。创建对局，发送链接，实时对弈。"
+
+#: templates/base.html:26
+msgid "Chessly home"
+msgstr "Chessly 首页"
+
+#: templates/base.html:34 templates/games/rules.html:3
+#: templates/games/rules.html:7
+msgid "Rules and help"
+msgstr "规则与帮助"
+
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "语言"
+
+#: templates/base.html:52
+msgid "Switch light or dark theme"
+msgstr "切换浅色或深色主题"
+
+#: templates/base.html:52
+msgid "Light or dark"
+msgstr "浅色或深色"
+
+#: templates/base.html:56
+msgid "Sign out"
+msgstr "退出登录"
+
+#: templates/base.html:72
+msgid "Chessly · chess with a friend, right in the browser."
+msgstr "Chessly · 在浏览器里和朋友下国际象棋。"
+
+#: templates/base.html:73
+msgid "Rules &amp; help"
+msgstr "规则与帮助"
+
+#: templates/games/game.html:3
+msgid "Game"
+msgstr "对局"
+
+#: templates/games/game.html:11 templates/games/game.html:71
+msgid "Board"
+msgstr "棋盘"
+
+#: templates/games/game.html:14
+msgid "Chessboard. Tap a piece, then tap a marked square."
+msgstr "国际象棋棋盘。点一个棋子，再点一个标记的格子。"
+
+#: templates/games/game.html:15
+msgid "Choose a piece for promotion"
+msgstr "选择升变的棋子"
+
+#: templates/games/game.html:16
+msgid "Promote to"
+msgstr "升变为"
+
+#: templates/games/game.html:18
+msgid "Cancel"
+msgstr "取消"
+
+#: templates/games/game.html:22
+msgid ""
+"Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
+" pinch to zoom."
+msgstr "点一个棋子，再点一个标记的格子。3D 模式下拖动可旋转视角，滚动或双指缩放可调整远近。"
+
+#: templates/games/game.html:27
+msgid "Status"
+msgstr "状态"
+
+#: templates/games/game.html:28
+msgid "Loading game…"
+msgstr "正在加载对局…"
+
+#: templates/games/game.html:36
+msgid "Invite"
+msgstr "邀请"
+
+#: templates/games/game.html:37
+msgid "Send this link to your opponent. The game starts when they join."
+msgstr "把这个链接发给对手，对方加入后对局开始。"
+
+#: templates/games/game.html:39
+msgid "Invitation link"
+msgstr "邀请链接"
+
+#: templates/games/game.html:40
+msgid "Copy"
+msgstr "复制"
+
+#: templates/games/game.html:45
+msgid "Cancel room"
+msgstr "取消房间"
+
+#: templates/games/game.html:51
+msgid "Result"
+msgstr "结果"
+
+#: templates/games/game.html:57
+msgid "Moves"
+msgstr "着法"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "还没有着法。"
+
+#: templates/games/game.html:63
+msgid "Board look"
+msgstr "棋盘外观"
+
+#: templates/games/game.html:65
+msgid "Pieces"
+msgstr "棋子"
+
+#: templates/games/game.html:76
+msgid "You made this game, so you pick the look. Your opponent sees it too."
+msgstr "这局棋是你创建的，所以由你选择外观。对手也会看到。"
+
+#: templates/games/game.html:81
+msgid "Flip"
+msgstr "翻转"
+
+#: templates/games/game.html:83
+msgid "Reset camera"
+msgstr "重置视角"
+
+#: templates/games/game.html:84
+msgid "Claim draw"
+msgstr "要求和棋"
+
+#: templates/games/game.html:85
+msgid "Resign"
+msgstr "认输"
+
+#: templates/games/home.html:3 templates/games/home.html:6
+msgid "Play chess with a friend"
+msgstr "和朋友下国际象棋"
+
+#: templates/games/home.html:7
+msgid "Pick a speed, send the link, play live. No sign-up needed."
+msgstr "选择用时，发送链接，实时对弈。无需注册。"
+
+#: templates/games/home.html:32 templates/games/join.html:16
+msgid "Your name"
+msgstr "你的名字"
+
+#: templates/games/home.html:34
+msgid "Create game"
+msgstr "创建对局"
+
+#: templates/games/home.html:42
+msgid "How to play"
+msgstr "玩法"
+
+#: templates/games/home.html:44 templates/games/rules.html:10
+msgctxt "step number"
+msgid "1"
+msgstr "1"
+
+#: templates/games/home.html:44
+msgid "Create"
+msgstr "创建"
+
+#: templates/games/home.html:44
+msgid ""
+"Pick a time control and a colour. You get a private link that only you know."
+msgstr "选择时间控制和执棋颜色，你会得到一个只有你知道的私密链接。"
+
+#: templates/games/home.html:45 templates/games/rules.html:26
+msgctxt "step number"
+msgid "2"
+msgstr "2"
+
+#: templates/games/home.html:45
+msgid "Send"
+msgstr "发送"
+
+#: templates/games/home.html:45
+msgid ""
+"Share it in any chat. The first person to open it and press Join takes the "
+"other seat."
+msgstr "在任意聊天软件里分享。第一个打开链接并点击“加入”的人坐上另一个座位。"
+
+#: templates/games/home.html:46 templates/games/rules.html:29
+msgctxt "step number"
+msgid "3"
+msgstr "3"
+
+#: templates/games/home.html:46 templates/games/home.html:66
+msgid "Play"
+msgstr "对弈"
+
+#: templates/games/home.html:46
+msgid ""
+"Moves show up on both boards instantly. Nobody else can join once both seats"
+" are taken."
+msgstr "着法会立即同步到双方棋盘。两个座位坐满后，其他人无法加入。"
+
+#: templates/games/home.html:53
+msgid "Quick start"
+msgstr "快速开始"
+
+#: templates/games/home.html:54
+msgid "One tap makes a game with a random colour. Then send the link."
+msgstr "一键创建随机颜色的对局，然后发送链接。"
+
+#: templates/games/home.html:77
+msgid "About Chessly"
+msgstr "关于 Chessly"
+
+#: templates/games/home.html:78
+msgid ""
+"Chessly is a small, quiet place to play chess with someone you know. There "
+"is no matchmaking and no feed: you make a game, send the link, and play."
+msgstr "Chessly 是一个小而安静的地方，让你和认识的人下国际象棋。没有匹配，也没有信息流：创建对局，发送链接，开始下棋。"
+
+#: templates/games/home.html:79
+msgid ""
+"The server checks every move against the full rules, including castling, en "
+"passant, promotion and draws by repetition. If your connection drops, the "
+"page reconnects and puts you back where you were."
+msgstr "服务器会按照完整规则检查每一步棋，包括王车易位、吃过路兵、升变以及重复局面和棋。如果你的网络断开，页面会自动重连，让你回到原来的位置。"
+
+#: templates/games/join.html:3 templates/games/join.html:17
+msgid "Join game"
+msgstr "加入对局"
+
+#: templates/games/join.html:7
+msgid "You're invited"
+msgstr "你收到了邀请"
+
+#: templates/games/join.html:8
+#, python-format
+msgid "%(name)s wants to play a game."
+msgstr "%(name)s 想和你下一局。"
+
+#: templates/games/join.html:10
+msgid "Host"
+msgstr "主持人"
+
+#: templates/games/join.html:12
+msgid "You play"
+msgstr "你执"
+
+#: templates/games/rules.html:8
+msgid ""
+"Games follow the FIDE Laws of Chess. The server checks every move, so "
+"illegal moves, moves out of turn and moves that leave your king in check are"
+" refused. Castling, en passant and promotion to queen, rook, bishop or "
+"knight all work."
+msgstr ""
+"对局遵循国际棋联（FIDE）国际象棋规则。服务器会检查每一步棋，因此不合规则的着法、不按顺序的着法以及让己方王处于被将军状态的着法都会被拒绝。王车易位、吃过路兵以及升变为后、车、象或马均可正常进行。"
+
+#: templates/games/rules.html:10
+msgid "How games end"
+msgstr "对局如何结束"
+
+#: templates/games/rules.html:11
+msgid "Automatically"
+msgstr "自动判定"
+
+#: templates/games/rules.html:13
+msgid "Checkmate: the checkmated side loses."
+msgstr "将杀：被将杀的一方输棋。"
+
+#: templates/games/rules.html:14
+msgid "Stalemate: draw."
+msgstr "逼和：和棋。"
+
+#: templates/games/rules.html:15
+msgid "Insufficient material: draw when neither side can possibly mate."
+msgstr "子力不足：双方都不可能将杀时判和。"
+
+#: templates/games/rules.html:16
+msgid "Fivefold repetition and the seventy-five-move rule: draw."
+msgstr "五次重复局面和七十五步规则：和棋。"
+
+#: templates/games/rules.html:18
+msgid "Only when the player to move claims it"
+msgstr "仅在轮到走棋的一方提出时"
+
+#: templates/games/rules.html:20
+msgid ""
+"Threefold repetition: when the current position has appeared three times, "
+"press Claim draw."
+msgstr "三次重复局面：当前局面已出现三次时，点击“要求和棋”。"
+
+#: templates/games/rules.html:21
+msgid ""
+"Fifty-move rule: after fifty moves by each side with no capture or pawn "
+"move, press Claim draw."
+msgstr "五十步规则：双方各走五十步且没有吃子或兵的移动后，点击“要求和棋”。"
+
+#: templates/games/rules.html:23
+msgid "By the players"
+msgstr "由玩家决定"
+
+#: templates/games/rules.html:24
+msgid "Resign: you lose straight away."
+msgstr "认输：立即判负。"
+
+#: templates/games/rules.html:24
+msgid "Draw offers: coming soon."
+msgstr "提议和棋：即将推出。"
+
+#: templates/games/rules.html:26
+msgid "Time controls"
+msgstr "时间控制"
+
+#: templates/games/rules.html:27
+msgid ""
+"<code>5+3</code> means five minutes each, plus three seconds added after "
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
+msgstr ""
+"<code>5+3</code> "
+"表示每方五分钟，你每走一步再加三秒。你的棋钟在你走完第一步后开始计时。时间用完即判负，除非对手剩余的子力不可能将杀：这时判和。"
+
+#: templates/games/rules.html:29
+msgid "Invitations and connections"
+msgstr "邀请与连接"
+
+#: templates/games/rules.html:30
+msgid ""
+"The invitation link is the only way into a private game. The first person to"
+" open it and press Join takes the free seat; after that the link only lets "
+"the two players back in. If your connection drops, the page reconnects by "
+"itself and restores the game. A dropped connection never counts as "
+"resigning."
+msgstr ""
+"邀请链接是进入私密对局的唯一途径。第一个打开链接并点击“加入”的人坐上空位；之后该链接只允许这两位玩家重新进入。如果网络断开，页面会自动重连并恢复对局。断线绝不算作认输。"
+
+#: templates/games/rules.html:32
+msgctxt "step number"
+msgid "4"
+msgstr "4"
+
+#: templates/games/rules.html:32
+msgid "The board"
+msgstr "棋盘"
+
+#: templates/games/rules.html:33
+msgid ""
+"Tap a piece, then tap one of the marked squares. In 3D you can drag to turn "
+"the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
+"to the flat 2D board at any time."
+msgstr ""
+"点一个棋子，再点一个标记的格子。3D 模式下可拖动旋转视角，双指缩放或滚动调整远近；“重置视角”可恢复默认。你随时可以切换到平面 2D 棋盘。"
+
+#: templates/games/rules.html:34
+msgid ""
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
+msgstr "对局创建者可以在对局页面更改棋子样式（黑白、木质、玻璃、大理石或金属）和棋盘设计，双方会立即看到变化。"
+
+#: templates/games/rules.html:36
+msgctxt "step number"
+msgid "5"
+msgstr "5"
+
+#: templates/games/rules.html:37
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr "使用页面顶部的语言菜单选择你的语言。"
+
+#: templates/games/unavailable.html:3
+msgid "Game unavailable"
+msgstr "无法进入对局"
+
+#: templates/games/unavailable.html:7
+msgid "Can't open this game"
+msgstr "无法打开这局棋"
+
+#: templates/games/unavailable.html:9
+msgid "Start a new game"
+msgstr "开始新对局"
+
+#: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
+msgid "Advertisement"
+msgstr "广告"

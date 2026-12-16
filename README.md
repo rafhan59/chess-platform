@@ -102,12 +102,22 @@ glass, marble); both players see it. Light squares stay slightly grey so white p
 
 ## Languages
 
-English and Bangla. The header button switches language (Django `set_language`, kept in the
-`django_language` cookie). Bangla text uses Kalpurush (OFL, subset to Bengali in
-`static/fonts/kalpurush-bengali.woff2`). Translations live in `locale/bn/LC_MESSAGES/django.po`;
-strings for the game page's JavaScript come from `games/jsstrings.py`. After changing text run
-`python manage.py makemessages -l bn`, translate, then `python manage.py compilemessages`
-(needs GNU gettext; the compiled `.mo` is committed so you don't need it to run the site).
+English, Bangla, French, Chinese (Simplified), Spanish, Japanese, Korean, Hindi, Tamil,
+Malayalam, Sinhala and Burmese. The header menu lists each language under its own name with a
+flag of a country where it is spoken (`LANGUAGES` and `LANGUAGE_FLAGS` in
+`config/settings/base.py`; flags from flag-icons, MIT, in `static/vendor/flag-icons/`). The
+choice goes through Django `set_language` and is kept in the `django_language` cookie.
+
+Bangla text uses Kalpurush (OFL, subset to Bengali in `static/fonts/kalpurush-bengali.woff2`).
+Other scripts use the visitor's system font for that script (Nirmala UI, Microsoft YaHei, Yu
+Gothic, Malgun Gothic, Myanmar Text on Windows; the Apple and Noto equivalents elsewhere), set
+per language with `:lang()` in `site.css`.
+
+Translations live in `locale/<lang>/LC_MESSAGES/django.po` (Chinese is `zh_Hans`); strings for
+the game page's JavaScript come from `games/jsstrings.py`. After changing text run
+`python manage.py makemessages -a`, translate every language, then
+`python manage.py compilemessages` (needs GNU gettext; the compiled `.mo` files are committed
+so you don't need it to run the site).
 
 ## Ads (Google AdSense)
 

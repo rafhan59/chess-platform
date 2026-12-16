@@ -60,6 +60,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "accounts.context_processors.current_player",
                 "games.context_processors.ads",
+                "games.context_processors.languages",
             ],
         },
     },
@@ -146,7 +147,26 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = "en"
 # English and Bangla. The visitor's choice is kept in the django_language cookie
 # (set by the language button in the header, via django.views.i18n.set_language).
-LANGUAGES = [("en", "English"), ("bn", "বাংলা")]
+LANGUAGES = [
+    ("en", "English"),
+    ("bn", "বাংলা"),
+    ("fr", "Français"),
+    ("zh-hans", "简体中文"),
+    ("es", "Español"),
+    ("ja", "日本語"),
+    ("ko", "한국어"),
+    ("hi", "हिन्दी"),
+    ("ta", "தமிழ்"),
+    ("ml", "മലയാളം"),
+    ("si", "සිංහල"),
+    ("my", "မြန်မာ"),
+]
+# Flag shown beside each language in the menu: a country where the language is spoken
+# (static/vendor/flag-icons/<code>.svg).
+LANGUAGE_FLAGS = {
+    "en": "gb", "bn": "bd", "fr": "fr", "zh-hans": "cn", "es": "es", "ja": "jp",
+    "ko": "kr", "hi": "in", "ta": "in", "ml": "in", "si": "lk", "my": "mm",
+}
 LOCALE_PATHS = [BASE_DIR / "locale"]
 LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 LANGUAGE_COOKIE_SAMESITE = "Lax"

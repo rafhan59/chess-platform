@@ -1,0 +1,955 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chessly\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:03+0000\n"
+"PO-Revision-Date: 2026-12-16 09:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: si\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: games/forms.py:14
+msgid "Random"
+msgstr "ඕනෑම"
+
+#: games/forms.py:14 games/models.py:42 templates/games/join.html:12
+msgid "White"
+msgstr "සුදු"
+
+#: games/forms.py:14 games/models.py:43 templates/games/join.html:12
+msgid "Black"
+msgstr "කළු"
+
+#: games/forms.py:16 templates/games/home.html:25
+msgid "Play as"
+msgstr "ක්‍රීඩා කරන වර්ණය"
+
+#: games/forms.py:19 games/forms.py:24
+msgid "Your name (optional)"
+msgstr "ඔබගේ නම (අත්‍යවශ්‍ය නැත)"
+
+#: games/forms.py:20
+msgid "Guest"
+msgstr "අමුත්තා"
+
+#: games/jsstrings.py:11
+msgid "You do not have access to this game."
+msgstr "ඔබට මෙම ක්‍රීඩාවට ප්‍රවේශය නැත."
+
+#: games/jsstrings.py:12 games/views.py:116
+msgid "The creator cancelled this room."
+msgstr "නිර්මාණකරු මෙම කාමරය අවලංගු කළේය."
+
+#: games/jsstrings.py:13
+msgid "Your opponent lost connection. They can rejoin with the same link."
+msgstr ""
+"ඔබගේ ප්‍රතිවාදියාගේ සම්බන්ධතාවය බිඳී ගියේය. ඔවුන්ට එම සබැඳියෙන්ම නැවත එක්විය"
+" හැක."
+
+#: games/jsstrings.py:14
+msgid "Not connected. Try again in a moment."
+msgstr "සම්බන්ධ වී නැත. මොහොතකින් නැවත උත්සාහ කරන්න."
+
+#: games/jsstrings.py:15
+msgid "Not connected. Your move was not sent."
+msgstr "සම්බන්ධ වී නැත. ඔබගේ පියවර යැවුණේ නැත."
+
+#: games/jsstrings.py:16
+msgid "You"
+msgstr "ඔබ"
+
+#: games/jsstrings.py:17
+msgid "To move"
+msgstr "චලනය කළ යුත්තේ"
+
+#: games/jsstrings.py:18
+msgid "Online"
+msgstr "සබැඳිව"
+
+#: games/jsstrings.py:19
+msgid "Offline"
+msgstr "නොබැඳිව"
+
+#: games/jsstrings.py:20 games/models.py:12
+msgid "Waiting for opponent"
+msgstr "ප්‍රතිවාදියා එනතුරු රැඳී සිටියි"
+
+#: games/jsstrings.py:21
+msgid "Waiting for your friend to join…"
+msgstr "ඔබගේ මිතුරා එක්වන තෙක් රැඳී සිටියි…"
+
+#: games/jsstrings.py:22
+msgid "Your move."
+msgstr "ඔබගේ වාරය."
+
+#: games/jsstrings.py:23
+msgid "Opponent's move."
+msgstr "ප්‍රතිවාදියාගේ වාරය."
+
+#: games/jsstrings.py:24
+msgid "Check! Your move."
+msgstr "චෙක්! ඔබගේ වාරය."
+
+#: games/jsstrings.py:25
+msgid "Check. Opponent's move."
+msgstr "චෙක්. ප්‍රතිවාදියාගේ වාරය."
+
+#: games/jsstrings.py:26
+#, python-brace-format
+msgid "Game over: {result} ({reason})"
+msgstr "ක්‍රීඩාව අවසන්: {result} ({reason})"
+
+#: games/jsstrings.py:27
+#, python-brace-format
+msgid "This game is {status}."
+msgstr "මෙම ක්‍රීඩාව {status}."
+
+#: games/jsstrings.py:28
+#, python-brace-format
+msgid "Draw. {reason}."
+msgstr "දිනුම් නැත. {reason}."
+
+#: games/jsstrings.py:29
+#, python-brace-format
+msgid "You won ({result}). {reason}."
+msgstr "ඔබ ජයගත්තා ({result}). {reason}."
+
+#: games/jsstrings.py:30
+#, python-brace-format
+msgid "You lost ({result}). {reason}."
+msgstr "ඔබ පැරදුණා ({result}). {reason}."
+
+#: games/jsstrings.py:31
+msgid "Draw."
+msgstr "දිනුම් නැත."
+
+#: games/jsstrings.py:32
+msgid "Your opponent resigned. You win."
+msgstr "ඔබගේ ප්‍රතිවාදියා පරාජය භාරගත්තා. ඔබ ජයගත්තා."
+
+#: games/jsstrings.py:33
+msgid "You resigned."
+msgstr "ඔබ පරාජය භාරගත්තා."
+
+#: games/jsstrings.py:34
+msgid "You win."
+msgstr "ඔබ ජයගත්තා."
+
+#: games/jsstrings.py:35
+msgid "You lose."
+msgstr "ඔබ පැරදුණා."
+
+#: games/jsstrings.py:36 games/models.py:28
+msgid "Checkmate"
+msgstr "චෙක්මේට්"
+
+#: games/jsstrings.py:37
+msgid "Resigned"
+msgstr "පරාජය භාරගත්තා"
+
+#: games/jsstrings.py:38 games/models.py:29
+msgid "Stalemate"
+msgstr "ස්ටේල්මේට්"
+
+#: games/jsstrings.py:39 games/models.py:23
+msgid "Draw"
+msgstr "දිනුම් නැත"
+
+#: games/jsstrings.py:40 templates/games/home.html:13
+#: templates/games/join.html:11
+msgid "Time"
+msgstr "කාලය"
+
+#: games/jsstrings.py:41 games/jsstrings.py:43
+msgid "Game over"
+msgstr "ක්‍රීඩාව අවසන්"
+
+#: games/jsstrings.py:42
+msgid "You won"
+msgstr "ඔබ ජයගත්තා"
+
+#: games/jsstrings.py:44
+msgid "Game drawn"
+msgstr "ක්‍රීඩාව සම වුණා"
+
+#: games/jsstrings.py:45
+msgid "View board"
+msgstr "පුවරුව බලන්න"
+
+#: games/jsstrings.py:46 templates/games/game.html:53
+msgid "New game"
+msgstr "නව ක්‍රීඩාවක්"
+
+#: games/jsstrings.py:47
+msgid "Connected"
+msgstr "සම්බන්ධයි"
+
+#: games/jsstrings.py:48 templates/games/game.html:30
+msgid "Connecting…"
+msgstr "සම්බන්ධ වෙමින්…"
+
+#: games/jsstrings.py:49
+msgid "Reconnecting…"
+msgstr "නැවත සම්බන්ධ වෙමින්…"
+
+#: games/jsstrings.py:50 templates/games/game.html:82
+msgid "2D board"
+msgstr "2D පුවරුව"
+
+#: games/jsstrings.py:51
+msgid "3D board"
+msgstr "3D පුවරුව"
+
+#: games/jsstrings.py:52
+#, python-brace-format
+msgid "Promote to {piece}"
+msgstr "{piece} බවට පත් කරන්න"
+
+#: games/jsstrings.py:53
+msgid "Queen"
+msgstr "බිසව"
+
+#: games/jsstrings.py:54
+msgid "Rook"
+msgstr "රථය"
+
+#: games/jsstrings.py:55
+msgid "Bishop"
+msgstr "ඇතා"
+
+#: games/jsstrings.py:56
+msgid "Knight"
+msgstr "අශ්වයා"
+
+#: games/jsstrings.py:57
+msgid "Click again to resign"
+msgstr "පරාජය භාරගැනීමට නැවත ක්ලික් කරන්න"
+
+#: games/jsstrings.py:58
+msgid "Link copied. Send it to your friend."
+msgstr "සබැඳිය පිටපත් කළා. එය ඔබගේ මිතුරාට යවන්න."
+
+#: games/jsstrings.py:59
+msgid ""
+"Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
+msgstr ""
+"ස්වයංක්‍රීයව පිටපත් කළ නොහැකි විය. සබැඳිය තෝරා ඇත: Ctrl+C (හෝ ⌘C) ඔබන්න."
+
+#: games/jsstrings.py:60
+msgid "cancelled"
+msgstr "අවලංගුයි"
+
+#: games/jsstrings.py:61
+msgid "expired"
+msgstr "කල් ඉකුත් වී ඇත"
+
+#: games/jsstrings.py:62 games/services.py:270
+msgid "It is not your turn."
+msgstr "මෙය ඔබගේ වාරය නොවේ."
+
+#: games/jsstrings.py:63
+msgid "That move is not legal."
+msgstr "එම පියවර නීත්‍යනුකූල නොවේ."
+
+#: games/jsstrings.py:64
+msgid "The board changed. It has been refreshed."
+msgstr "පුවරුව වෙනස් වුණා. එය යාවත්කාලීන කළා."
+
+#: games/jsstrings.py:65
+msgid "Too many messages. Slow down."
+msgstr "පණිවිඩ වැඩියි. ටිකක් සෙමින්."
+
+#: games/jsstrings.py:66 games/services.py:262 games/services.py:317
+#: games/services.py:336
+msgid "This game is not in progress."
+msgstr "මෙම ක්‍රීඩාව දැන් සිදු නොවේ."
+
+#: games/jsstrings.py:67 games/services.py:345
+msgid "There is no valid draw claim in this position."
+msgstr "මෙම ස්ථානයේ දිනුම් නැති බවට වලංගු ඉල්ලීමක් නැත."
+
+#: games/jsstrings.py:68 games/services.py:409
+msgid "Only the player who created this game can change its look."
+msgstr "මෙම ක්‍රීඩාව සෑදූ ක්‍රීඩකයාට පමණක් එහි පෙනුම වෙනස් කළ හැක."
+
+#: games/models.py:13
+msgid "In progress"
+msgstr "සිදුවෙමින්"
+
+#: games/models.py:14
+msgid "Completed"
+msgstr "අවසන්"
+
+#: games/models.py:15
+msgid "Cancelled"
+msgstr "අවලංගුයි"
+
+#: games/models.py:16
+msgid "Expired"
+msgstr "කල් ඉකුත් වී ඇත"
+
+#: games/models.py:20
+msgid "No result"
+msgstr "ප්‍රතිඵලයක් නැත"
+
+#: games/models.py:21
+msgid "White wins"
+msgstr "සුදු ජයගනී"
+
+#: games/models.py:22
+msgid "Black wins"
+msgstr "කළු ජයගනී"
+
+#: games/models.py:27
+msgid "Not finished"
+msgstr "අවසන් නැත"
+
+#: games/models.py:30
+msgid "Insufficient material"
+msgstr "ප්‍රමාණවත් කොටස් නැත"
+
+#: games/models.py:31
+msgid "Seventy-five-move rule"
+msgstr "පියවර 75 නීතිය"
+
+#: games/models.py:32
+msgid "Fivefold repetition"
+msgstr "පස් වරක් පුනරාවර්තනය"
+
+#: games/models.py:33
+msgid "Threefold repetition (claimed)"
+msgstr "තුන් වරක් පුනරාවර්තනය (ඉල්ලා ඇත)"
+
+#: games/models.py:34
+msgid "Fifty-move rule (claimed)"
+msgstr "පියවර 50 නීතිය (ඉල්ලා ඇත)"
+
+#: games/models.py:35
+msgid "Draw by agreement"
+msgstr "එකඟතාවයෙන් දිනුම් නැත"
+
+#: games/models.py:36
+msgid "Resignation"
+msgstr "පරාජය භාරගැනීම"
+
+#: games/models.py:37
+msgid "Loss on time"
+msgstr "කාලය ඉකුත්වීමෙන් පරාජය"
+
+#: games/models.py:38
+msgid "Time out, opponent cannot mate"
+msgstr "කාලය ඉකුත්, ප්‍රතිවාදියාට මේට් කළ නොහැක"
+
+#: games/models.py:47
+msgid "Black & white"
+msgstr "කළු සහ සුදු"
+
+#: games/models.py:48
+msgid "Wood"
+msgstr "ලී"
+
+#: games/models.py:49 games/models.py:57
+msgid "Glass"
+msgstr "වීදුරු"
+
+#: games/models.py:50 games/models.py:58
+msgid "Marble"
+msgstr "කිරිගරුඬ"
+
+#: games/models.py:51
+msgid "Metal"
+msgstr "ලෝහ"
+
+#: games/models.py:55
+msgid "Classic oak"
+msgstr "සම්භාව්‍ය ඕක්"
+
+#: games/models.py:56
+msgid "Rosewood"
+msgstr "රෝස්වුඩ්"
+
+#: games/services.py:42
+msgid "Unknown time control."
+msgstr "නොදන්නා කාල පාලනයකි."
+
+#: games/services.py:44
+msgid "Choose white, black or random."
+msgstr "සුදු, කළු හෝ ඕනෑම එකක් තෝරන්න."
+
+#: games/services.py:101 games/views.py:117
+msgid "This invitation has expired."
+msgstr "මෙම ආරාධනය කල් ඉකුත් වී ඇත."
+
+#: games/services.py:103
+msgid "This game is not open for new players."
+msgstr "මෙම ක්‍රීඩාවට නව ක්‍රීඩකයන්ට එක්විය නොහැක."
+
+#: games/services.py:109
+msgid "Both seats are already taken."
+msgstr "ආසන දෙකම දැනටමත් පිරී ඇත."
+
+#: games/services.py:125
+msgid "Only the creator can cancel this room."
+msgstr "නිර්මාණකරුට පමණක් මෙම කාමරය අවලංගු කළ හැක."
+
+#: games/services.py:129
+msgid "Only a waiting room can be cancelled."
+msgstr "අවලංගු කළ හැක්කේ රැඳී සිටින කාමරයක් පමණි."
+
+#: games/services.py:252 games/services.py:313 games/services.py:334
+msgid "You are not playing in this game."
+msgstr "ඔබ මෙම ක්‍රීඩාවේ ක්‍රීඩා නොකරයි."
+
+#: games/services.py:258
+msgid "Invalid request id."
+msgstr "අවලංගු ඉල්ලීම් හැඳුනුම්පතකි."
+
+#: games/services.py:268
+msgid "Your board was out of date. It has been refreshed."
+msgstr "ඔබගේ පුවරුව යල් පැන ගොස් තිබුණා. එය යාවත්කාලීන කළා."
+
+#: games/services.py:299
+msgid "Another move was committed first."
+msgstr "වෙනත් පියවරක් කලින් සටහන් වුණා."
+
+#: games/services.py:338
+msgid "Only the player to move can claim a draw."
+msgstr "දිනුම් නැති බව ඉල්ලිය හැක්කේ චලනය කළ යුතු ක්‍රීඩකයාට පමණි."
+
+#: games/services.py:403
+msgid "Unknown piece set."
+msgstr "නොදන්නා කොටස් කට්ටලයකි."
+
+#: games/services.py:405
+msgid "Unknown board style."
+msgstr "නොදන්නා පුවරු මෝස්තරයකි."
+
+#: games/timecontrols.py:6 games/views.py:26
+msgid "Bullet"
+msgstr "බුලට්"
+
+#: games/timecontrols.py:6 games/views.py:27
+msgid "Blitz"
+msgstr "බ්ලිට්ස්"
+
+#: games/timecontrols.py:6 games/views.py:28
+msgid "Rapid"
+msgstr "රැපිඩ්"
+
+#: games/timecontrols.py:7 games/views.py:29
+msgid "Classical"
+msgstr "සම්භාව්‍ය"
+
+#: games/timecontrols.py:7 games/views.py:30 templates/games/game.html:31
+#: templates/games/join.html:11
+msgid "No clock"
+msgstr "ඔරලෝසුවක් නැත"
+
+#: games/views.py:26
+msgid "One minute each. Pure instinct."
+msgstr "එක් අයෙකුට විනාඩියක්. හුදු සහජ බුද්ධිය."
+
+#: games/views.py:27
+msgid "Three minutes, two seconds a move."
+msgstr "විනාඩි තුනයි, පියවරකට තත්පර දෙකයි."
+
+#: games/views.py:28
+msgid "Ten minutes. Time to think."
+msgstr "විනාඩි දහයයි. සිතීමට කාලය."
+
+#: games/views.py:29
+msgid "Half an hour each. Slow and deep."
+msgstr "එක් අයෙකුට පැය භාගයක්. සෙමින්, ගැඹුරින්."
+
+#: games/views.py:30
+msgid "Take as long as you like."
+msgstr "ඔබට අවශ්‍ය තරම් කාලය ගන්න."
+
+#: games/views.py:74
+msgid "You are creating games too quickly. Please wait a minute."
+msgstr "ඔබ ඉතා ඉක්මනින් ක්‍රීඩා සාදයි. කරුණාකර විනාඩියක් රැඳී සිටින්න."
+
+#: games/views.py:94
+msgid "This invitation link is not valid."
+msgstr "මෙම ආරාධනා සබැඳිය වලංගු නැත."
+
+#: games/views.py:102
+#, python-brace-format
+msgid "This room was {status}."
+msgstr "මෙම කාමරය {status}."
+
+#: games/views.py:114
+msgid "Both seats in this game are taken. Spectating is not available."
+msgstr "මෙම ක්‍රීඩාවේ ආසන දෙකම පිරී ඇත. නරඹන්නෙකු ලෙස බැලීමට නොහැක."
+
+#: games/views.py:115
+msgid "This game has finished."
+msgstr "මෙම ක්‍රීඩාව අවසන් වී ඇත."
+
+#: games/views.py:127
+msgid "Too many join attempts. Please wait a minute."
+msgstr "එක්වීමේ උත්සාහයන් වැඩියි. කරුණාකර විනාඩියක් රැඳී සිටින්න."
+
+#: games/views.py:153
+msgid "The room was cancelled."
+msgstr "කාමරය අවලංගු කළා."
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/login.html:11 templates/base.html:58
+#: templates/base.html:60
+msgid "Sign in"
+msgstr "පුරනය වන්න"
+
+#: templates/accounts/login.html:13
+#, python-format
+msgid ""
+"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
+"a guest."
+msgstr ""
+"ගිණුමක් නැද්ද? <a href=\"%(signup_url)s\">එකක් සාදන්න</a>. ඔබට අමුත්තෙකු "
+"ලෙසද ක්‍රීඩා කළ හැක."
+
+#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
+#: templates/accounts/signup.html:12
+msgid "Create account"
+msgstr "ගිණුමක් සාදන්න"
+
+#: templates/accounts/signup.html:8
+msgid ""
+"An account keeps your games across devices. Games you played as a guest in "
+"this browser come with you."
+msgstr ""
+"ගිණුමක් ඇත්නම් ඔබගේ ක්‍රීඩා සියලු උපාංගවල තිබේ. මෙම බ්‍රව්සරයේ අමුත්තෙකු ලෙස"
+" කළ ක්‍රීඩාද ඔබ සමඟ එයි."
+
+#: templates/base.html:8
+msgid ""
+"Play chess with a friend in your browser. Create a game, send the link, play"
+" live."
+msgstr ""
+"ඔබගේ බ්‍රව්සරයේ මිතුරෙකු සමඟ චෙස් ක්‍රීඩා කරන්න. ක්‍රීඩාවක් සාදා, සබැඳිය "
+"යවා, සජීවීව ක්‍රීඩා කරන්න."
+
+#: templates/base.html:26
+msgid "Chessly home"
+msgstr "Chessly මුල් පිටුව"
+
+#: templates/base.html:34 templates/games/rules.html:3
+#: templates/games/rules.html:7
+msgid "Rules and help"
+msgstr "නීති සහ උදව්"
+
+#: templates/base.html:38 templates/games/rules.html:36
+msgid "Language"
+msgstr "භාෂාව"
+
+#: templates/base.html:52
+msgid "Switch light or dark theme"
+msgstr "ආලෝක හෝ අඳුරු තේමාව මාරු කරන්න"
+
+#: templates/base.html:52
+msgid "Light or dark"
+msgstr "ආලෝක හෝ අඳුරු"
+
+#: templates/base.html:56
+msgid "Sign out"
+msgstr "වරනය වන්න"
+
+#: templates/base.html:72
+msgid "Chessly · chess with a friend, right in the browser."
+msgstr "Chessly · මිතුරෙකු සමඟ චෙස්, කෙලින්ම බ්‍රව්සරයේ."
+
+#: templates/base.html:73
+msgid "Rules &amp; help"
+msgstr "නීති සහ උදව්"
+
+#: templates/games/game.html:3
+msgid "Game"
+msgstr "ක්‍රීඩාව"
+
+#: templates/games/game.html:11 templates/games/game.html:71
+msgid "Board"
+msgstr "පුවරුව"
+
+#: templates/games/game.html:14
+msgid "Chessboard. Tap a piece, then tap a marked square."
+msgstr "චෙස් පුවරුව. කොටසක් තට්ටු කර, පසුව සලකුණු කළ කොටුවක් තට්ටු කරන්න."
+
+#: templates/games/game.html:15
+msgid "Choose a piece for promotion"
+msgstr "උසස් කිරීමට කොටසක් තෝරන්න"
+
+#: templates/games/game.html:16
+msgid "Promote to"
+msgstr "බවට පත් කරන්න"
+
+#: templates/games/game.html:18
+msgid "Cancel"
+msgstr "අවලංගු කරන්න"
+
+#: templates/games/game.html:22
+msgid ""
+"Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
+" pinch to zoom."
+msgstr ""
+"කොටසක් තට්ටු කර, පසුව සලකුණු කළ කොටුවක්. 3D හි කැමරාව කරකැවීමට අදින්න, "
+"විශාලනයට අනුචලනය හෝ පිඤ්ච් කරන්න."
+
+#: templates/games/game.html:27
+msgid "Status"
+msgstr "තත්ත්වය"
+
+#: templates/games/game.html:28
+msgid "Loading game…"
+msgstr "ක්‍රීඩාව පූරණය වෙමින්…"
+
+#: templates/games/game.html:36
+msgid "Invite"
+msgstr "ආරාධනා කරන්න"
+
+#: templates/games/game.html:37
+msgid "Send this link to your opponent. The game starts when they join."
+msgstr ""
+"මෙම සබැඳිය ඔබගේ ප්‍රතිවාදියාට යවන්න. ඔවුන් එක්වූ විට ක්‍රීඩාව ආරම්භ වේ."
+
+#: templates/games/game.html:39
+msgid "Invitation link"
+msgstr "ආරාධනා සබැඳිය"
+
+#: templates/games/game.html:40
+msgid "Copy"
+msgstr "පිටපත් කරන්න"
+
+#: templates/games/game.html:45
+msgid "Cancel room"
+msgstr "කාමරය අවලංගු කරන්න"
+
+#: templates/games/game.html:51
+msgid "Result"
+msgstr "ප්‍රතිඵලය"
+
+#: templates/games/game.html:57
+msgid "Moves"
+msgstr "පියවර"
+
+#: templates/games/game.html:58
+#| msgid "Your move."
+msgid "No moves yet."
+msgstr "තවම පියවර නැත."
+
+#: templates/games/game.html:63
+msgid "Board look"
+msgstr "පුවරුවේ පෙනුම"
+
+#: templates/games/game.html:65
+msgid "Pieces"
+msgstr "කොටස්"
+
+#: templates/games/game.html:76
+msgid "You made this game, so you pick the look. Your opponent sees it too."
+msgstr ""
+"මෙම ක්‍රීඩාව සෑදුවේ ඔබ නිසා පෙනුම තෝරන්නේ ඔබයි. ඔබගේ ප්‍රතිවාදියාටද එයම "
+"පෙනේ."
+
+#: templates/games/game.html:81
+msgid "Flip"
+msgstr "පෙරළන්න"
+
+#: templates/games/game.html:83
+msgid "Reset camera"
+msgstr "කැමරාව යළි සකසන්න"
+
+#: templates/games/game.html:84
+msgid "Claim draw"
+msgstr "දිනුම් නැති බව ඉල්ලන්න"
+
+#: templates/games/game.html:85
+msgid "Resign"
+msgstr "පරාජය භාරගන්න"
+
+#: templates/games/home.html:3 templates/games/home.html:6
+msgid "Play chess with a friend"
+msgstr "මිතුරෙකු සමඟ චෙස් ක්‍රීඩා කරන්න"
+
+#: templates/games/home.html:7
+msgid "Pick a speed, send the link, play live. No sign-up needed."
+msgstr ""
+"වේගයක් තෝරා, සබැඳිය යවා, සජීවීව ක්‍රීඩා කරන්න. ලියාපදිංචිය අවශ්‍ය නැත."
+
+#: templates/games/home.html:32 templates/games/join.html:16
+msgid "Your name"
+msgstr "ඔබගේ නම"
+
+#: templates/games/home.html:34
+msgid "Create game"
+msgstr "ක්‍රීඩාවක් සාදන්න"
+
+#: templates/games/home.html:42
+msgid "How to play"
+msgstr "ක්‍රීඩා කරන ආකාරය"
+
+#: templates/games/home.html:44 templates/games/rules.html:10
+msgctxt "step number"
+msgid "1"
+msgstr "1"
+
+#: templates/games/home.html:44
+msgid "Create"
+msgstr "සාදන්න"
+
+#: templates/games/home.html:44
+msgid ""
+"Pick a time control and a colour. You get a private link that only you know."
+msgstr ""
+"කාල පාලනයක් සහ වර්ණයක් තෝරන්න. ඔබ පමණක් දන්නා පෞද්ගලික සබැඳියක් ඔබට ලැබේ."
+
+#: templates/games/home.html:45 templates/games/rules.html:26
+msgctxt "step number"
+msgid "2"
+msgstr "2"
+
+#: templates/games/home.html:45
+msgid "Send"
+msgstr "යවන්න"
+
+#: templates/games/home.html:45
+msgid ""
+"Share it in any chat. The first person to open it and press Join takes the "
+"other seat."
+msgstr ""
+"ඕනෑම චැට් එකක බෙදාගන්න. එය මුලින්ම විවෘත කර එක්වන්න ඔබන පුද්ගලයා අනෙක් ආසනය "
+"ගනී."
+
+#: templates/games/home.html:46 templates/games/rules.html:29
+msgctxt "step number"
+msgid "3"
+msgstr "3"
+
+#: templates/games/home.html:46 templates/games/home.html:66
+msgid "Play"
+msgstr "ක්‍රීඩා කරන්න"
+
+#: templates/games/home.html:46
+msgid ""
+"Moves show up on both boards instantly. Nobody else can join once both seats"
+" are taken."
+msgstr ""
+"පියවර පුවරු දෙකෙහිම වහාම පෙනේ. ආසන දෙකම පිරුණු පසු වෙන කිසිවෙකුට එක්විය "
+"නොහැක."
+
+#: templates/games/home.html:53
+msgid "Quick start"
+msgstr "ඉක්මන් ආරම්භය"
+
+#: templates/games/home.html:54
+msgid "One tap makes a game with a random colour. Then send the link."
+msgstr "එක් තට්ටුවකින් ඕනෑම වර්ණයකින් ක්‍රීඩාවක් සෑදේ. පසුව සබැඳිය යවන්න."
+
+#: templates/games/home.html:77
+msgid "About Chessly"
+msgstr "Chessly ගැන"
+
+#: templates/games/home.html:78
+msgid ""
+"Chessly is a small, quiet place to play chess with someone you know. There "
+"is no matchmaking and no feed: you make a game, send the link, and play."
+msgstr ""
+"Chessly යනු ඔබ දන්නා අයෙකු සමඟ චෙස් ක්‍රීඩා කිරීමට කුඩා, නිස්කලංක ස්ථානයකි. "
+"ගැළපීම් හෝ සංග්‍රහ නැත: ක්‍රීඩාවක් සාදා, සබැඳිය යවා, ක්‍රීඩා කරන්න."
+
+#: templates/games/home.html:79
+msgid ""
+"The server checks every move against the full rules, including castling, en "
+"passant, promotion and draws by repetition. If your connection drops, the "
+"page reconnects and puts you back where you were."
+msgstr ""
+"සේවාදායකය කාසල් කිරීම, එන් පසාන්, උසස් කිරීම සහ පුනරාවර්තනයෙන් දිනුම් නැති "
+"වීම ඇතුළු සියලු නීතිවලට අනුව සෑම පියවරක්ම පරීක්ෂා කරයි. ඔබගේ සම්බන්ධතාවය "
+"බිඳුණහොත්, පිටුව නැවත සම්බන්ධ වී ඔබ සිටි තැනටම ඔබව ගෙන එයි."
+
+#: templates/games/join.html:3 templates/games/join.html:17
+msgid "Join game"
+msgstr "ක්‍රීඩාවට එක්වන්න"
+
+#: templates/games/join.html:7
+msgid "You're invited"
+msgstr "ඔබට ආරාධනා ලැබී ඇත"
+
+#: templates/games/join.html:8
+#, python-format
+msgid "%(name)s wants to play a game."
+msgstr "%(name)s ක්‍රීඩාවක් කිරීමට කැමතියි."
+
+#: templates/games/join.html:10
+msgid "Host"
+msgstr "සත්කාරක"
+
+#: templates/games/join.html:12
+msgid "You play"
+msgstr "ඔබ ක්‍රීඩා කරන්නේ"
+
+#: templates/games/rules.html:8
+msgid ""
+"Games follow the FIDE Laws of Chess. The server checks every move, so "
+"illegal moves, moves out of turn and moves that leave your king in check are"
+" refused. Castling, en passant and promotion to queen, rook, bishop or "
+"knight all work."
+msgstr ""
+"ක්‍රීඩා FIDE චෙස් නීතිවලට අනුව සිදුවේ. සේවාදායකය සෑම පියවරක්ම පරීක්ෂා කරන "
+"නිසා නීති විරෝධී පියවර, වාරය නොමැතිව කරන පියවර සහ ඔබගේ රජු චෙක් තත්ත්වයේ තබන"
+" පියවර ප්‍රතික්ෂේප වේ. කාසල් කිරීම, එන් පසාන් සහ බිසව, රථය, ඇතා හෝ අශ්වයා "
+"බවට උසස් කිරීම යන සියල්ල ක්‍රියා කරයි."
+
+#: templates/games/rules.html:10
+msgid "How games end"
+msgstr "ක්‍රීඩා අවසන් වන ආකාරය"
+
+#: templates/games/rules.html:11
+msgid "Automatically"
+msgstr "ස්වයංක්‍රීයව"
+
+#: templates/games/rules.html:13
+msgid "Checkmate: the checkmated side loses."
+msgstr "චෙක්මේට්: මේට් වූ පාර්ශ්වය පරාජය වේ."
+
+#: templates/games/rules.html:14
+msgid "Stalemate: draw."
+msgstr "ස්ටේල්මේට්: දිනුම් නැත."
+
+#: templates/games/rules.html:15
+msgid "Insufficient material: draw when neither side can possibly mate."
+msgstr ""
+"ප්‍රමාණවත් කොටස් නැත: කිසිදු පාර්ශ්වයකට මේට් කළ නොහැකි විට දිනුම් නැත."
+
+#: templates/games/rules.html:16
+msgid "Fivefold repetition and the seventy-five-move rule: draw."
+msgstr "පස් වරක් පුනරාවර්තනය සහ පියවර 75 නීතිය: දිනුම් නැත."
+
+#: templates/games/rules.html:18
+msgid "Only when the player to move claims it"
+msgstr "චලනය කළ යුතු ක්‍රීඩකයා ඉල්ලුවහොත් පමණි"
+
+#: templates/games/rules.html:20
+msgid ""
+"Threefold repetition: when the current position has appeared three times, "
+"press Claim draw."
+msgstr ""
+"තුන් වරක් පුනරාවර්තනය: වත්මන් ස්ථානය තුන් වරක් පැමිණ ඇත්නම්, දිනුම් නැති බව "
+"ඉල්ලන්න ඔබන්න."
+
+#: templates/games/rules.html:21
+msgid ""
+"Fifty-move rule: after fifty moves by each side with no capture or pawn "
+"move, press Claim draw."
+msgstr ""
+"පියවර 50 නීතිය: දෙපසින්ම පියවර පනස බැගින් කොටසක් නොකපා සහ පාබලයෙකු නොසෙලවූ "
+"විට, දිනුම් නැති බව ඉල්ලන්න ඔබන්න."
+
+#: templates/games/rules.html:23
+msgid "By the players"
+msgstr "ක්‍රීඩකයන් විසින්"
+
+#: templates/games/rules.html:24
+msgid "Resign: you lose straight away."
+msgstr "පරාජය භාරගන්න: ඔබ වහාම පරාජය වේ."
+
+#: templates/games/rules.html:24
+msgid "Draw offers: coming soon."
+msgstr "දිනුම් නැති යෝජනා: ළඟදීම."
+
+#: templates/games/rules.html:26
+msgid "Time controls"
+msgstr "කාල පාලන"
+
+#: templates/games/rules.html:27
+msgid ""
+"<code>5+3</code> means five minutes each, plus three seconds added after "
+"every move you make. Your clock starts after your first move. If it reaches "
+"zero you lose, unless your opponent has too little material left to ever "
+"checkmate: then it is a draw."
+msgstr ""
+"<code>5+3</code> යනු එක් අයෙකුට විනාඩි පහක් සහ ඔබ කරන සෑම පියවරකටම පසු තත්පර"
+" තුනක් එකතු වීමයි. ඔබගේ ඔරලෝසුව ආරම්භ වන්නේ ඔබගේ පළමු පියවරෙන් පසුවයි. එය "
+"බිංදුවට ළඟා වුවහොත් ඔබ පරාජය වේ; නමුත් ඔබගේ ප්‍රතිවාදියාට මේට් කිරීමට "
+"ප්‍රමාණවත් කොටස් නැත්නම් දිනුම් නැත."
+
+#: templates/games/rules.html:29
+msgid "Invitations and connections"
+msgstr "ආරාධනා සහ සම්බන්ධතා"
+
+#: templates/games/rules.html:30
+msgid ""
+"The invitation link is the only way into a private game. The first person to"
+" open it and press Join takes the free seat; after that the link only lets "
+"the two players back in. If your connection drops, the page reconnects by "
+"itself and restores the game. A dropped connection never counts as "
+"resigning."
+msgstr ""
+"පෞද්ගලික ක්‍රීඩාවකට ඇතුළු වීමට ඇති එකම මාර්ගය ආරාධනා සබැඳියයි. එය මුලින්ම "
+"විවෘත කර එක්වන්න ඔබන පුද්ගලයාට හිස් ආසනය ලැබේ; ඉන්පසු සබැඳිය ක්‍රීඩකයන් "
+"දෙදෙනාට පමණක් නැවත ඇතුළු වීමට ඉඩ දෙයි. සම්බන්ධතාවය බිඳුණහොත්, පිටුව "
+"ස්වයංක්‍රීයව නැවත සම්බන්ධ වී ක්‍රීඩාව යථා තත්ත්වයට පත් කරයි. සම්බන්ධතාවය "
+"බිඳීම කිසිදා පරාජය භාරගැනීමක් ලෙස ගණන් නොගැනේ."
+
+#: templates/games/rules.html:32
+msgctxt "step number"
+msgid "4"
+msgstr "4"
+
+#: templates/games/rules.html:32
+msgid "The board"
+msgstr "පුවරුව"
+
+#: templates/games/rules.html:33
+msgid ""
+"Tap a piece, then tap one of the marked squares. In 3D you can drag to turn "
+"the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
+"to the flat 2D board at any time."
+msgstr ""
+"කොටසක් තට්ටු කර, පසුව සලකුණු කළ කොටුවලින් එකක් තට්ටු කරන්න. 3D හි කැමරාව "
+"කරකැවීමට ඇදිය හැකි අතර විශාලනයට පිඤ්ච් හෝ අනුචලනය කළ හැක; කැමරාව යළි සකසන්න "
+"එය මුල් තත්ත්වයට ගෙනෙයි. ඕනෑම වේලාවක පැතලි 2D පුවරුවට මාරු විය හැක."
+
+#: templates/games/rules.html:34
+msgid ""
+"Whoever created the game can change the piece set (black and white, wood, "
+"glass, marble or metal) and the board design from the game page. Both "
+"players see the change straight away."
+msgstr ""
+"ක්‍රීඩාව සෑදූ අයට ක්‍රීඩා පිටුවෙන් කොටස් කට්ටලය (කළු සහ සුදු, ලී, වීදුරු, "
+"කිරිගරුඬ හෝ ලෝහ) සහ පුවරු මෝස්තරය වෙනස් කළ හැක. ක්‍රීඩකයන් දෙදෙනාටම වෙනස "
+"වහාම පෙනේ."
+
+#: templates/games/rules.html:36
+msgctxt "step number"
+msgid "5"
+msgstr "5"
+
+#: templates/games/rules.html:37
+msgid "Use the language menu at the top of the page to choose your language."
+msgstr "ඔබගේ භාෂාව තෝරා ගැනීමට පිටුවේ ඉහළ ඇති භාෂා මෙනුව භාවිත කරන්න."
+
+#: templates/games/unavailable.html:3
+msgid "Game unavailable"
+msgstr "ක්‍රීඩාව ලබාගත නොහැක"
+
+#: templates/games/unavailable.html:7
+msgid "Can't open this game"
+msgstr "මෙම ක්‍රීඩාව විවෘත කළ නොහැක"
+
+#: templates/games/unavailable.html:9
+msgid "Start a new game"
+msgstr "නව ක්‍රීඩාවක් අරඹන්න"
+
+#: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
+msgid "Advertisement"
+msgstr "දැන්වීම"
