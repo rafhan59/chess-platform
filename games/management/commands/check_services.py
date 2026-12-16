@@ -52,9 +52,9 @@ class Command(BaseCommand):
                 with connection.cursor() as cur:
                     cur.execute("SHOW server_version")
                     version = cur.fetchone()[0]
-                    cur.execute("SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()")
-                    row = cur.fetchone()
-                ssl = bool(row and row[0])
+                # Ask the client side: behind a pooler (Neon "-pooler", PgBouncer) the server's
+                # pg_stat_ssl describes the pooler's own link, not ours.
+                ssl = bool(connection.connection.pgconn.ssl_in_use)
                 self.stdout.write(f"  PostgreSQL {version}, TLS {'on' if ssl else 'off'}")
             executor = MigrationExecutor(connection)
             pending = executor.migration_plan(executor.loader.graph.leaf_nodes())
