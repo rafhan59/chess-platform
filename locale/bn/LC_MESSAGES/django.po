@@ -20,7 +20,7 @@ msgstr ""
 
 #: games/forms.py:14
 msgid "Random"
-msgstr "যেকোনো"
+msgstr "যেকোনো একটি"
 
 #: games/forms.py:14 games/models.py:42 templates/games/join.html:12
 msgid "White"
@@ -32,7 +32,7 @@ msgstr "কালো"
 
 #: games/forms.py:16 templates/games/home.html:25
 msgid "Play as"
-msgstr "যে রঙে খেলবেন"
+msgstr "আপনার রং"
 
 #: games/forms.py:19 games/forms.py:24
 msgid "Your name (optional)"
@@ -44,17 +44,16 @@ msgstr "অতিথি"
 
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
-msgstr "এই খেলায় আপনার প্রবেশাধিকার নেই।"
+msgstr "এই খেলায় ঢোকার অনুমতি আপনার নেই।"
 
 #: games/jsstrings.py:12 games/views.py:116
 msgid "The creator cancelled this room."
-msgstr "নির্মাতা এই রুমটি বাতিল করেছেন।"
+msgstr "যিনি রুমটি খুলেছিলেন, তিনি এটি বাতিল করেছেন।"
 
 #: games/jsstrings.py:13
 msgid "Your opponent lost connection. They can rejoin with the same link."
 msgstr ""
-"প্রতিপক্ষের সংযোগ বিচ্ছিন্ন হয়েছে। একই লিংক দিয়ে তিনি আবার যোগ দিতে "
-"পারবেন।"
+"প্রতিপক্ষের সংযোগ বিচ্ছিন্ন হয়েছে। একই লিংকে ঢুকে তিনি আবার খেলতে পারবেন।"
 
 #: games/jsstrings.py:14
 msgid "Not connected. Try again in a moment."
@@ -70,7 +69,7 @@ msgstr "আপনি"
 
 #: games/jsstrings.py:17
 msgid "To move"
-msgstr "চালের পালা"
+msgstr "চাল দিচ্ছেন"
 
 #: games/jsstrings.py:18
 msgid "Online"
@@ -86,7 +85,7 @@ msgstr "প্রতিপক্ষের অপেক্ষায়"
 
 #: games/jsstrings.py:21
 msgid "Waiting for your friend to join…"
-msgstr "আপনার বন্ধুর যোগ দেওয়ার অপেক্ষা…"
+msgstr "বন্ধুর যোগ দেওয়ার অপেক্ষায়…"
 
 #: games/jsstrings.py:22
 msgid "Your move."
@@ -98,11 +97,11 @@ msgstr "প্রতিপক্ষের চাল।"
 
 #: games/jsstrings.py:24
 msgid "Check! Your move."
-msgstr "কিস্তি! আপনার চাল।"
+msgstr "কিস্তি! এবার আপনার চাল।"
 
 #: games/jsstrings.py:25
 msgid "Check. Opponent's move."
-msgstr "কিস্তি। প্রতিপক্ষের চাল।"
+msgstr "কিস্তি। এবার প্রতিপক্ষের চাল।"
 
 #: games/jsstrings.py:26
 #, python-brace-format
@@ -112,7 +111,7 @@ msgstr "খেলা শেষ: {result} ({reason})"
 #: games/jsstrings.py:27
 #, python-brace-format
 msgid "This game is {status}."
-msgstr "এই খেলাটি {status}।"
+msgstr "খেলাটির অবস্থা: {status}।"
 
 #: games/jsstrings.py:28
 #, python-brace-format
@@ -135,11 +134,11 @@ msgstr "ড্র।"
 
 #: games/jsstrings.py:32
 msgid "Your opponent resigned. You win."
-msgstr "প্রতিপক্ষ হার মেনেছেন। আপনি জিতেছেন।"
+msgstr "প্রতিপক্ষ হার মেনে নিয়েছেন। আপনি জিতেছেন।"
 
 #: games/jsstrings.py:33
 msgid "You resigned."
-msgstr "আপনি হার মেনেছেন।"
+msgstr "আপনি হার মেনে নিয়েছেন।"
 
 #: games/jsstrings.py:34
 msgid "You win."
@@ -155,11 +154,11 @@ msgstr "কিস্তিমাত"
 
 #: games/jsstrings.py:37
 msgid "Resigned"
-msgstr "হার মানা"
+msgstr "হার স্বীকার"
 
 #: games/jsstrings.py:38 games/models.py:29
 msgid "Stalemate"
-msgstr "অচলাবস্থা"
+msgstr "স্টেলমেট"
 
 #: games/jsstrings.py:39 games/models.py:23
 msgid "Draw"
@@ -180,7 +179,7 @@ msgstr "আপনি জিতেছেন"
 
 #: games/jsstrings.py:44
 msgid "Game drawn"
-msgstr "খেলা ড্র"
+msgstr "খেলা ড্র হয়েছে"
 
 #: games/jsstrings.py:45
 msgid "View board"
@@ -213,7 +212,7 @@ msgstr "৩ডি বোর্ড"
 #: games/jsstrings.py:52
 #, python-brace-format
 msgid "Promote to {piece}"
-msgstr "{piece} বানান"
+msgstr "{piece}-এ উন্নীত করুন"
 
 #: games/jsstrings.py:53
 msgid "Queen"
@@ -233,16 +232,16 @@ msgstr "ঘোড়া"
 
 #: games/jsstrings.py:57
 msgid "Click again to resign"
-msgstr "হার মানতে আবার চাপুন"
+msgstr "হার মানতে আবার ক্লিক করুন"
 
 #: games/jsstrings.py:58
 msgid "Link copied. Send it to your friend."
-msgstr "লিংক কপি হয়েছে। বন্ধুকে পাঠিয়ে দিন।"
+msgstr "লিংক কপি হয়েছে। এবার বন্ধুকে পাঠিয়ে দিন।"
 
 #: games/jsstrings.py:59
 msgid ""
 "Couldn't copy automatically. The link is selected: press Ctrl+C (or ⌘C)."
-msgstr "নিজে থেকে কপি করা যায়নি। লিংকটি নির্বাচিত আছে: Ctrl+C (বা ⌘C) চাপুন।"
+msgstr "কপি করা যায়নি। লিংকটি সিলেক্ট করা আছে, Ctrl+C (বা ⌘C) চাপুন।"
 
 #: games/jsstrings.py:60
 msgid "cancelled"
@@ -262,11 +261,11 @@ msgstr "এই চালটি বৈধ নয়।"
 
 #: games/jsstrings.py:64
 msgid "The board changed. It has been refreshed."
-msgstr "বোর্ড বদলেছে। হালনাগাদ করা হয়েছে।"
+msgstr "বোর্ডে পরিবর্তন হয়েছে, তাই হালনাগাদ করা হলো।"
 
 #: games/jsstrings.py:65
 msgid "Too many messages. Slow down."
-msgstr "অনেক বেশি বার্তা। একটু ধীরে।"
+msgstr "খুব দ্রুত বার্তা পাঠাচ্ছেন। একটু থামুন।"
 
 #: games/jsstrings.py:66 games/services.py:262 games/services.py:317
 #: games/services.py:336
@@ -275,11 +274,11 @@ msgstr "এই খেলাটি এখন চলছে না।"
 
 #: games/jsstrings.py:67 games/services.py:345
 msgid "There is no valid draw claim in this position."
-msgstr "এই অবস্থানে ড্র দাবি করা যায় না।"
+msgstr "এই অবস্থায় ড্র দাবি করা যাবে না।"
 
 #: games/jsstrings.py:68 games/services.py:409
 msgid "Only the player who created this game can change its look."
-msgstr "শুধু যিনি খেলাটি তৈরি করেছেন তিনিই চেহারা বদলাতে পারেন।"
+msgstr "শুধু খেলাটি যিনি তৈরি করেছেন, তিনিই বোর্ডের চেহারা বদলাতে পারবেন।"
 
 #: games/models.py:13
 msgid "In progress"
@@ -287,7 +286,7 @@ msgstr "চলছে"
 
 #: games/models.py:14
 msgid "Completed"
-msgstr "শেষ"
+msgstr "সম্পন্ন"
 
 #: games/models.py:15
 msgid "Cancelled"
@@ -315,7 +314,7 @@ msgstr "শেষ হয়নি"
 
 #: games/models.py:30
 msgid "Insufficient material"
-msgstr "যথেষ্ট ঘুঁটি নেই"
+msgstr "পর্যাপ্ত গুটি নেই"
 
 #: games/models.py:31
 msgid "Seventy-five-move rule"
@@ -323,15 +322,15 @@ msgstr "পঁচাত্তর চালের নিয়ম"
 
 #: games/models.py:32
 msgid "Fivefold repetition"
-msgstr "পাঁচবার পুনরাবৃত্তি"
+msgstr "একই অবস্থান পাঁচবার"
 
 #: games/models.py:33
 msgid "Threefold repetition (claimed)"
-msgstr "তিনবার পুনরাবৃত্তি (দাবিকৃত)"
+msgstr "একই অবস্থান তিনবার (দাবি করা হয়েছে)"
 
 #: games/models.py:34
 msgid "Fifty-move rule (claimed)"
-msgstr "পঞ্চাশ চালের নিয়ম (দাবিকৃত)"
+msgstr "পঞ্চাশ চালের নিয়ম (দাবি করা হয়েছে)"
 
 #: games/models.py:35
 msgid "Draw by agreement"
@@ -339,15 +338,15 @@ msgstr "সমঝোতায় ড্র"
 
 #: games/models.py:36
 msgid "Resignation"
-msgstr "হার মানা"
+msgstr "হার স্বীকার"
 
 #: games/models.py:37
 msgid "Loss on time"
-msgstr "সময় শেষে হার"
+msgstr "সময় শেষ হয়ে হার"
 
 #: games/models.py:38
 msgid "Time out, opponent cannot mate"
-msgstr "সময় শেষ, প্রতিপক্ষ মাত দিতে পারবে না"
+msgstr "সময় শেষ, তবে প্রতিপক্ষের মাত দেওয়ার মতো গুটি নেই"
 
 #: games/models.py:47
 msgid "Black & white"
@@ -379,7 +378,7 @@ msgstr "রোজউড"
 
 #: games/services.py:42
 msgid "Unknown time control."
-msgstr "অজানা সময় নিয়ন্ত্রণ।"
+msgstr "এই সময়সীমাটি চেনা যাচ্ছে না।"
 
 #: games/services.py:44
 msgid "Choose white, black or random."
@@ -387,51 +386,51 @@ msgstr "সাদা, কালো বা যেকোনো একটি বে
 
 #: games/services.py:101 games/views.py:117
 msgid "This invitation has expired."
-msgstr "এই আমন্ত্রণের মেয়াদ শেষ।"
+msgstr "এই আমন্ত্রণের মেয়াদ শেষ হয়ে গেছে।"
 
 #: games/services.py:103
 msgid "This game is not open for new players."
-msgstr "এই খেলায় নতুন খেলোয়াড় যোগ দিতে পারবেন না।"
+msgstr "এই খেলায় এখন আর নতুন কেউ যোগ দিতে পারবেন না।"
 
 #: games/services.py:109
 msgid "Both seats are already taken."
-msgstr "দুটি আসনই ইতিমধ্যে নেওয়া হয়েছে।"
+msgstr "দুটি আসনেই খেলোয়াড় আছেন।"
 
 #: games/services.py:125
 msgid "Only the creator can cancel this room."
-msgstr "শুধু নির্মাতাই এই রুম বাতিল করতে পারেন।"
+msgstr "শুধু রুমটি যিনি খুলেছেন, তিনিই এটি বাতিল করতে পারবেন।"
 
 #: games/services.py:129
 msgid "Only a waiting room can be cancelled."
-msgstr "শুধু অপেক্ষমাণ রুম বাতিল করা যায়।"
+msgstr "শুধু অপেক্ষায় থাকা রুমই বাতিল করা যায়।"
 
 #: games/services.py:252 games/services.py:313 games/services.py:334
 msgid "You are not playing in this game."
-msgstr "আপনি এই খেলায় খেলছেন না।"
+msgstr "আপনি এই খেলার খেলোয়াড় নন।"
 
 #: games/services.py:258
 msgid "Invalid request id."
-msgstr "অবৈধ অনুরোধ আইডি।"
+msgstr "অনুরোধের আইডিটি সঠিক নয়।"
 
 #: games/services.py:268
 msgid "Your board was out of date. It has been refreshed."
-msgstr "আপনার বোর্ড পুরোনো ছিল। হালনাগাদ করা হয়েছে।"
+msgstr "আপনার বোর্ড পুরোনো অবস্থায় ছিল, তাই হালনাগাদ করা হলো।"
 
 #: games/services.py:299
 msgid "Another move was committed first."
-msgstr "অন্য একটি চাল আগে জমা হয়েছে।"
+msgstr "অন্য একটি চাল আগেই দেওয়া হয়ে গেছে।"
 
 #: games/services.py:338
 msgid "Only the player to move can claim a draw."
-msgstr "শুধু যার চাল তিনিই ড্র দাবি করতে পারেন।"
+msgstr "শুধু যাঁর চাল, তিনিই ড্র দাবি করতে পারবেন।"
 
 #: games/services.py:403
 msgid "Unknown piece set."
-msgstr "অজানা ঘুঁটির সেট।"
+msgstr "এই গুটির সেটটি চেনা যাচ্ছে না।"
 
 #: games/services.py:405
 msgid "Unknown board style."
-msgstr "অজানা বোর্ডের নকশা।"
+msgstr "এই বোর্ডের নকশাটি চেনা যাচ্ছে না।"
 
 #: games/timecontrols.py:6 games/views.py:26
 msgid "Bullet"
@@ -456,48 +455,48 @@ msgstr "ঘড়ি নেই"
 
 #: games/views.py:26
 msgid "One minute each. Pure instinct."
-msgstr "প্রত্যেকে এক মিনিট। শুধু সহজাত বুদ্ধি।"
+msgstr "প্রত্যেকে এক মিনিট। চোখের পলকে চাল।"
 
 #: games/views.py:27
 msgid "Three minutes, two seconds a move."
-msgstr "তিন মিনিট, প্রতি চালে দুই সেকেন্ড।"
+msgstr "তিন মিনিট, প্রতি চালে বাড়তি দুই সেকেন্ড।"
 
 #: games/views.py:28
 msgid "Ten minutes. Time to think."
-msgstr "দশ মিনিট। ভাবার সময় আছে।"
+msgstr "দশ মিনিট। ভেবেচিন্তে খেলার সময় আছে।"
 
 #: games/views.py:29
 msgid "Half an hour each. Slow and deep."
-msgstr "প্রত্যেকে আধা ঘণ্টা। ধীরে ও গভীরে।"
+msgstr "প্রত্যেকে আধা ঘণ্টা। ধীরেসুস্থে, গভীরভাবে।"
 
 #: games/views.py:30
 msgid "Take as long as you like."
-msgstr "যত সময় খুশি নিন।"
+msgstr "যত খুশি সময় নিন।"
 
 #: games/views.py:74
 msgid "You are creating games too quickly. Please wait a minute."
-msgstr "আপনি খুব দ্রুত খেলা তৈরি করছেন। এক মিনিট অপেক্ষা করুন।"
+msgstr "খুব দ্রুত খেলা তৈরি করছেন। এক মিনিট পর আবার চেষ্টা করুন।"
 
 #: games/views.py:94
 msgid "This invitation link is not valid."
-msgstr "এই আমন্ত্রণ লিংকটি বৈধ নয়।"
+msgstr "এই আমন্ত্রণ লিংকটি সঠিক নয়।"
 
 #: games/views.py:102
 #, python-brace-format
 msgid "This room was {status}."
-msgstr "এই রুমটি {status}।"
+msgstr "রুমটির অবস্থা: {status}।"
 
 #: games/views.py:114
 msgid "Both seats in this game are taken. Spectating is not available."
-msgstr "এই খেলার দুটি আসনই নেওয়া। দর্শক হিসেবে দেখার সুবিধা নেই।"
+msgstr "এই খেলার দুটি আসনই পূর্ণ। দর্শক হিসেবে দেখার ব্যবস্থা নেই।"
 
 #: games/views.py:115
 msgid "This game has finished."
-msgstr "এই খেলাটি শেষ হয়েছে।"
+msgstr "এই খেলাটি শেষ হয়ে গেছে।"
 
 #: games/views.py:127
 msgid "Too many join attempts. Please wait a minute."
-msgstr "অনেকবার যোগ দেওয়ার চেষ্টা। এক মিনিট অপেক্ষা করুন।"
+msgstr "অনেকবার যোগ দেওয়ার চেষ্টা করা হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।"
 
 #: games/views.py:153
 msgid "The room was cancelled."
@@ -515,8 +514,8 @@ msgid ""
 "No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
 "a guest."
 msgstr ""
-"অ্যাকাউন্ট নেই? <a href=\"%(signup_url)s\">একটি খুলুন</a>। অতিথি হিসেবেও "
-"খেলতে পারেন।"
+"অ্যাকাউন্ট নেই? <a href=\"%(signup_url)s\">নতুন অ্যাকাউন্ট খুলুন</a>। চাইলে "
+"অতিথি হিসেবেও খেলতে পারেন।"
 
 #: templates/accounts/signup.html:3 templates/accounts/signup.html:7
 #: templates/accounts/signup.html:12
@@ -528,20 +527,20 @@ msgid ""
 "An account keeps your games across devices. Games you played as a guest in "
 "this browser come with you."
 msgstr ""
-"অ্যাকাউন্ট থাকলে সব ডিভাইসে আপনার খেলা থাকে। এই ব্রাউজারে অতিথি হিসেবে খেলা "
-"খেলাগুলোও সঙ্গে আসবে।"
+"অ্যাকাউন্ট থাকলে যেকোনো ডিভাইস থেকে আপনার খেলাগুলো দেখতে পাবেন। এই ব্রাউজারে"
+" অতিথি হিসেবে যেসব খেলা খেলেছেন, সেগুলোও অ্যাকাউন্টে চলে আসবে।"
 
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
 " live."
 msgstr ""
-"ব্রাউজারেই বন্ধুর সঙ্গে দাবা খেলুন। খেলা তৈরি করুন, লিংক পাঠান, সরাসরি "
+"বন্ধুর সঙ্গে ব্রাউজারেই দাবা খেলুন। খেলা তৈরি করুন, লিংক পাঠান, আর সরাসরি "
 "খেলুন।"
 
 #: templates/base.html:26
 msgid "Chessly home"
-msgstr "Chessly প্রথম পাতা"
+msgstr "Chessly হোম"
 
 #: templates/base.html:34 templates/games/rules.html:3
 #: templates/games/rules.html:7
@@ -554,11 +553,11 @@ msgstr "ভাষা"
 
 #: templates/base.html:52
 msgid "Switch light or dark theme"
-msgstr "আলো বা অন্ধকার থিম বদলান"
+msgstr "লাইট বা ডার্ক থিম বদলান"
 
 #: templates/base.html:52
 msgid "Light or dark"
-msgstr "আলো বা অন্ধকার"
+msgstr "লাইট বা ডার্ক"
 
 #: templates/base.html:56
 msgid "Sign out"
@@ -582,15 +581,15 @@ msgstr "বোর্ড"
 
 #: templates/games/game.html:14
 msgid "Chessboard. Tap a piece, then tap a marked square."
-msgstr "দাবার বোর্ড। একটি ঘুঁটিতে চাপুন, তারপর চিহ্নিত ঘরে চাপুন।"
+msgstr "দাবার বোর্ড। একটি গুটি বেছে নিন, তারপর চিহ্নিত ঘরে চাপুন।"
 
 #: templates/games/game.html:15
 msgid "Choose a piece for promotion"
-msgstr "পদোন্নতির জন্য ঘুঁটি বেছে নিন"
+msgstr "বোড়ে কোন গুটিতে উন্নীত হবে, বেছে নিন"
 
 #: templates/games/game.html:16
 msgid "Promote to"
-msgstr "বানান"
+msgstr "উন্নীত করুন"
 
 #: templates/games/game.html:18
 msgid "Cancel"
@@ -601,8 +600,8 @@ msgid ""
 "Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or"
 " pinch to zoom."
 msgstr ""
-"একটি ঘুঁটিতে চাপুন, তারপর চিহ্নিত ঘরে। ৩ডি-তে ক্যামেরা ঘোরাতে টানুন, জুম "
-"করতে স্ক্রল বা পিঞ্চ করুন।"
+"একটি গুটি বেছে নিন, তারপর চিহ্নিত ঘরে চাপুন। ৩ডি বোর্ডে টেনে ক্যামেরা ঘোরান,"
+" আর স্ক্রল বা পিঞ্চ করে জুম করুন।"
 
 #: templates/games/game.html:27
 msgid "Status"
@@ -618,7 +617,7 @@ msgstr "আমন্ত্রণ"
 
 #: templates/games/game.html:37
 msgid "Send this link to your opponent. The game starts when they join."
-msgstr "এই লিংকটি প্রতিপক্ষকে পাঠান। তিনি যোগ দিলেই খেলা শুরু হবে।"
+msgstr "লিংকটি প্রতিপক্ষকে পাঠান। তিনি যোগ দিলেই খেলা শুরু হবে।"
 
 #: templates/games/game.html:39
 msgid "Invitation link"
@@ -630,7 +629,7 @@ msgstr "কপি"
 
 #: templates/games/game.html:45
 msgid "Cancel room"
-msgstr "রুম বাতিল"
+msgstr "রুম বাতিল করুন"
 
 #: templates/games/game.html:51
 msgid "Result"
@@ -651,24 +650,25 @@ msgstr "বোর্ডের চেহারা"
 
 #: templates/games/game.html:65
 msgid "Pieces"
-msgstr "ঘুঁটি"
+msgstr "গুটি"
 
 #: templates/games/game.html:76
 msgid "You made this game, so you pick the look. Your opponent sees it too."
 msgstr ""
-"খেলাটি আপনি তৈরি করেছেন, তাই চেহারা আপনি বাছবেন। প্রতিপক্ষও এটাই দেখবেন।"
+"খেলাটি আপনি তৈরি করেছেন, তাই চেহারাও আপনিই ঠিক করবেন। প্রতিপক্ষও একই চেহারা "
+"দেখবেন।"
 
 #: templates/games/game.html:81
 msgid "Flip"
-msgstr "উল্টান"
+msgstr "বোর্ড ঘোরান"
 
 #: templates/games/game.html:83
 msgid "Reset camera"
-msgstr "ক্যামেরা আগের মতো"
+msgstr "ক্যামেরা রিসেট"
 
 #: templates/games/game.html:84
 msgid "Claim draw"
-msgstr "ড্র দাবি"
+msgstr "ড্র দাবি করুন"
 
 #: templates/games/game.html:85
 msgid "Resign"
@@ -680,7 +680,7 @@ msgstr "বন্ধুর সঙ্গে দাবা খেলুন"
 
 #: templates/games/home.html:7
 msgid "Pick a speed, send the link, play live. No sign-up needed."
-msgstr "গতি বাছুন, লিংক পাঠান, সরাসরি খেলুন। সাইন আপ লাগবে না।"
+msgstr "গতি বেছে নিন, লিংক পাঠান, সরাসরি খেলুন। সাইন আপ করতে হবে না।"
 
 #: templates/games/home.html:32 templates/games/join.html:16
 msgid "Your name"
@@ -701,13 +701,13 @@ msgstr "১"
 
 #: templates/games/home.html:44
 msgid "Create"
-msgstr "তৈরি"
+msgstr "তৈরি করুন"
 
 #: templates/games/home.html:44
 msgid ""
 "Pick a time control and a colour. You get a private link that only you know."
 msgstr ""
-"সময় ও রঙ বেছে নিন। আপনি একটি ব্যক্তিগত লিংক পাবেন যা শুধু আপনিই জানেন।"
+"সময়সীমা আর রং বেছে নিন। আপনি একটি গোপন লিংক পাবেন, যা শুধু আপনিই জানেন।"
 
 #: templates/games/home.html:45 templates/games/rules.html:26
 msgctxt "step number"
@@ -723,8 +723,8 @@ msgid ""
 "Share it in any chat. The first person to open it and press Join takes the "
 "other seat."
 msgstr ""
-"যেকোনো চ্যাটে শেয়ার করুন। যিনি প্রথমে খুলে যোগ দিন চাপবেন, তিনিই অন্য আসনটি"
-" পাবেন।"
+"যেকোনো চ্যাটে লিংকটি শেয়ার করুন। যিনি প্রথমে লিংকটি খুলে “খেলায় যোগ দিন” "
+"চাপবেন, তিনিই অন্য আসনটি পাবেন।"
 
 #: templates/games/home.html:46 templates/games/rules.html:29
 msgctxt "step number"
@@ -740,8 +740,8 @@ msgid ""
 "Moves show up on both boards instantly. Nobody else can join once both seats"
 " are taken."
 msgstr ""
-"চাল সঙ্গে সঙ্গে দুই বোর্ডেই দেখা যায়। দুটি আসন নেওয়া হয়ে গেলে আর কেউ যোগ "
-"দিতে পারে না।"
+"দুই বোর্ডেই চাল সঙ্গে সঙ্গে দেখা যায়। দুটি আসন পূর্ণ হয়ে গেলে আর কেউ যোগ "
+"দিতে পারবে না।"
 
 #: templates/games/home.html:53
 msgid "Quick start"
@@ -749,7 +749,7 @@ msgstr "দ্রুত শুরু"
 
 #: templates/games/home.html:54
 msgid "One tap makes a game with a random colour. Then send the link."
-msgstr "এক চাপেই যেকোনো রঙে খেলা তৈরি হবে। তারপর লিংক পাঠান।"
+msgstr "এক চাপেই যেকোনো রঙে একটি খেলা তৈরি হবে। তারপর লিংকটি পাঠিয়ে দিন।"
 
 #: templates/games/home.html:77
 msgid "About Chessly"
@@ -760,8 +760,9 @@ msgid ""
 "Chessly is a small, quiet place to play chess with someone you know. There "
 "is no matchmaking and no feed: you make a game, send the link, and play."
 msgstr ""
-"Chessly পরিচিত কারও সঙ্গে দাবা খেলার একটি ছোট, শান্ত জায়গা। এখানে "
-"ম্যাচমেকিং বা ফিড নেই: খেলা তৈরি করুন, লিংক পাঠান, খেলুন।"
+"Chessly হলো চেনা মানুষের সঙ্গে দাবা খেলার একটি ছোট, নিরিবিলি জায়গা। এখানে "
+"অচেনা প্রতিপক্ষ খোঁজা বা ফিডের ঝামেলা নেই: খেলা তৈরি করুন, লিংক পাঠান, "
+"খেলুন।"
 
 #: templates/games/home.html:79
 msgid ""
@@ -769,9 +770,9 @@ msgid ""
 "passant, promotion and draws by repetition. If your connection drops, the "
 "page reconnects and puts you back where you were."
 msgstr ""
-"সার্ভার প্রতিটি চাল পুরো নিয়ম মেনে যাচাই করে, ক্যাসলিং, আঁপাসাঁ, পদোন্নতি ও"
-" পুনরাবৃত্তিতে ড্র সহ। সংযোগ বিচ্ছিন্ন হলে পাতাটি আবার যুক্ত হয়ে আপনাকে "
-"আগের জায়গায় ফিরিয়ে দেয়।"
+"সার্ভার দাবার সব নিয়ম মেনে প্রতিটি চাল যাচাই করে, যেমন ক্যাসলিং, এন পাসাঁ, "
+"বোড়ের উন্নীতকরণ এবং একই অবস্থান বারবার হলে ড্র। সংযোগ বিচ্ছিন্ন হলে পাতাটি "
+"নিজেই আবার যুক্ত হয় এবং আপনাকে আগের জায়গায় ফিরিয়ে দেয়।"
 
 #: templates/games/join.html:3 templates/games/join.html:17
 msgid "Join game"
@@ -779,20 +780,20 @@ msgstr "খেলায় যোগ দিন"
 
 #: templates/games/join.html:7
 msgid "You're invited"
-msgstr "আপনি আমন্ত্রিত"
+msgstr "আপনাকে আমন্ত্রণ জানানো হয়েছে"
 
 #: templates/games/join.html:8
 #, python-format
 msgid "%(name)s wants to play a game."
-msgstr "%(name)s আপনার সঙ্গে খেলতে চান।"
+msgstr "%(name)s আপনার সঙ্গে দাবা খেলতে চান।"
 
 #: templates/games/join.html:10
 msgid "Host"
-msgstr "আয়োজক"
+msgstr "আমন্ত্রণকারী"
 
 #: templates/games/join.html:12
 msgid "You play"
-msgstr "আপনার রঙ"
+msgstr "আপনি খেলবেন"
 
 #: templates/games/rules.html:8
 msgid ""
@@ -801,9 +802,10 @@ msgid ""
 " refused. Castling, en passant and promotion to queen, rook, bishop or "
 "knight all work."
 msgstr ""
-"খেলা FIDE-এর দাবার নিয়ম মেনে চলে। সার্ভার প্রতিটি চাল যাচাই করে, তাই অবৈধ "
-"চাল, পালার বাইরে চাল এবং রাজাকে কিস্তিতে রেখে দেওয়া চাল গ্রহণ করা হয় না। "
-"ক্যাসলিং, আঁপাসাঁ এবং মন্ত্রী, নৌকা, হাতি বা ঘোড়ায় পদোন্নতি সবই চলে।"
+"খেলা চলে FIDE-এর দাবার আইন অনুযায়ী। সার্ভার প্রতিটি চাল যাচাই করে, তাই অবৈধ"
+" চাল, নিজের পালা ছাড়া চাল, কিংবা রাজাকে কিস্তিতে রেখে দেওয়া চাল নেওয়া হয়"
+" না। ক্যাসলিং, এন পাসাঁ এবং বোড়েকে মন্ত্রী, নৌকা, হাতি বা ঘোড়ায় উন্নীত "
+"করা, সবই করা যায়।"
 
 #: templates/games/rules.html:10
 msgid "How games end"
@@ -811,49 +813,50 @@ msgstr "খেলা কীভাবে শেষ হয়"
 
 #: templates/games/rules.html:11
 msgid "Automatically"
-msgstr "নিজে থেকেই"
+msgstr "আপনা-আপনি"
 
 #: templates/games/rules.html:13
 msgid "Checkmate: the checkmated side loses."
-msgstr "কিস্তিমাত: যার রাজা মাত, সে হারে।"
+msgstr "কিস্তিমাত: যার রাজা মাত হয়, সে হারে।"
 
 #: templates/games/rules.html:14
 msgid "Stalemate: draw."
-msgstr "অচলাবস্থা: ড্র।"
+msgstr "স্টেলমেট: ড্র।"
 
 #: templates/games/rules.html:15
 msgid "Insufficient material: draw when neither side can possibly mate."
-msgstr "যথেষ্ট ঘুঁটি নেই: কোনো পক্ষই মাত দিতে না পারলে ড্র।"
+msgstr "পর্যাপ্ত গুটি নেই: কোনো পক্ষেরই মাত দেওয়ার সুযোগ না থাকলে ড্র।"
 
 #: templates/games/rules.html:16
 msgid "Fivefold repetition and the seventy-five-move rule: draw."
-msgstr "পাঁচবার পুনরাবৃত্তি ও পঁচাত্তর চালের নিয়ম: ড্র।"
+msgstr "একই অবস্থান পাঁচবার হলে, কিংবা পঁচাত্তর চালের নিয়মে: ড্র।"
 
 #: templates/games/rules.html:18
 msgid "Only when the player to move claims it"
-msgstr "শুধু যার চাল তিনি দাবি করলে"
+msgstr "শুধু যাঁর চাল, তিনি দাবি করলে"
 
 #: templates/games/rules.html:20
 msgid ""
 "Threefold repetition: when the current position has appeared three times, "
 "press Claim draw."
-msgstr "তিনবার পুনরাবৃত্তি: বর্তমান অবস্থান তিনবার এলে ড্র দাবি চাপুন।"
+msgstr ""
+"একই অবস্থান তিনবার: বর্তমান অবস্থানটি তিনবার হলে “ড্র দাবি করুন” চাপুন।"
 
 #: templates/games/rules.html:21
 msgid ""
 "Fifty-move rule: after fifty moves by each side with no capture or pawn "
 "move, press Claim draw."
 msgstr ""
-"পঞ্চাশ চালের নিয়ম: কোনো ঘুঁটি খাওয়া বা বোড়ের চাল ছাড়া দুই পক্ষের "
-"পঞ্চাশটি করে চালের পর ড্র দাবি চাপুন।"
+"পঞ্চাশ চালের নিয়ম: দুই পক্ষই পঞ্চাশটি করে চাল দিয়েছে, অথচ এর মধ্যে কোনো "
+"গুটি খাওয়া বা বোড়ের চাল হয়নি, তখন “ড্র দাবি করুন” চাপুন।"
 
 #: templates/games/rules.html:23
 msgid "By the players"
-msgstr "খেলোয়াড়দের সিদ্ধান্তে"
+msgstr "খেলোয়াড়ের সিদ্ধান্তে"
 
 #: templates/games/rules.html:24
 msgid "Resign: you lose straight away."
-msgstr "হার মানা: সঙ্গে সঙ্গে আপনি হারবেন।"
+msgstr "হার মানা: সঙ্গে সঙ্গে আপনি হেরে যাবেন।"
 
 #: templates/games/rules.html:24
 msgid "Draw offers: coming soon."
@@ -861,7 +864,7 @@ msgstr "ড্রয়ের প্রস্তাব: শিগগিরই �
 
 #: templates/games/rules.html:26
 msgid "Time controls"
-msgstr "সময় নিয়ন্ত্রণ"
+msgstr "সময়সীমা"
 
 #: templates/games/rules.html:27
 msgid ""
@@ -870,10 +873,10 @@ msgid ""
 "zero you lose, unless your opponent has too little material left to ever "
 "checkmate: then it is a draw."
 msgstr ""
-"<code>5+3</code> মানে প্রত্যেকে পাঁচ মিনিট, আর প্রতিটি চালের পর তিন সেকেন্ড "
-"যোগ হয়। আপনার প্রথম চালের পর আপনার ঘড়ি চলা শুরু করে। সময় শূন্যে পৌঁছালে "
-"আপনি হারবেন, তবে প্রতিপক্ষের কাছে কিস্তিমাত করার মতো ঘুঁটি না থাকলে খেলা ড্র"
-" হবে।"
+"<code>5+3</code> মানে প্রত্যেকে পাঁচ মিনিট পাবেন, আর নিজের প্রতিটি চালের পর "
+"তিন সেকেন্ড যোগ হবে। আপনার প্রথম চালের পর আপনার ঘড়ি চালু হয়। সময় শূন্যে "
+"নামলে আপনি হারবেন, তবে প্রতিপক্ষের কাছে মাত দেওয়ার মতো যথেষ্ট গুটি না থাকলে"
+" খেলা ড্র হবে।"
 
 #: templates/games/rules.html:29
 msgid "Invitations and connections"
@@ -887,10 +890,11 @@ msgid ""
 "itself and restores the game. A dropped connection never counts as "
 "resigning."
 msgstr ""
-"ব্যক্তিগত খেলায় ঢোকার একমাত্র উপায় আমন্ত্রণ লিংক। যিনি প্রথমে খুলে যোগ দিন"
-" চাপবেন, তিনি খালি আসনটি পাবেন; এরপর লিংকটি শুধু দুই খেলোয়াড়কেই আবার ঢুকতে"
-" দেয়। সংযোগ বিচ্ছিন্ন হলে পাতাটি নিজেই আবার যুক্ত হয়ে খেলা ফিরিয়ে আনে। "
-"সংযোগ হারানো কখনো হার মানা হিসেবে ধরা হয় না।"
+"ব্যক্তিগত খেলায় ঢোকার একমাত্র পথ আমন্ত্রণ লিংক। যিনি প্রথমে লিংকটি খুলে "
+"“খেলায় যোগ দিন” চাপবেন, তিনিই খালি আসনটি পাবেন; এরপর এই লিংক দিয়ে শুধু ওই "
+"দুই খেলোয়াড়ই আবার ঢুকতে পারবেন। সংযোগ বিচ্ছিন্ন হলে পাতাটি নিজেই আবার "
+"যুক্ত হয়ে খেলাটি ফিরিয়ে আনে। সংযোগ বিচ্ছিন্ন হওয়াকে কখনো হার মানা হিসেবে "
+"ধরা হয় না।"
 
 #: templates/games/rules.html:32
 msgctxt "step number"
@@ -907,9 +911,9 @@ msgid ""
 "the camera and pinch or scroll to zoom; Reset camera brings it back. Switch "
 "to the flat 2D board at any time."
 msgstr ""
-"একটি ঘুঁটিতে চাপুন, তারপর চিহ্নিত কোনো ঘরে চাপুন। ৩ডি-তে টেনে ক্যামেরা "
-"ঘোরাতে এবং পিঞ্চ বা স্ক্রল করে জুম করতে পারেন; ক্যামেরা আগের মতো চাপলে ফিরে "
-"আসে। যেকোনো সময় সমতল ২ডি বোর্ডে যেতে পারেন।"
+"একটি গুটি বেছে নিন, তারপর চিহ্নিত কোনো ঘরে চাপুন। ৩ডি বোর্ডে টেনে ক্যামেরা "
+"ঘোরাতে পারেন, আর পিঞ্চ বা স্ক্রল করে জুম করতে পারেন; “ক্যামেরা রিসেট” চাপলে "
+"আগের অবস্থায় ফিরে আসবে। যেকোনো সময় সমতল ২ডি বোর্ডেও যেতে পারেন।"
 
 #: templates/games/rules.html:34
 msgid ""
@@ -917,9 +921,9 @@ msgid ""
 "glass, marble or metal) and the board design from the game page. Both "
 "players see the change straight away."
 msgstr ""
-"যিনি খেলা তৈরি করেছেন তিনি খেলার পাতা থেকে ঘুঁটির সেট (সাদা-কালো, কাঠ, কাচ, "
-"মার্বেল বা ধাতু) ও বোর্ডের নকশা বদলাতে পারেন। দুই খেলোয়াড়ই সঙ্গে সঙ্গে "
-"পরিবর্তন দেখতে পান।"
+"যিনি খেলাটি তৈরি করেছেন, তিনি খেলার পাতা থেকেই গুটির সেট (সাদা-কালো, কাঠ, "
+"কাচ, মার্বেল বা ধাতু) আর বোর্ডের নকশা বদলাতে পারেন। দুই খেলোয়াড়ই সঙ্গে "
+"সঙ্গে পরিবর্তনটি দেখতে পাবেন।"
 
 #: templates/games/rules.html:36
 msgctxt "step number"
@@ -928,7 +932,7 @@ msgstr "৫"
 
 #: templates/games/rules.html:37
 msgid "Use the language menu at the top of the page to choose your language."
-msgstr "আপনার ভাষা বেছে নিতে পাতার ওপরের ভাষা মেনু ব্যবহার করুন।"
+msgstr "পাতার ওপরের ভাষা মেনু থেকে আপনার ভাষা বেছে নিন।"
 
 #: templates/games/unavailable.html:3
 msgid "Game unavailable"

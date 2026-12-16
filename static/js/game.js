@@ -428,14 +428,44 @@ function confirmInline(btn, prompt) {
     return false
 }
 
+// navigator.clipboard only exists on secure pages (https or localhost). On a
+// LAN address such as http://192.168.x.x it is undefined, so fall back to the
+// older execCommand("copy"), which works on plain http too.
+function legacyCopy(text) {
+    const ta = document.createElement("textarea")
+    ta.value = text
+    ta.setAttribute("readonly", "")
+    ta.style.position = "fixed"
+    ta.style.top = "0"
+    ta.style.left = "0"
+    ta.style.opacity = "0"
+    document.body.appendChild(ta)
+    ta.focus()
+    ta.select()
+    ta.setSelectionRange(0, text.length)
+    let ok = false
+    try { ok = document.execCommand("copy") } catch { ok = false }
+    ta.remove()
+    return ok
+}
+
+async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true } catch { /* fall through */ }
+    }
+    return legacyCopy(text)
+}
+
 $("copy-btn").addEventListener("click", async () => {
     const input = $("invite-url")
-    try {
-        await navigator.clipboard.writeText(input.value)
-        $("copy-msg").textContent = t("copied")
-    } catch {
+    const msg = $("copy-msg")
+    if (await copyText(input.value)) {
+        msg.textContent = t("copied")
+    } else {
+        input.focus()
         input.select()
-        $("copy-msg").textContent = t("copy_failed")
+        input.setSelectionRange(0, input.value.length)
+        msg.textContent = t("copy_failed")
     }
 })
 
