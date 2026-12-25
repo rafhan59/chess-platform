@@ -38,10 +38,6 @@ msgstr "আপনার রং"
 msgid "Your name (optional)"
 msgstr "আপনার নাম (ঐচ্ছিক)"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "অতিথি"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "এই খেলায় ঢোকার অনুমতি আপনার নেই।"
@@ -949,3 +945,21 @@ msgstr "নতুন খেলা শুরু করুন"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "বিজ্ঞাপন"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "সময়ের সীমা নেই"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "প্রত্যেকে %(minutes)s মিনিট"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "বাড়তি সময় নেই"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "প্রতি চালে +%(seconds)s সেকেন্ড"

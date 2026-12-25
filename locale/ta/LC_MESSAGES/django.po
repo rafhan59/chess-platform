@@ -37,10 +37,6 @@ msgstr "ஆடும் நிறம்"
 msgid "Your name (optional)"
 msgstr "உங்கள் பெயர் (விருப்பம்)"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "விருந்தினர்"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "இந்த ஆட்டத்தைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
@@ -970,3 +966,21 @@ msgstr "புதிய ஆட்டத்தைத் தொடங்கு"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "விளம்பரம்"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "நேர வரம்பு இல்லை"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "ஒவ்வொருவருக்கும் %(minutes)s நிமிடம்"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "கூடுதல் நேரம் இல்லை"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "ஒரு நகர்வுக்கு +%(seconds)s விநாடி"

@@ -37,10 +37,6 @@ msgstr "Jouer les"
 msgid "Your name (optional)"
 msgstr "Votre nom (facultatif)"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "Invité"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "Vous n'avez pas accès à cette partie."
@@ -959,3 +955,21 @@ msgstr "Commencer une nouvelle partie"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "Publicité"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "Sans limite de temps"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "%(minutes)s min chacun"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "Sans temps ajouté"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "+%(seconds)s s par coup"

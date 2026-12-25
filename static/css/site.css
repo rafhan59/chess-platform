@@ -426,6 +426,21 @@ html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span small { font-size
   html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span small { font-size: .56rem; }
 }
 
+/* time cards: speed, category, then what the two numbers mean */
+.keys.times span { height: 100%; padding: .65rem .3rem; justify-content: flex-start; }
+.keys.times em { margin-top: .4rem; font-style: normal; font-size: .74rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.keys.times input:checked + span em { color: #fff; }
+html:is(:lang(bn), :lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my)) .keys.times em { line-height: 1.55; }
+html[lang="bn"] .keys.times em { font-size: .88rem; }
+@media (max-width: 640px) {
+  .keys.times { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .keys.times span b { font-size: 1.1rem; }
+  html .keys.times span small { font-size: .7rem; }
+  html[lang="bn"] .keys.times span small { font-size: .88rem; }
+  .keys.times em { font-size: .8rem; }
+  html[lang="bn"] .keys.times em { font-size: .95rem; }
+}
+
 /* language menu */
 .lang-menu { position: relative; }
 .lang-menu > summary { list-style: none; user-select: none; }

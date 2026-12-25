@@ -37,10 +37,6 @@ msgstr "किस रंग से खेलें"
 msgid "Your name (optional)"
 msgstr "आपका नाम (वैकल्पिक)"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "मेहमान"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "आपको इस खेल की अनुमति नहीं है।"
@@ -948,3 +944,21 @@ msgstr "नया खेल शुरू करें"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "विज्ञापन"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "समय की कोई सीमा नहीं"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "हर खिलाड़ी को %(minutes)s मिनट"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "अतिरिक्त समय नहीं"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "हर चाल पर +%(seconds)s सेकंड"

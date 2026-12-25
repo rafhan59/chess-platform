@@ -37,10 +37,6 @@ msgstr "手番の色"
 msgid "Your name (optional)"
 msgstr "名前（任意）"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "ゲスト"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "この対局にはアクセスできません。"
@@ -913,3 +909,21 @@ msgstr "新しい対局を始める"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "広告"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "時間は無制限"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "各%(minutes)s分"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "加算なし"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "1手ごとに+%(seconds)s秒"

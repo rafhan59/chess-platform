@@ -17,7 +17,7 @@ class CreateGameForm(forms.Form):
         widget=forms.RadioSelect,
     )
     display_name = forms.CharField(max_length=40, required=False, label=_("Your name (optional)"),
-                                   widget=forms.TextInput(attrs={"placeholder": _("Guest"), "autocomplete": "nickname"}))
+                                   widget=forms.TextInput(attrs={"placeholder": _("Your name"), "autocomplete": "nickname"}))
 
 
 class JoinGameForm(forms.Form):

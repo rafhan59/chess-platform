@@ -37,10 +37,6 @@ msgstr "내 색"
 msgid "Your name (optional)"
 msgstr "이름 (선택)"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "게스트"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "이 대국에 접근할 수 없습니다."
@@ -917,3 +913,21 @@ msgstr "새 대국 시작"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "광고"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "시간 무제한"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "각자 %(minutes)s분"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "추가 시간 없음"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "한 수마다 +%(seconds)s초"

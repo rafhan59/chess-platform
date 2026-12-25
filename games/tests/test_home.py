@@ -1,0 +1,15 @@
+from django.test import TestCase
+
+
+class HomeTimeCardTests(TestCase):
+    def test_cards_say_what_the_numbers_mean(self):
+        page = self.client.get("/")
+        for text in ("1 min each<br>No extra time", "2 min each<br>+1 sec per move",
+                     "15 min each<br>+10 sec per move", "<em>No time limit</em>"):
+            self.assertContains(page, text)
+
+    def test_cards_and_name_placeholder_are_translated(self):
+        self.client.cookies["django_language"] = "bn"
+        page = self.client.get("/")
+        self.assertContains(page, "প্রত্যেকে ১৫ মিনিট<br>প্রতি চালে +১০ সেকেন্ড")
+        self.assertContains(page, 'placeholder="আপনার নাম"')

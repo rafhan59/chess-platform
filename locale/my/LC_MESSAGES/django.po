@@ -37,10 +37,6 @@ msgstr "ကစားမည့်အရောင်"
 msgid "Your name (optional)"
 msgstr "သင့်အမည် (မဖြစ်မနေမဟုတ်)"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "ဧည့်သည်"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "ဤပွဲကို သင်ဝင်ရောက်ခွင့်မရှိပါ။"
@@ -960,3 +956,21 @@ msgstr "ပွဲအသစ်စတင်ရန်"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "ကြော်ငြာ"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "အချိန်ကန့်သတ်ချက်မရှိ"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "တစ်ဦးလျှင် %(minutes)s မိနစ်"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "အပိုချိန်မရှိ"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "တစ်ကွက်လျှင် +%(seconds)s စက္ကန့်"

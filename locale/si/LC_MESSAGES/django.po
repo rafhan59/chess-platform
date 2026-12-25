@@ -37,10 +37,6 @@ msgstr "ක්‍රීඩා කරන වර්ණය"
 msgid "Your name (optional)"
 msgstr "ඔබගේ නම (අත්‍යවශ්‍ය නැත)"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "අමුත්තා"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "ඔබට මෙම ක්‍රීඩාවට ප්‍රවේශය නැත."
@@ -953,3 +949,21 @@ msgstr "නව ක්‍රීඩාවක් අරඹන්න"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "දැන්වීම"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "කාල සීමාවක් නැත"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "එක් අයෙකුට විනාඩි %(minutes)s"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "අමතර කාලයක් නැත"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "පියවරකට තත්පර +%(seconds)s"

@@ -11,11 +11,12 @@
     {{ form.non_field_errors }}
     <fieldset>
       <legend class="legend">{% translate "Time" %}</legend>
-      <div class="keys">
+      <div class="keys times">
         {% for tc in presets %}
         <label>
           <input type="radio" name="time_control" value="{{ tc.key }}" {% if form.time_control.value == tc.key %}checked{% endif %}>
-          <span><b>{% if tc.base_seconds %}{{ tc.key }}{% else %}∞{% endif %}</b><small>{{ tc.category_label }}</small></span>
+          <span><b>{% if tc.base_seconds %}{{ tc.key }}{% else %}∞{% endif %}</b><small>{{ tc.category_label }}</small>
+            <em>{{ tc.base_text }}{% if tc.increment_text %}<br>{{ tc.increment_text }}{% endif %}</em></span>
         </label>
         {% endfor %}
       </div>

@@ -1,10 +1,18 @@
 """Time-control presets. `5+3` means 5 minutes per player plus 3 seconds per move."""
 from dataclasses import dataclass
 
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import get_language, gettext, gettext_lazy as _
 
 CATEGORY_LABELS = {"bullet": _("Bullet"), "blitz": _("Blitz"), "rapid": _("Rapid"),
                    "classical": _("Classical"), "unlimited": _("No clock")}
+
+# Languages whose texts on this site use their own digits.
+NATIVE_DIGITS = {"bn": "০১২৩৪৫৬৭৮৯", "my": "၀၁၂၃၄၅၆၇၈၉"}
+
+
+def _number(n):
+    digits = NATIVE_DIGITS.get(get_language())
+    return "".join(digits[int(d)] for d in str(n)) if digits else str(n)
 
 
 @dataclass(frozen=True)
@@ -31,6 +39,22 @@ class TimeControl:
     @property
     def category_label(self):
         return CATEGORY_LABELS[self.category]
+
+    @property
+    def base_text(self):
+        """What the first number means, e.g. "5 min each"."""
+        if self.base_seconds is None:
+            return gettext("No time limit")
+        return gettext("%(minutes)s min each") % {"minutes": _number(self.base_seconds // 60)}
+
+    @property
+    def increment_text(self):
+        """What the second number means, e.g. "+3 sec per move". Empty without a clock."""
+        if self.base_seconds is None:
+            return ""
+        if not self.increment_seconds:
+            return gettext("No extra time")
+        return gettext("+%(seconds)s sec per move") % {"seconds": _number(self.increment_seconds)}
 
 
 PRESETS = [

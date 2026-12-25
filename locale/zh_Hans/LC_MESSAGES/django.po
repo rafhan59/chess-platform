@@ -37,10 +37,6 @@ msgstr "执棋颜色"
 msgid "Your name (optional)"
 msgstr "你的名字（可选）"
 
-#: games/forms.py:20
-msgid "Guest"
-msgstr "游客"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "你无权访问这局棋。"
@@ -909,3 +905,21 @@ msgstr "开始新对局"
 #: templates/includes/ad_slot.html:8 templates/includes/ad_slot.html:9
 msgid "Advertisement"
 msgstr "广告"
+
+#: games/timecontrols.py
+msgid "No time limit"
+msgstr "不限时间"
+
+#: games/timecontrols.py
+#, python-format
+msgid "%(minutes)s min each"
+msgstr "每方%(minutes)s分钟"
+
+#: games/timecontrols.py
+msgid "No extra time"
+msgstr "不加时"
+
+#: games/timecontrols.py
+#, python-format
+msgid "+%(seconds)s sec per move"
+msgstr "每步加%(seconds)s秒"
