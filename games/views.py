@@ -36,13 +36,16 @@ _PATTERNS = {
     "classical": "1111 1001 1001 1111",
     "unlimited": "0000 0110 0110 0000",
 }
+_CELLS = {slug: ["hot" if ch == "1" else ("on" if i % 2 == (i // 4) % 2 else "")
+                 for i, ch in enumerate(pattern.replace(" ", ""))]
+          for slug, pattern in _PATTERNS.items()}
 for _m in QUICK_MODES:
-    _m["cells"] = ["hot" if ch == "1" else ("on" if i % 2 == (i // 4) % 2 else "")
-                   for i, ch in enumerate(_PATTERNS[_m["slug"]].replace(" ", ""))]
+    _m["cells"] = _CELLS[_m["slug"]]
+TIME_CARDS = [{"tc": tc, "cells": _CELLS[tc.category]} for tc in timecontrols.PRESETS]
 
 
 def _home_context(form):
-    return {"form": form, "presets": timecontrols.PRESETS, "modes": QUICK_MODES}
+    return {"form": form, "time_cards": TIME_CARDS, "modes": QUICK_MODES}
 
 
 def ads_txt(request):

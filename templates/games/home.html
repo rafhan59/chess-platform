@@ -11,14 +11,18 @@
     {{ form.non_field_errors }}
     <fieldset>
       <legend class="legend">{% translate "Time" %}</legend>
-      <div class="keys times">
-        {% for tc in presets %}
-        <label>
+      <div class="times">
+        {% for card in time_cards %}{% with tc=card.tc %}
+        <label class="card mode time-card">
           <input type="radio" name="time_control" value="{{ tc.key }}" {% if form.time_control.value == tc.key %}checked{% endif %}>
-          <span><b>{% if tc.base_seconds %}{{ tc.key }}{% else %}∞{% endif %}</b><small>{{ tc.category_label }}</small>
-            <em>{{ tc.base_text }}{% if tc.increment_text %}<br>{{ tc.increment_text }}{% endif %}</em></span>
+          <span class="thumb {{ tc.category }}" aria-hidden="true"><span class="mini">{% for c in card.cells %}<i class="{{ c }}"></i>{% endfor %}</span></span>
+          <span class="info">
+            <b class="name">{{ tc.category_label }}</b>
+            <span class="meaning">{{ tc.base_text }}{% if tc.increment_text %}<br>{{ tc.increment_text }}{% endif %}</span>
+            <span class="speed">{% if tc.base_seconds %}{{ tc.key }}{% else %}∞{% endif %}</span>
+          </span>
         </label>
-        {% endfor %}
+        {% endwith %}{% endfor %}
       </div>
     </fieldset>
     <div class="row">

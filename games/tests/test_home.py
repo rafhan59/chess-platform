@@ -5,7 +5,7 @@ class HomeTimeCardTests(TestCase):
     def test_cards_say_what_the_numbers_mean(self):
         page = self.client.get("/")
         for text in ("1 min each<br>No extra time", "2 min each<br>+1 sec per move",
-                     "15 min each<br>+10 sec per move", "<em>No time limit</em>"):
+                     "15 min each<br>+10 sec per move", ">No time limit</span>"):
             self.assertContains(page, text)
 
     def test_cards_and_name_placeholder_are_translated(self):
@@ -13,3 +13,6 @@ class HomeTimeCardTests(TestCase):
         page = self.client.get("/")
         self.assertContains(page, "প্রত্যেকে ১৫ মিনিট<br>প্রতি চালে +১০ সেকেন্ড")
         self.assertContains(page, 'placeholder="আপনার নাম"')
+
+    def test_stylesheet_address_changes_with_its_content(self):
+        self.assertRegex(self.client.get("/").content.decode(), r'href="/static/css/site\.css\?v=[0-9a-f]{8}"')

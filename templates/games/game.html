@@ -4,7 +4,14 @@
 {% block head %}
 <link rel="stylesheet" href="{% static 'vendor/cm-chessboard/assets/chessboard.css' %}">
 <link rel="stylesheet" href="{% static 'vendor/cm-chessboard/assets/extensions/markers/markers.css' %}">
-<script type="importmap">{"imports": {"three": "{% static 'vendor/three/three.module.js' %}", "three/addons/": "{% static 'vendor/three/addons/' %}"}}</script>
+{# The js/ entries give the scripts that game.js imports a versioned address too. #}
+<script type="importmap">{"imports": {
+  "three": "{% static 'vendor/three/three.module.js' %}",
+  "three/addons/": "{% static 'vendor/three/addons/' %}",
+  "/static/js/effects.js": "{% static 'js/effects.js' %}",
+  "/static/js/board2d.js": "{% static 'js/board2d.js' %}",
+  "/static/js/board3d.js": "{% static 'js/board3d.js' %}"
+}}</script>
 {% endblock %}
 {% block content %}
 <div class="game-layout">

@@ -332,7 +332,7 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
   .modes { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 960px) {
-  .game-layout { grid-template-columns: 1fr; }
+  .game-layout { grid-template-columns: minmax(0, 1fr); }
   .board.board-3d { aspect-ratio: 1 / 1.02; }
   .moves { max-height: 180px; }
 }
@@ -426,19 +426,34 @@ html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span small { font-size
   html:is(:lang(ta), :lang(ml), :lang(si), :lang(my)) .keys span small { font-size: .56rem; }
 }
 
-/* time cards: speed, category, then what the two numbers mean */
-.keys.times span { height: 100%; padding: .65rem .3rem; justify-content: flex-start; }
-.keys.times em { margin-top: .4rem; font-style: normal; font-size: .74rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
-.keys.times input:checked + span em { color: #fff; }
-html:is(:lang(bn), :lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my)) .keys.times em { line-height: 1.55; }
-html[lang="bn"] .keys.times em { font-size: .88rem; }
-@media (max-width: 640px) {
-  .keys.times { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .keys.times span b { font-size: 1.1rem; }
-  html .keys.times span small { font-size: .7rem; }
-  html[lang="bn"] .keys.times span small { font-size: .88rem; }
-  .keys.times em { font-size: .8rem; }
-  html[lang="bn"] .keys.times em { font-size: .95rem; }
+/* time cards: the Quick start card as a radio option. Pattern, name, what the numbers mean, speed. */
+.play-card { max-width: 900px; }
+.times { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; text-align: start; }
+.time-card { position: relative; min-width: 0; cursor: pointer; user-select: none; }
+.time-card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.time-card .thumb { aspect-ratio: 2 / 1; }
+.time-card .thumb .mini { width: 40%; }
+.time-card .info { padding: .75rem .8rem .8rem; }
+.time-card .name { color: var(--ink); font-weight: 800; font-size: .92rem; line-height: 1.3; text-transform: uppercase; letter-spacing: .03em; }
+.time-card .meaning { flex: 1; margin-bottom: .6rem; font-size: .8rem; line-height: 1.5; color: var(--muted); }
+.time-card .speed { display: grid; place-items: center; min-height: 36px; border: 2px solid var(--green); border-radius: var(--r);
+  color: var(--green-dark); font-weight: 800; font-size: .92rem; line-height: 1; font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .time-card .speed { color: var(--green); }
+.time-card:has(input:checked) { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); }
+.time-card input:checked ~ .info .speed, [data-theme="dark"] .time-card input:checked ~ .info .speed { background: var(--green); color: #fff; }
+.time-card:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--green) 55%, transparent); outline-offset: 4px; }
+html:is(:lang(bn), :lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my)) .time-card .name { letter-spacing: 0; text-transform: none; }
+html:is(:lang(bn), :lang(hi), :lang(ta), :lang(ml), :lang(si), :lang(my)) .time-card .meaning { line-height: 1.6; }
+html[lang="bn"] .time-card .name { font-size: 1.1rem; }
+html[lang="bn"] .time-card .meaning { font-size: .92rem; }
+@media (max-width: 860px) {
+  .times { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 400px) {
+  .topbar .wrap, .topbar nav { gap: .3rem; }
+  .topbar .icon-btn { min-width: 36px; padding: 0 .5rem; }
+  .logo { font-size: 1rem; gap: .4rem; }
+  .logo-mark { width: 30px; height: 30px; }
 }
 
 /* language menu */
