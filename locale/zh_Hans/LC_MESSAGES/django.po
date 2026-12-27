@@ -33,10 +33,6 @@ msgstr "黑方"
 msgid "Play as"
 msgstr "执棋颜色"
 
-#: games/forms.py:19 games/forms.py:24
-msgid "Your name (optional)"
-msgstr "你的名字（可选）"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "你无权访问这局棋。"
@@ -496,30 +492,6 @@ msgstr "加入尝试次数过多，请等一分钟。"
 msgid "The room was cancelled."
 msgstr "房间已取消。"
 
-#: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:58
-#: templates/base.html:60
-msgid "Sign in"
-msgstr "登录"
-
-#: templates/accounts/login.html:13
-#, python-format
-msgid ""
-"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
-"a guest."
-msgstr "还没有账号？<a href=\"%(signup_url)s\">注册一个</a>。你也可以以游客身份下棋。"
-
-#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
-#: templates/accounts/signup.html:12
-msgid "Create account"
-msgstr "注册账号"
-
-#: templates/accounts/signup.html:8
-msgid ""
-"An account keeps your games across devices. Games you played as a guest in "
-"this browser come with you."
-msgstr "有了账号，你的对局可以在各个设备间同步。你在此浏览器以游客身份下过的棋也会一并保留。"
-
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
@@ -546,10 +518,6 @@ msgstr "切换浅色或深色主题"
 #: templates/base.html:52
 msgid "Light or dark"
 msgstr "浅色或深色"
-
-#: templates/base.html:56
-msgid "Sign out"
-msgstr "退出登录"
 
 #: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
@@ -670,6 +638,10 @@ msgstr "选择用时，发送链接，实时对弈。无需注册。"
 msgid "Your name"
 msgstr "你的名字"
 
+#: games/forms.py
+msgid "Please enter your name."
+msgstr "请输入你的名字。"
+
 #: templates/games/home.html:34
 msgid "Create game"
 msgstr "创建对局"
@@ -727,8 +699,8 @@ msgid "Quick start"
 msgstr "快速开始"
 
 #: templates/games/home.html:54
-msgid "One tap makes a game with a random colour. Then send the link."
-msgstr "一键创建随机颜色的对局，然后发送链接。"
+msgid "Enter your name above, then one tap makes a game with a random colour."
+msgstr "先在上方填写你的名字，然后一键即可创建随机颜色的对局。"
 
 #: templates/games/home.html:77
 msgid "About Chessly"

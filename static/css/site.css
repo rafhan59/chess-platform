@@ -114,6 +114,7 @@ input[type=text], input[type=password], input:not([type]), select {
 }
 input:focus { outline: none; border-color: var(--green); background: var(--card); }
 input::placeholder { color: var(--muted); }
+input[data-required] { scroll-margin-top: 7rem; } /* keep the label in view when the browser jumps to a missing name */
 label { display: block; }
 .field { display: flex; flex-direction: column; gap: .4rem; }
 .field > span:not(.helptext), .legend { font-size: .78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }

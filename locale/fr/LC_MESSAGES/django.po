@@ -33,10 +33,6 @@ msgstr "Noirs"
 msgid "Play as"
 msgstr "Jouer les"
 
-#: games/forms.py:19 games/forms.py:24
-msgid "Your name (optional)"
-msgstr "Votre nom (facultatif)"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "Vous n'avez pas accès à cette partie."
@@ -501,34 +497,6 @@ msgstr "Trop de tentatives. Patientez une minute."
 msgid "The room was cancelled."
 msgstr "La salle a été annulée."
 
-#: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:58
-#: templates/base.html:60
-msgid "Sign in"
-msgstr "Se connecter"
-
-#: templates/accounts/login.html:13
-#, python-format
-msgid ""
-"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
-"a guest."
-msgstr ""
-"Pas de compte ? <a href=\"%(signup_url)s\">Créez-en un</a>. Vous pouvez "
-"aussi jouer en invité."
-
-#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
-#: templates/accounts/signup.html:12
-msgid "Create account"
-msgstr "Créer un compte"
-
-#: templates/accounts/signup.html:8
-msgid ""
-"An account keeps your games across devices. Games you played as a guest in "
-"this browser come with you."
-msgstr ""
-"Un compte garde vos parties sur tous vos appareils. Les parties jouées en "
-"invité dans ce navigateur vous suivent."
-
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
@@ -557,10 +525,6 @@ msgstr "Basculer entre thème clair et sombre"
 #: templates/base.html:52
 msgid "Light or dark"
 msgstr "Clair ou sombre"
-
-#: templates/base.html:56
-msgid "Sign out"
-msgstr "Se déconnecter"
 
 #: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
@@ -687,6 +651,10 @@ msgstr ""
 msgid "Your name"
 msgstr "Votre nom"
 
+#: games/forms.py
+msgid "Please enter your name."
+msgstr "Veuillez saisir votre nom."
+
 #: templates/games/home.html:34
 msgid "Create game"
 msgstr "Créer une partie"
@@ -750,10 +718,8 @@ msgid "Quick start"
 msgstr "Démarrage rapide"
 
 #: templates/games/home.html:54
-msgid "One tap makes a game with a random colour. Then send the link."
-msgstr ""
-"Un seul geste crée une partie avec une couleur au hasard. Envoyez ensuite le"
-" lien."
+msgid "Enter your name above, then one tap makes a game with a random colour."
+msgstr "Saisissez d’abord votre nom plus haut, puis un seul geste crée une partie avec une couleur au hasard."
 
 #: templates/games/home.html:77
 msgid "About Chessly"

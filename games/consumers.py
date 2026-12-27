@@ -15,7 +15,7 @@ Outbound messages (JSON): {"type": <event>, ...}
   player_connected, player_present, player_disconnected, error {code, message},
   voice {color, kind, peer, to, data}, voice_config {ice_servers}
 
-Who is speaking is decided by the session/user on the connection, never by the payload.
+Who is speaking is decided by the session on the connection, never by the payload.
 Business rules live in games.services; this class only translates messages.
 """
 import asyncio

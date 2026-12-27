@@ -7,16 +7,12 @@ from django.db import models
 class Player(models.Model):
     """A person who can sit at a chessboard.
 
-    Two kinds exist:
-    * Guest players: created for an anonymous browser. The Player id is kept in the
-      server-side Django session, so the browser only holds the signed session cookie.
-    * Account players: linked to a Django user, so history follows them across devices.
-
-    When a guest signs in, their guest Player is attached to the account
-    (see `accounts.identity.attach_guest_to_user`).
+    Created when a visitor gives their name to create or join a game. The Player id is
+    kept in the server-side Django session, so the browser only holds the session cookie.
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    # Unused since sign-in was removed; kept so older players' account links are not lost.
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         null=True,
@@ -30,10 +26,6 @@ class Player(models.Model):
 
     class Meta:
         indexes = [models.Index(fields=["created_at"])]
-
-    @property
-    def is_guest(self):
-        return self.user_id is None
 
     def __str__(self):
         return self.display_name

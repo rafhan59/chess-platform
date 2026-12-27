@@ -33,10 +33,6 @@ msgstr "கருப்பு"
 msgid "Play as"
 msgstr "ஆடும் நிறம்"
 
-#: games/forms.py:19 games/forms.py:24
-msgid "Your name (optional)"
-msgstr "உங்கள் பெயர் (விருப்பம்)"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "இந்த ஆட்டத்தைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
@@ -504,34 +500,6 @@ msgstr "சேர அதிக முயற்சிகள். ஒரு நி�
 msgid "The room was cancelled."
 msgstr "அறை ரத்து செய்யப்பட்டது."
 
-#: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:58
-#: templates/base.html:60
-msgid "Sign in"
-msgstr "உள்நுழை"
-
-#: templates/accounts/login.html:13
-#, python-format
-msgid ""
-"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
-"a guest."
-msgstr ""
-"கணக்கு இல்லையா? <a href=\"%(signup_url)s\">ஒன்றை உருவாக்குங்கள்</a>. "
-"விருந்தினராகவும் விளையாடலாம்."
-
-#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
-#: templates/accounts/signup.html:12
-msgid "Create account"
-msgstr "கணக்கை உருவாக்கு"
-
-#: templates/accounts/signup.html:8
-msgid ""
-"An account keeps your games across devices. Games you played as a guest in "
-"this browser come with you."
-msgstr ""
-"கணக்கு இருந்தால் உங்கள் ஆட்டங்கள் எல்லா சாதனங்களிலும் இருக்கும். இந்த "
-"உலாவியில் விருந்தினராக ஆடிய ஆட்டங்களும் உங்களுடன் வரும்."
-
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
@@ -560,10 +528,6 @@ msgstr "வெளிர் அல்லது இருண்ட தீமை �
 #: templates/base.html:52
 msgid "Light or dark"
 msgstr "வெளிர் அல்லது இருள்"
-
-#: templates/base.html:56
-msgid "Sign out"
-msgstr "வெளியேறு"
 
 #: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
@@ -693,6 +657,10 @@ msgstr ""
 msgid "Your name"
 msgstr "உங்கள் பெயர்"
 
+#: games/forms.py
+msgid "Please enter your name."
+msgstr "உங்கள் பெயரை உள்ளிடுங்கள்."
+
 #: templates/games/home.html:34
 msgid "Create game"
 msgstr "ஆட்டத்தை உருவாக்கு"
@@ -756,10 +724,8 @@ msgid "Quick start"
 msgstr "விரைவுத் தொடக்கம்"
 
 #: templates/games/home.html:54
-msgid "One tap makes a game with a random colour. Then send the link."
-msgstr ""
-"ஒரே தட்டலில் ஏதேனும் ஒரு நிறத்துடன் ஆட்டம் உருவாகும். பிறகு இணைப்பை "
-"அனுப்புங்கள்."
+msgid "Enter your name above, then one tap makes a game with a random colour."
+msgstr "முதலில் மேலே உங்கள் பெயரை உள்ளிடுங்கள், பிறகு ஒரே தட்டலில் ஏதேனும் ஒரு நிறத்துடன் ஆட்டம் உருவாகும்."
 
 #: templates/games/home.html:77
 msgid "About Chessly"

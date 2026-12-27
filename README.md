@@ -45,7 +45,7 @@ Player A browser ──WebSocket──► Django Channels consumer (games/consum
 | `config/settings/{base,dev,test,prod}.py` | Settings; secrets and URLs from env vars |
 | `config/asgi.py` | HTTP → Django, WebSocket → Channels (Origin check + session auth) |
 | `config/logfilters.py` | Redacts invitation tokens from all logs |
-| `accounts/models.py` | `Player`: guest (session-bound) or linked to a user account |
+| `accounts/models.py` | `Player`: a name bound to a browser session (no sign-in) |
 | `accounts/identity.py` | Finds the Player for a request or WebSocket |
 | `games/models.py` | `Game`, `Move`, `GameEvent`, `DrawOffer` with DB constraints |
 | `games/rules.py` | python-chess wrapper: legality, automatic endings, draw claims |
@@ -158,8 +158,9 @@ Before enabling ads for visitors in the EU/UK you need a Google-certified consen
 
 ## Decisions and policies
 
-* **Guests:** each browser gets a server-side `Player` whose id lives in the Django session
-  (signed, HttpOnly cookie). Signing up attaches the guest's games to the new account.
+* **No sign-in:** players only give a name, which is required to create or join a game. Each
+  browser gets a server-side `Player` whose id lives in the Django session (HttpOnly cookie), so
+  the seat belongs to that browser. Django accounts exist only for `/admin/`.
 * **Invitation tokens:** 192-bit `secrets.token_urlsafe`, only the SHA-256 hash is stored. The
   WebSocket uses the internal game UUID, which is useless without a seat. Rooms expire after
   `CHESS_INVITE_TTL_HOURS` (24) while waiting; the creator can cancel a waiting room.
@@ -187,7 +188,7 @@ Before enabling ads for visitors in the EU/UK you need a Google-certified consen
 | Rate limits (create, join, socket messages), message size limit | Implemented, tested |
 | Token redaction in logs | Implemented, tested (dev server; daphne CLI access log: see limitations) |
 | Board UI: orientation, click/drag/touch, legal-move dots, last move, check, promotion dialog, flip | Implemented, checked in headless Chrome (desktop + mobile size) |
-| Sign up / sign in / sign out | Implemented (basic) |
+| Play by name, no sign-in (name required to create and join) | Implemented, tested |
 | Clocks, increments, time forfeits, timeout vs insufficient material | **Done**: server-side clocks, each side's clock starts after its first move, server timer ends the game on time |
 | Voice chat between the two players | Implemented, tested between two browsers; the TURN relay path needs a real key to test |
 | Draw offers / accept / withdraw | **Pending (Phase 5)**: model exists |

@@ -33,10 +33,6 @@ msgstr "흑"
 msgid "Play as"
 msgstr "내 색"
 
-#: games/forms.py:19 games/forms.py:24
-msgid "Your name (optional)"
-msgstr "이름 (선택)"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "이 대국에 접근할 수 없습니다."
@@ -496,30 +492,6 @@ msgstr "참가 시도가 너무 많습니다. 1분만 기다려 주세요."
 msgid "The room was cancelled."
 msgstr "방이 취소되었습니다."
 
-#: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:58
-#: templates/base.html:60
-msgid "Sign in"
-msgstr "로그인"
-
-#: templates/accounts/login.html:13
-#, python-format
-msgid ""
-"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
-"a guest."
-msgstr "계정이 없나요? <a href=\"%(signup_url)s\">계정 만들기</a>. 게스트로도 플레이할 수 있습니다."
-
-#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
-#: templates/accounts/signup.html:12
-msgid "Create account"
-msgstr "계정 만들기"
-
-#: templates/accounts/signup.html:8
-msgid ""
-"An account keeps your games across devices. Games you played as a guest in "
-"this browser come with you."
-msgstr "계정이 있으면 모든 기기에서 대국 기록이 유지됩니다. 이 브라우저에서 게스트로 둔 대국도 함께 옮겨집니다."
-
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
@@ -546,10 +518,6 @@ msgstr "밝은 테마와 어두운 테마 전환"
 #: templates/base.html:52
 msgid "Light or dark"
 msgstr "밝게 또는 어둡게"
-
-#: templates/base.html:56
-msgid "Sign out"
-msgstr "로그아웃"
 
 #: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
@@ -670,6 +638,10 @@ msgstr "시간을 고르고, 링크를 보내고, 실시간으로 두세요. 가
 msgid "Your name"
 msgstr "이름"
 
+#: games/forms.py
+msgid "Please enter your name."
+msgstr "이름을 입력하세요."
+
 #: templates/games/home.html:34
 msgid "Create game"
 msgstr "대국 만들기"
@@ -727,8 +699,8 @@ msgid "Quick start"
 msgstr "빠른 시작"
 
 #: templates/games/home.html:54
-msgid "One tap makes a game with a random colour. Then send the link."
-msgstr "한 번만 누르면 무작위 색으로 대국이 만들어집니다. 그다음 링크를 보내세요."
+msgid "Enter your name above, then one tap makes a game with a random colour."
+msgstr "위에 이름을 입력한 다음 한 번만 누르면 무작위 색으로 대국이 만들어집니다."
 
 #: templates/games/home.html:77
 msgid "About Chessly"

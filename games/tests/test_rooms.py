@@ -2,6 +2,7 @@ import threading
 from datetime import timedelta
 from unittest import skipUnless
 
+from django.contrib.auth.models import User
 from django.db import connection, connections
 from django.test import Client, TestCase, TransactionTestCase
 from django.urls import reverse
@@ -106,11 +107,46 @@ class RoomViewTests(TestCase):
 
         r = carol.get(room_url)
         self.assertEqual(r.status_code, 403)
-        r = carol.post(reverse("games:join", args=[token]))
+        r = carol.post(reverse("games:join", args=[token]), {"display_name": "Carol"})
         self.assertEqual(r.status_code, 409)
 
         game = Game.objects.get()
         self.assertEqual((game.white.display_name, game.black.display_name), ("Alice", "Bob"))
+
+    def test_creating_needs_a_name(self):
+        for name in ["", "   ", "\u200b\u200b"]:
+            for speed in [{"time_control": "3+2", "color": "white"}, {"quick": "3+2"}]:
+                with self.subTest(name=name, speed=speed):
+                    r = self.client.post(reverse("games:create"), {**speed, "display_name": name})
+                    self.assertContains(r, "Please enter your name.</li>", status_code=400)
+        self.assertEqual((Game.objects.count(), Player.objects.count()), (0, 0))
+
+    def test_quick_start_uses_the_name_and_its_own_speed(self):
+        r = self.client.post(reverse("games:create"), {"time_control": "5+0", "color": "white",
+                                                       "display_name": "Alice", "quick": "1+0"})
+        self.assertEqual(r.status_code, 302)
+        game = Game.objects.get()
+        self.assertEqual((game.time_control, game.creator.display_name), ("1+0", "Alice"))
+
+    def test_joining_needs_a_name(self):
+        game, token = services.create_game(make_players(1)[0], "5+0", "white")
+        url = reverse("games:join", args=[token])
+        r = self.client.post(url, {"display_name": " "})
+        self.assertContains(r, "Please enter your name.</li>", status_code=400)
+        game.refresh_from_db()
+        self.assertEqual((game.status, game.black), (GameStatus.WAITING, None))
+        self.assertEqual(self.client.post(url, {"display_name": "Bob"}).status_code, 302)
+        # Pressing Join again without a name just goes back to the board.
+        self.assertRedirects(self.client.post(url), reverse("games:room", args=[token]))
+
+    def test_name_is_remembered_for_the_next_game(self):
+        self.client.post(reverse("games:create"), {"quick": "5+0", "display_name": "Alice"})
+        self.assertContains(self.client.get(reverse("home")), 'value="Alice"')
+
+    def test_admin_login_does_not_change_the_player(self):
+        r = self.client.post(reverse("games:create"), {"quick": "5+0", "display_name": "Alice"})
+        self.client.force_login(User.objects.create_superuser("boss"))
+        self.assertContains(self.client.get(r["Location"]), 'id="board"')
 
     def test_invalid_link(self):
         r = self.client.get(reverse("games:room", args=["not-a-real-token-at-all-xxxxxxxx"]))
@@ -132,8 +168,8 @@ class RoomViewTests(TestCase):
     def test_create_is_rate_limited(self):
         with self.settings(CHESS_RATE_LIMITS={"create_game": (2, 60), "join_game": (20, 60)}):
             for _ in range(2):
-                self.client.post(reverse("games:create"), {"time_control": "3+2", "color": "white"})
-            r = self.client.post(reverse("games:create"), {"time_control": "3+2", "color": "white"})
+                self.client.post(reverse("games:create"), {"time_control": "3+2", "color": "white", "display_name": "A"})
+            r = self.client.post(reverse("games:create"), {"time_control": "3+2", "color": "white", "display_name": "A"})
             self.assertEqual(r["Location"], reverse("home"))
         self.assertEqual(Game.objects.count(), 2)
 

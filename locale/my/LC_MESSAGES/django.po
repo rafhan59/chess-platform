@@ -33,10 +33,6 @@ msgstr "အမည်း"
 msgid "Play as"
 msgstr "ကစားမည့်အရောင်"
 
-#: games/forms.py:19 games/forms.py:24
-msgid "Your name (optional)"
-msgstr "သင့်အမည် (မဖြစ်မနေမဟုတ်)"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "ဤပွဲကို သင်ဝင်ရောက်ခွင့်မရှိပါ။"
@@ -500,34 +496,6 @@ msgstr "ဝင်ရန် ကြိုးစားမှု များလွ�
 msgid "The room was cancelled."
 msgstr "အခန်းကို ပယ်ဖျက်လိုက်ပါပြီ။"
 
-#: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:58
-#: templates/base.html:60
-msgid "Sign in"
-msgstr "ဝင်ရောက်ရန်"
-
-#: templates/accounts/login.html:13
-#, python-format
-msgid ""
-"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
-"a guest."
-msgstr ""
-"အကောင့်မရှိဘူးလား? <a href=\"%(signup_url)s\">တစ်ခုဖွင့်ပါ</a>။ "
-"ဧည့်သည်အဖြစ်လည်း ကစားနိုင်ပါသည်။"
-
-#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
-#: templates/accounts/signup.html:12
-msgid "Create account"
-msgstr "အကောင့်ဖွင့်ရန်"
-
-#: templates/accounts/signup.html:8
-msgid ""
-"An account keeps your games across devices. Games you played as a guest in "
-"this browser come with you."
-msgstr ""
-"အကောင့်ရှိလျှင် သင့်ပွဲများကို စက်အားလုံးတွင် ရရှိမည်။ ဤဘရောက်ဆာတွင် "
-"ဧည့်သည်အဖြစ် ကစားခဲ့သော ပွဲများလည်း ပါလာပါမည်။"
-
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
@@ -556,10 +524,6 @@ msgstr "အလင်း သို့မဟုတ် အမှောင် အပ
 #: templates/base.html:52
 msgid "Light or dark"
 msgstr "အလင်း သို့မဟုတ် အမှောင်"
-
-#: templates/base.html:56
-msgid "Sign out"
-msgstr "ထွက်ရန်"
 
 #: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
@@ -686,6 +650,10 @@ msgstr "အမြန်နှုန်းရွေး၊ လင့်ခ်ပ�
 msgid "Your name"
 msgstr "သင့်အမည်"
 
+#: games/forms.py
+msgid "Please enter your name."
+msgstr "သင့်အမည်ကို ထည့်ပါ။"
+
 #: templates/games/home.html:34
 msgid "Create game"
 msgstr "ပွဲဖန်တီးရန်"
@@ -749,10 +717,8 @@ msgid "Quick start"
 msgstr "အမြန်စတင်ရန်"
 
 #: templates/games/home.html:54
-msgid "One tap makes a game with a random colour. Then send the link."
-msgstr ""
-"တစ်ချက်နှိပ်ရုံဖြင့် ကျပန်းအရောင်ဖြင့် ပွဲတစ်ပွဲ ဖန်တီးပေးပါသည်။ ထို့နောက် "
-"လင့်ခ်ကို ပို့ပါ။"
+msgid "Enter your name above, then one tap makes a game with a random colour."
+msgstr "အပေါ်တွင် သင့်အမည်ကို အရင်ထည့်ပါ၊ ထို့နောက် တစ်ချက်နှိပ်ရုံဖြင့် ကျပန်းအရောင်ဖြင့် ပွဲတစ်ပွဲ ဖန်တီးပေးပါသည်။"
 
 #: templates/games/home.html:77
 msgid "About Chessly"
