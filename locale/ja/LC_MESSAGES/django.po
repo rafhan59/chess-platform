@@ -927,3 +927,83 @@ msgstr "加算なし"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "1手ごとに+%(seconds)s秒"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "ボイスチャット"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "安全なページを開く"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "通話を終了"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "対局しながら相手と話せます。"
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "相手がボイスチャットに参加しています。"
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "話すにはマイクの使用を許可してください。"
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "相手がボイスチャットに参加するのを待っています。"
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "音声を接続中…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "話せます。"
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "あなたのマイクはオフです。"
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "相手のマイクはオフです。"
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "音声通話に接続できませんでした。"
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "マイクがブロックされています。ブラウザの設定で許可してから、もう一度お試しください。"
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "使えるマイクが見つかりませんでした。"
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "ボイスチャットには安全な（https）ページが必要です。"
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "このブラウザはボイスチャットに対応していません。"
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "ミュート"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "ミュート解除"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "通話に参加"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "もう一度試す"

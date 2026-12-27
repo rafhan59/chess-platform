@@ -205,11 +205,22 @@ SHOW_AD_PLACEHOLDERS = os.environ.get("SHOW_AD_PLACEHOLDERS", "0") == "1"
 # Game settings
 CHESS_INVITE_TTL_HOURS = int(os.environ.get("CHESS_INVITE_TTL_HOURS", "24"))
 CHESS_WS_MAX_MESSAGE_BYTES = 2048
+CHESS_WS_MAX_VOICE_BYTES = 16384  # voice call set-up messages are bigger
 CHESS_RATE_LIMITS = {
     # name: (max requests, window seconds)
     "create_game": (10, 60),
     "join_game": (20, 60),
 }
+
+# Voice chat (see games/voice.py)
+VOICE_STUN_URLS = env_list("VOICE_STUN_URLS", "stun:stun.l.google.com:19302,stun:stun.cloudflare.com:3478")
+TURN_URLS = env_list("TURN_URLS")
+TURN_USERNAME = os.environ.get("TURN_USERNAME", "")
+TURN_CREDENTIAL = os.environ.get("TURN_CREDENTIAL", "")
+CLOUDFLARE_TURN_KEY_ID = os.environ.get("CLOUDFLARE_TURN_KEY_ID", "")
+CLOUDFLARE_TURN_API_TOKEN = os.environ.get("CLOUDFLARE_TURN_API_TOKEN", "")
+# Set by `manage.py runserver_lan`: where the https copy of the site listens.
+LOCAL_HTTPS_PORT = None
 
 LOGGING = {
     "version": 1,

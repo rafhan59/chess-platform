@@ -931,3 +931,83 @@ msgstr "추가 시간 없음"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "한 수마다 +%(seconds)s초"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "음성 채팅"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "보안 페이지 열기"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "음성 나가기"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "게임하면서 상대와 대화하세요."
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "상대가 음성 채팅에 있습니다."
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "대화하려면 마이크를 허용하세요."
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "상대가 음성 채팅에 들어오기를 기다리는 중입니다."
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "음성 연결 중…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "이제 말할 수 있습니다."
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "내 마이크가 꺼져 있습니다."
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "상대의 마이크가 꺼져 있습니다."
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "음성 통화를 연결하지 못했습니다."
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "마이크가 차단되어 있습니다. 브라우저 설정에서 허용한 뒤 다시 시도하세요."
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "사용할 수 있는 마이크를 찾지 못했습니다."
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "음성 채팅에는 보안(https) 페이지가 필요합니다."
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "이 브라우저는 음성 채팅을 지원하지 않습니다."
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "음소거"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "음소거 해제"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "음성 참여"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "다시 시도"

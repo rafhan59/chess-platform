@@ -974,3 +974,83 @@ msgstr "အပိုချိန်မရှိ"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "တစ်ကွက်လျှင် +%(seconds)s စက္ကန့်"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "အသံစကားပြော"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "လုံခြုံသော စာမျက်နှာ ဖွင့်ရန်"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "အသံမှ ထွက်ရန်"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "ကစားရင်း ပြိုင်ဘက်နှင့် စကားပြောပါ။"
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "သင့်ပြိုင်ဘက် အသံစကားပြောတွင် ရှိနေသည်။"
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "စကားပြောရန် မိုက်ခရိုဖုန်းကို ခွင့်ပြုပါ။"
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "ပြိုင်ဘက် အသံစကားပြောသို့ ဝင်လာရန် စောင့်နေသည်။"
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "အသံ ချိတ်ဆက်နေသည်…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "ယခု စကားပြောနိုင်ပါပြီ။"
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "သင့်မိုက်ခရိုဖုန်း ပိတ်ထားသည်။"
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "ပြိုင်ဘက်၏ မိုက်ခရိုဖုန်း ပိတ်ထားသည်။"
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "အသံခေါ်ဆိုမှု ချိတ်ဆက်၍ မရပါ။"
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "မိုက်ခရိုဖုန်းကို ပိတ်ဆို့ထားသည်။ ဘရောက်ဇာ ဆက်တင်တွင် ခွင့်ပြုပြီး ထပ်ကြိုးစားပါ။"
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "အသုံးပြုနိုင်သော မိုက်ခရိုဖုန်း မတွေ့ပါ။"
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "အသံစကားပြောရန် လုံခြုံသော (https) စာမျက်နှာ လိုအပ်သည်။"
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "ဤဘရောက်ဇာတွင် အသံစကားပြော မရနိုင်ပါ။"
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "အသံပိတ်ရန်"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "အသံဖွင့်ရန်"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "အသံသို့ ဝင်ရန်"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "ထပ်ကြိုးစားရန်"

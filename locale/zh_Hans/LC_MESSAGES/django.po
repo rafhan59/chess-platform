@@ -923,3 +923,83 @@ msgstr "不加时"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "每步加%(seconds)s秒"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "语音聊天"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "打开安全页面"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "退出语音"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "边下棋边和对手聊天。"
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "对手已在语音聊天中。"
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "请允许使用麦克风，即可开始通话。"
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "正在等待对手加入语音聊天。"
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "正在连接语音…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "现在可以说话了。"
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "你的麦克风已关闭。"
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "对手的麦克风已关闭。"
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "语音通话连接失败。"
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "麦克风被阻止。请在浏览器设置中允许使用，然后重试。"
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "没有找到可用的麦克风。"
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "语音聊天需要安全的 (https) 页面。"
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "此浏览器不支持语音聊天。"
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "静音"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "取消静音"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "加入语音"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "重试"

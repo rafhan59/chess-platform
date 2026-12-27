@@ -963,3 +963,83 @@ msgstr "বাড়তি সময় নেই"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "প্রতি চালে +%(seconds)s সেকেন্ড"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "ভয়েস চ্যাট"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "নিরাপদ পেজ খুলুন"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "ভয়েস ছাড়ুন"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "খেলতে খেলতে প্রতিপক্ষের সঙ্গে কথা বলুন।"
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "আপনার প্রতিপক্ষ ভয়েস চ্যাটে আছেন।"
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "কথা বলতে মাইক্রোফোনের অনুমতি দিন।"
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "প্রতিপক্ষ ভয়েস চ্যাটে যোগ দেওয়ার অপেক্ষায়।"
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "ভয়েস সংযোগ হচ্ছে…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "এখন কথা বলতে পারেন।"
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "আপনার মাইক্রোফোন বন্ধ আছে।"
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "প্রতিপক্ষের মাইক্রোফোন বন্ধ আছে।"
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "ভয়েস কল সংযোগ করা যায়নি।"
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "মাইক্রোফোন ব্লক করা আছে। ব্রাউজারের সেটিংস থেকে অনুমতি দিয়ে আবার চেষ্টা করুন।"
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "কোনো সচল মাইক্রোফোন পাওয়া যায়নি।"
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "ভয়েস চ্যাটের জন্য নিরাপদ (https) পেজ দরকার।"
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "এই ব্রাউজারে ভয়েস চ্যাট চলে না।"
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "মিউট"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "আনমিউট"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "ভয়েসে যোগ দিন"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "আবার চেষ্টা করুন"

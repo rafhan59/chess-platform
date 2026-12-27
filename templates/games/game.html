@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n l10n %}
 {% block title %}{% translate "Game" %}{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{% static 'vendor/cm-chessboard/assets/chessboard.css' %}">
@@ -9,6 +9,7 @@
   "three": "{% static 'vendor/three/three.module.js' %}",
   "three/addons/": "{% static 'vendor/three/addons/' %}",
   "/static/js/effects.js": "{% static 'js/effects.js' %}",
+  "/static/js/voice.js": "{% static 'js/voice.js' %}",
   "/static/js/board2d.js": "{% static 'js/board2d.js' %}",
   "/static/js/board3d.js": "{% static 'js/board3d.js' %}"
 }}</script>
@@ -16,7 +17,7 @@
 {% block content %}
 <div class="game-layout">
   <section class="board-col" aria-label="{% translate "Board" %}">
-    <div class="player-bar" id="top-player"><span class="swatch"></span><span class="name">…</span><span class="presence"></span><span class="clock"></span></div>
+    <div class="player-bar" id="top-player"><span class="swatch"></span><span class="name">…</span><svg class="voice-mark" viewBox="0 0 24 24" aria-hidden="true" hidden><use href="#mic"/></svg><span class="presence"></span><span class="clock"></span></div>
     <div class="board-wrap">
       <div id="board" class="board" role="application" aria-label="{% translate "Chessboard. Tap a piece, then tap a marked square." %}"></div>
       <div id="promotion" class="promotion" role="dialog" aria-modal="true" aria-label="{% translate "Choose a piece for promotion" %}" hidden>
@@ -25,7 +26,15 @@
         <button type="button" class="promo-cancel">{% translate "Cancel" %}</button>
       </div>
     </div>
-    <div class="player-bar" id="bottom-player"><span class="swatch"></span><span class="name">…</span><span class="presence"></span><span class="clock"></span></div>
+    <div class="player-bar" id="bottom-player"><span class="swatch"></span><span class="name">…</span><svg class="voice-mark" viewBox="0 0 24 24" aria-hidden="true" hidden><use href="#mic"/></svg><span class="presence"></span><span class="clock"></span></div>
+    <div class="voice" id="voice" role="group" aria-label="{% translate "Voice chat" %}" hidden>
+      <svg class="voice-icon" viewBox="0 0 24 24" aria-hidden="true"><symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/><path class="slash" d="M4 3.5l16 17"/></g></symbol><use href="#mic"/></svg>
+      <p id="voice-text" aria-live="polite"></p>
+      <button id="voice-join" type="button"></button>
+      <a id="voice-secure" class="button" hidden>{% translate "Open secure page" %}</a>
+      <button id="voice-mute" type="button" aria-pressed="false" hidden></button>
+      <button id="voice-leave" type="button" class="danger" hidden>{% translate "Leave voice" %}</button>
+    </div>
     <p class="small board-hint">{% translate "Tap a piece, then a marked square. In 3D, drag to turn the camera, scroll or pinch to zoom." %}</p>
   </section>
 
@@ -97,7 +106,7 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script type="application/json" id="game-ids">{"gameId": "{{ game.id }}", "seat": "{{ seat }}", "isCreator": {{ is_creator|yesno:"true,false" }}, "pieceSet": "{{ game.piece_set }}", "boardStyle": "{{ game.board_style }}"}</script>
+<script type="application/json" id="game-ids">{"gameId": "{{ game.id }}", "seat": "{{ seat }}", "isCreator": {{ is_creator|yesno:"true,false" }}, "pieceSet": "{{ game.piece_set }}", "boardStyle": "{{ game.board_style }}", "httpsPort": {{ https_port|unlocalize }}}</script>
 {{ js_strings|json_script:"js-strings" }}
 <script type="module" src="{% static 'js/game.js' %}"></script>
 {% endblock %}

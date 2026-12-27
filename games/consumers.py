@@ -6,10 +6,14 @@ Inbound messages (JSON):
   {"type": "claim_draw"}
   {"type": "flag"}                      -> the client's clock shows zero; server checks
   {"type": "sync"}                      -> server replies with game_state
+  {"type": "voice", "kind": ..., "peer": "<page id>", "to": "<page id>", "data": {...}}
+                                        -> voice call set-up, passed to the other player as is
+                                           (kind "config" is answered with voice_config)
 
 Outbound messages (JSON): {"type": <event>, ...}
   game_state, game_started, move_made, game_over, game_cancelled,
-  player_connected, player_present, player_disconnected, error {code, message}
+  player_connected, player_present, player_disconnected, error {code, message},
+  voice {color, kind, peer, to, data}, voice_config {ice_servers}
 
 Who is speaking is decided by the session/user on the connection, never by the payload.
 Business rules live in games.services; this class only translates messages.
@@ -18,18 +22,21 @@ import asyncio
 import time
 import uuid
 
+from asgiref.sync import sync_to_async
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from django.conf import settings
 
 from accounts.identity import player_from_scope
 
-from . import services
+from . import services, voice
 from .broadcast import group_name
 from .models import Game, GameStatus
 
 RATE_LIMIT_MESSAGES = 10  # per connection
 RATE_LIMIT_WINDOW = 2.0  # seconds
+VOICE_RATE_LIMIT_MESSAGES = 30  # counted apart, so setting up a call never blocks a move
+VOICE_KINDS = ("join", "here", "leave", "mute", "offer", "answer", "ice")
 CLOSE_FORBIDDEN = 4403
 CLOSE_NOT_FOUND = 4404
 
@@ -48,8 +55,7 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
         if self.color is None:
             return await self._refuse(CLOSE_FORBIDDEN)
         self.group = group_name(self.game_id)
-        self._window_start = time.monotonic()
-        self._window_count = 0
+        self._windows = {}  # rate limiter: bucket -> [window start, messages so far]
         await self.channel_layer.group_add(self.group, self.channel_name)
         await self.accept()
         await self.send_state("game_state")
@@ -79,13 +85,19 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
     async def receive(self, text_data=None, bytes_data=None, **kwargs):
         if bytes_data is not None or text_data is None:
             return await self.send_error("bad_request", "Only text JSON messages are accepted.")
-        if len(text_data.encode("utf-8")) > settings.CHESS_WS_MAX_MESSAGE_BYTES:
+        size = len(text_data.encode("utf-8"))
+        if size > settings.CHESS_WS_MAX_VOICE_BYTES:
             return await self.send_error("too_large", "Message too large.")
-        if not self._allow():
-            return await self.send_error("rate_limited", "Too many messages. Slow down.")
         try:
             content = await self.decode_json(text_data)
         except ValueError:
+            content = None
+        is_voice = isinstance(content, dict) and content.get("type") == "voice"
+        if size > settings.CHESS_WS_MAX_MESSAGE_BYTES and not is_voice:
+            return await self.send_error("too_large", "Message too large.")
+        if not (self._allow("voice", VOICE_RATE_LIMIT_MESSAGES) if is_voice else self._allow()):
+            return await self.send_error("rate_limited", "Too many messages. Slow down.")
+        if content is None:
             return await self.send_error("bad_request", "Malformed JSON.")
         if not isinstance(content, dict):
             return await self.send_error("bad_request", "Expected a JSON object.")
@@ -113,6 +125,8 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
             await self.send_state("game_state")
         elif kind == "sync":
             await self.send_state("game_state")
+        elif kind == "voice":
+            await self._voice(content)
         else:
             await self.send_error("unknown_type", "Unknown message type.")
 
@@ -177,6 +191,20 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
             "type": "game.event", "event": "style_changed",
             "payload": {"piece_set": game.piece_set, "board_style": game.board_style}})
 
+    async def _voice(self, content):
+        """Pass a voice call set-up message on. The sound itself never comes through here."""
+        kind, peer, to = content.get("kind"), content.get("peer"), content.get("to", "")
+        data = content.get("data") or {}
+        if kind == "config":
+            servers = await sync_to_async(voice.ice_servers, thread_sensitive=False)()
+            return await self.send_json({"type": "voice_config", "ice_servers": servers})
+        if kind not in VOICE_KINDS or not isinstance(data, dict) \
+                or not all(isinstance(v, str) and len(v) <= 64 for v in (peer, to)):
+            return await self.send_error("bad_request", "Bad voice message.")
+        await self.channel_layer.group_send(self.group, {
+            "type": "game.event", "event": "voice", "channel": self.channel_name,
+            "payload": {"color": self.color, "kind": kind, "peer": peer, "to": to, "data": data}})
+
     # ---- outbound
 
     async def _broadcast_state(self, event, extra=None):
@@ -189,6 +217,12 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
     async def game_event(self, message):
         """Handler for group messages of type 'game.event'."""
         event, payload = message["event"], dict(message.get("payload") or {})
+        if event == "voice" and (
+                message.get("channel") == self.channel_name
+                or (payload["color"] == self.color and payload["kind"] != "join")):
+            # For the other player only. A player's own other tabs just hear about "join",
+            # so a call that moves to a new tab ends in the old one.
+            return
         if event == "game_started":
             # Sent from the join view with no payload: every client reloads its own view.
             return await self.send_state("game_started")
@@ -217,12 +251,13 @@ class GameConsumer(AsyncJsonWebsocketConsumer):
 
     # ---- helpers
 
-    def _allow(self):
+    def _allow(self, bucket="game", limit=RATE_LIMIT_MESSAGES):
         now = time.monotonic()
-        if now - self._window_start > RATE_LIMIT_WINDOW:
-            self._window_start, self._window_count = now, 0
-        self._window_count += 1
-        return self._window_count <= RATE_LIMIT_MESSAGES
+        window = self._windows.setdefault(bucket, [now, 0])
+        if now - window[0] > RATE_LIMIT_WINDOW:
+            window[:] = [now, 0]
+        window[1] += 1
+        return window[1] <= limit
 
     @database_sync_to_async
     def _load_seat(self):

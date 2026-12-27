@@ -972,3 +972,83 @@ msgstr "അധിക സമയമില്ല"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "ഓരോ നീക്കത്തിനും +%(seconds)s സെക്കൻഡ്"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "വോയ്സ് ചാറ്റ്"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "സുരക്ഷിത പേജ് തുറക്കുക"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "വോയ്സ് വിടുക"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "കളിക്കുമ്പോൾ എതിരാളിയോട് സംസാരിക്കൂ."
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "എതിരാളി വോയ്സ് ചാറ്റിലുണ്ട്."
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "സംസാരിക്കാൻ മൈക്രോഫോൺ അനുവദിക്കുക."
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "എതിരാളി വോയ്സ് ചാറ്റിൽ ചേരാൻ കാത്തിരിക്കുന്നു."
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "വോയ്സ് കണക്റ്റ് ചെയ്യുന്നു…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "ഇപ്പോൾ സംസാരിക്കാം."
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "നിങ്ങളുടെ മൈക്രോഫോൺ ഓഫാണ്."
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "എതിരാളിയുടെ മൈക്രോഫോൺ ഓഫാണ്."
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "വോയ്സ് കോൾ കണക്റ്റ് ചെയ്യാനായില്ല."
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "മൈക്രോഫോൺ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ ക്രമീകരണങ്ങളിൽ അനുവദിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക."
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "പ്രവർത്തിക്കുന്ന മൈക്രോഫോൺ കണ്ടെത്തിയില്ല."
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "വോയ്സ് ചാറ്റിന് സുരക്ഷിതമായ (https) പേജ് വേണം."
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "ഈ ബ്രൗസറിൽ വോയ്സ് ചാറ്റ് പ്രവർത്തിക്കില്ല."
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "മ്യൂട്ട്"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "അൺമ്യൂട്ട്"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "വോയ്സിൽ ചേരുക"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "വീണ്ടും ശ്രമിക്കുക"

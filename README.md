@@ -53,6 +53,7 @@ Player A browser ──WebSocket──► Django Channels consumer (games/consum
 | `games/consumers.py` | WebSocket protocol (documented at the top of the file) |
 | `games/views.py` | Home, create, room/join/cancel, rules pages |
 | `static/js/game.js` | Board UI (cm-chessboard), socket, reconnect, promotion dialog |
+| `games/voice.py`, `static/js/voice.js` | Voice chat: relay settings; the call itself |
 | `static/vendor/` | cm-chessboard 8.15.8 (MIT), chess.js 1.4.0 (BSD-2), vendored, no CDN |
 | `games/tests/` | Rules, rooms, concurrency, WebSocket and security tests |
 
@@ -79,7 +80,35 @@ To use hosted PostgreSQL and Redis instead of local ones (Neon + Redis Cloud), s
 whatever `DATABASE_URL` and `REDIS_URL` point at.
 
 To play from a phone on the same Wi-Fi, run `python manage.py runserver 0.0.0.0:8000`, add your
-computer's LAN IP to `DJANGO_ALLOWED_HOSTS`, and open `http://<that-ip>:8000`.
+computer's LAN IP to `DJANGO_ALLOWED_HOSTS`, and open `http://<that-ip>:8000`. For voice chat
+on that Wi-Fi use `python manage.py runserver_lan` instead (next section).
+
+## Voice chat
+
+Under the board each player can press **Join voice** and talk to the other. Nobody's microphone
+opens without that press and the browser's own permission question. The sound goes straight
+between the two browsers (WebRTC, `static/js/voice.js`), encrypted; it is not recorded and never
+passes through Django. The game's WebSocket only carries the call set-up messages. In a direct
+call each player's browser learns the other's IP address, as in any peer-to-peer call.
+
+**https is required.** Browsers give the microphone only to https pages (and `localhost`). A public
+site has https anyway. On your own Wi-Fi run
+
+```bash
+python manage.py runserver_lan        # http on :8000 as before, plus https on :8443
+```
+
+It makes its own certificate in `.certs/` (keep `lan.key` private). The http game page then shows an
+**Open secure page** button that leads to the same game and seat. Each device shows a warning the first
+time because nobody vouches for that certificate: choose *Advanced*, then *Proceed*. iPhones and
+iPads may refuse the live connection with such a certificate; they work once the site is public.
+This command is for home use only.
+
+**Different networks need a relay (TURN)** for the pairs that cannot connect directly, often on
+mobile data. Without one those calls end in "The voice call could not connect". Cloudflare Realtime
+TURN is supported: create a TURN key in the Cloudflare dashboard and set `CLOUDFLARE_TURN_KEY_ID`
+and `CLOUDFLARE_TURN_API_TOKEN` in `.env`. Its first 1,000 GB are free (checked December 2026). Any other TURN
+server works through `TURN_URLS`, `TURN_USERNAME` and `TURN_CREDENTIAL`.
 
 ## Tests
 
@@ -160,6 +189,7 @@ Before enabling ads for visitors in the EU/UK you need a Google-certified consen
 | Board UI: orientation, click/drag/touch, legal-move dots, last move, check, promotion dialog, flip | Implemented, checked in headless Chrome (desktop + mobile size) |
 | Sign up / sign in / sign out | Implemented (basic) |
 | Clocks, increments, time forfeits, timeout vs insufficient material | **Done**: server-side clocks, each side's clock starts after its first move, server timer ends the game on time |
+| Voice chat between the two players | Implemented, tested between two browsers; the TURN relay path needs a real key to test |
 | Draw offers / accept / withdraw | **Pending (Phase 5)**: model exists |
 | Captured pieces display | Pending (Phase 6) |
 | History, replay, PGN, filtering | Pending (Phase 6) |

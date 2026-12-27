@@ -973,3 +973,83 @@ msgstr "Sans temps ajouté"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "+%(seconds)s s par coup"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "Chat vocal"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "Ouvrir la page sécurisée"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "Quitter le vocal"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "Parlez avec votre adversaire pendant la partie."
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "Votre adversaire est dans le chat vocal."
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "Autorisez le micro pour commencer à parler."
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "En attente de votre adversaire dans le chat vocal."
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "Connexion vocale…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "Vous pouvez parler."
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "Votre micro est coupé."
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "Le micro de votre adversaire est coupé."
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "L'appel vocal n'a pas pu se connecter."
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "Le micro est bloqué. Autorisez-le dans les réglages du navigateur, puis réessayez."
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "Aucun micro utilisable n'a été trouvé."
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "Le chat vocal nécessite une page sécurisée (https)."
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "Ce navigateur ne prend pas en charge le chat vocal."
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "Couper le micro"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "Activer le micro"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "Rejoindre le vocal"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "Réessayer"

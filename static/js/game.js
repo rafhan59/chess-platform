@@ -4,6 +4,7 @@
 import {Chess} from "/static/vendor/chess.js/chess.js"
 import {showGameOverBanner} from "/static/js/effects.js"
 import {Board2D} from "/static/js/board2d.js"
+import {Voice} from "/static/js/voice.js"
 
 const ids = JSON.parse(document.getElementById("game-ids").textContent)
 const T = JSON.parse(document.getElementById("js-strings").textContent)
@@ -25,6 +26,8 @@ let flagSent = false
 let board = null
 let mode = null
 const look = {piece_set: ids.pieceSet || "wood", board_style: ids.boardStyle || "classic"}
+
+const voice = new Voice({seat, t, send, httpsPort: ids.httpsPort})
 
 // ------------------------------------------------------------------ board (3D with 2D fallback)
 
@@ -58,7 +61,7 @@ function connect() {
     const scheme = location.protocol === "https:" ? "wss" : "ws"
     ws = new WebSocket(`${scheme}://${location.host}/ws/game/${ids.gameId}/`)
     setConn("connecting")
-    ws.onopen = () => { retry = 0; setConn("online") }
+    ws.onopen = () => { retry = 0; setConn("online"); voice.socketOpened() }
     ws.onmessage = (e) => handle(JSON.parse(e.data))
     ws.onclose = (e) => {
         setConn("offline")
@@ -108,7 +111,14 @@ function handle(msg) {
         case "player_connected":
         case "player_present":
         case "player_disconnected":
-            if (msg.color !== seat) setOpponentOnline(msg.type !== "player_disconnected")
+            if (msg.color !== seat) {
+                setOpponentOnline(msg.type !== "player_disconnected")
+                if (msg.type === "player_connected") voice.opponentOpenedPage()
+            }
+            break
+        case "voice":
+        case "voice_config":
+            voice.receive(msg)
             break
         case "error":
             pendingMove = false
@@ -124,11 +134,13 @@ function setOpponentOnline(online) {
     clearTimeout(offlineTimer)
     if (online) {
         opponentOnline = true
+        voice.setOpponentOnline(true)
         if (state) renderPlayers(state)
         return
     }
     offlineTimer = setTimeout(() => {
         opponentOnline = false
+        voice.setOpponentOnline(false)
         if (state) renderPlayers(state)
         if (state && state.status === "active") flash(t("opponent_dropped"))
     }, 1500)
@@ -219,6 +231,7 @@ function render(s, animate) {
     renderClocks()
     renderMoves(s.moves)
     renderStatus(s)
+    voice.setAvailable(!!(s.white && s.black))
 
     $("invite-card").hidden = s.status !== "waiting"
     $("resign-btn").disabled = s.status !== "active"

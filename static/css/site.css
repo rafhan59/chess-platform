@@ -235,6 +235,28 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
 .player-bar .clock.low.running { background: var(--red); color: #fff; }
 [data-theme="dark"] .player-bar.to-move .presence::before { color: var(--green); }
 
+/* voice chat: one row under the board, so it is in reach on a phone too */
+.voice { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .6rem; padding: .45rem .5rem .45rem .8rem;
+  border: 2px solid var(--border); border-radius: var(--r); }
+.voice p { flex: 1 1 11rem; min-width: 0; margin: 0; font-size: .88rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.voice button, .voice .button { min-height: 40px; padding: .4rem .9rem; font-size: .85rem; line-height: 1.2; }
+.voice-icon { width: 22px; height: 22px; flex: none; color: var(--muted); }
+.voice.invited, .voice[data-state="live"] { border-color: var(--green); }
+.voice[data-state="live"] .voice-icon, .voice.invited .voice-icon { color: var(--green); }
+.voice-mark { width: 20px; height: 20px; flex: none; padding: 1px; border-radius: 50%; color: var(--muted); transition: color .1s, box-shadow .1s; }
+.voice-mark[hidden] { display: none; }
+.voice-mark.speaking { color: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 30%, transparent); }
+/* the icon is one shared symbol: its slash is painted only where --slash says so */
+#mic .slash { opacity: var(--slash, 0); }
+.voice-mark.muted, .voice[data-state="live"].muted .voice-icon { --slash: 1; color: var(--red); }
+@media (max-width: 640px) {  /* text on one line, buttons side by side below it */
+  .player-bar .name { min-width: 4.5rem; }
+  .player-bar .presence { min-width: 0; text-align: end; line-height: 1.25; }
+  .voice { padding: .6rem; }
+  .voice p { flex-basis: calc(100% - 3rem); }
+  .voice button, .voice .button { flex: 1; }
+}
+
 .side { display: grid; gap: .9rem; }
 .block { padding: 1rem 1.1rem; }
 .block h2 { font-size: .74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .55rem; }

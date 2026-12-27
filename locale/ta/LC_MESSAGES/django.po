@@ -984,3 +984,83 @@ msgstr "கூடுதல் நேரம் இல்லை"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "ஒரு நகர்வுக்கு +%(seconds)s விநாடி"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "குரல் அரட்டை"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "பாதுகாப்பான பக்கத்தைத் திற"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "குரலிலிருந்து வெளியேறு"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "விளையாடும்போதே எதிராளியுடன் பேசுங்கள்."
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "உங்கள் எதிராளி குரல் அரட்டையில் இருக்கிறார்."
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "பேசத் தொடங்க மைக்ரோஃபோனை அனுமதிக்கவும்."
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "எதிராளி குரல் அரட்டையில் சேரக் காத்திருக்கிறது."
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "குரல் இணைக்கப்படுகிறது…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "இப்போது நீங்கள் பேசலாம்."
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "உங்கள் மைக்ரோஃபோன் அணைக்கப்பட்டுள்ளது."
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "எதிராளியின் மைக்ரோஃபோன் அணைக்கப்பட்டுள்ளது."
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "குரல் அழைப்பை இணைக்க முடியவில்லை."
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "மைக்ரோஃபோன் தடுக்கப்பட்டுள்ளது. உலாவி அமைப்புகளில் அனுமதித்து, மீண்டும் முயலவும்."
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "செயல்படும் மைக்ரோஃபோன் எதுவும் கிடைக்கவில்லை."
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "குரல் அரட்டைக்குப் பாதுகாப்பான (https) பக்கம் தேவை."
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "இந்த உலாவியில் குரல் அரட்டை இயங்காது."
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "ஒலியடக்கு"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "ஒலியை இயக்கு"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "குரலில் சேர்"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "மீண்டும் முயல்க"

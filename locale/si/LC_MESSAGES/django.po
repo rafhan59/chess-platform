@@ -967,3 +967,83 @@ msgstr "අමතර කාලයක් නැත"
 #, python-format
 msgid "+%(seconds)s sec per move"
 msgstr "පියවරකට තත්පර +%(seconds)s"
+
+#: templates/games/game.html
+msgid "Voice chat"
+msgstr "හඬ කතාබහ"
+
+#: templates/games/game.html
+msgid "Open secure page"
+msgstr "ආරක්ෂිත පිටුව අරින්න"
+
+#: templates/games/game.html
+msgid "Leave voice"
+msgstr "හඬින් ඉවත් වන්න"
+
+#: games/jsstrings.py
+msgid "Talk with your opponent while you play."
+msgstr "ක්‍රීඩා කරන අතරේ ප්‍රතිවාදියා සමඟ කතා කරන්න."
+
+#: games/jsstrings.py
+msgid "Your opponent is in voice chat."
+msgstr "ඔබගේ ප්‍රතිවාදියා හඬ කතාබහේ සිටියි."
+
+#: games/jsstrings.py
+msgid "Allow the microphone to start talking."
+msgstr "කතා කිරීමට මයික්‍රොෆෝනයට අවසර දෙන්න."
+
+#: games/jsstrings.py
+msgid "Waiting for your opponent to join voice chat."
+msgstr "ප්‍රතිවාදියා හඬ කතාබහට එකතු වනතුරු රැඳී සිටියි."
+
+#: games/jsstrings.py
+msgid "Connecting voice…"
+msgstr "හඬ සම්බන්ධ වෙමින්…"
+
+#: games/jsstrings.py
+msgid "You can talk now."
+msgstr "දැන් ඔබට කතා කළ හැක."
+
+#: games/jsstrings.py
+msgid "Your microphone is off."
+msgstr "ඔබගේ මයික්‍රොෆෝනය වසා ඇත."
+
+#: games/jsstrings.py
+msgid "Your opponent's microphone is off."
+msgstr "ප්‍රතිවාදියාගේ මයික්‍රොෆෝනය වසා ඇත."
+
+#: games/jsstrings.py
+msgid "The voice call could not connect."
+msgstr "හඬ ඇමතුම සම්බන්ධ කළ නොහැකි විය."
+
+#: games/jsstrings.py
+msgid "The microphone is blocked. Allow it in your browser's settings, then try again."
+msgstr "මයික්‍රොෆෝනය අවහිර කර ඇත. බ්‍රවුසර සැකසුම් තුළ අවසර දී නැවත උත්සාහ කරන්න."
+
+#: games/jsstrings.py
+msgid "No working microphone was found."
+msgstr "ක්‍රියා කරන මයික්‍රොෆෝනයක් හමු නොවීය."
+
+#: games/jsstrings.py
+msgid "Voice chat needs a secure (https) page."
+msgstr "හඬ කතාබහට ආරක්ෂිත (https) පිටුවක් අවශ්‍යයි."
+
+#: games/jsstrings.py
+msgid "This browser does not support voice chat."
+msgstr "මෙම බ්‍රවුසරය හඬ කතාබහට සහාය නොදක්වයි."
+
+#: games/jsstrings.py
+msgid "Mute"
+msgstr "නිහඬ කරන්න"
+
+#: games/jsstrings.py
+msgid "Unmute"
+msgstr "හඬ සක්‍රිය කරන්න"
+
+#: games/jsstrings.py
+msgid "Join voice"
+msgstr "හඬට එකතු වන්න"
+
+#: games/jsstrings.py
+msgid "Try again"
+msgstr "නැවත උත්සාහ කරන්න"

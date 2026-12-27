@@ -1,6 +1,7 @@
 from django.utils.translation import gettext as _, gettext_lazy
 import os
 
+from django.conf import settings
 from django.contrib import messages
 from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
@@ -107,7 +108,7 @@ def room(request, token):
             "game": game, "seat": seat, "invite_url": invite_url, "token": token,
             "is_creator": game.creator_id == player.id,
             "piece_sets": PieceSet.choices, "board_styles": BoardStyle.choices,
-            "js_strings": js_strings(),
+            "js_strings": js_strings(), "https_port": settings.LOCAL_HTTPS_PORT or 0,
         })
 
     if game.status == GameStatus.WAITING:
