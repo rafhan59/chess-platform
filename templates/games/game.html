@@ -9,6 +9,7 @@
   "three": "{% static 'vendor/three/three.module.js' %}",
   "three/addons/": "{% static 'vendor/three/addons/' %}",
   "/static/js/effects.js": "{% static 'js/effects.js' %}",
+  "/static/js/sound.js": "{% static 'js/sound.js' %}",
   "/static/js/voice.js": "{% static 'js/voice.js' %}",
   "/static/js/board2d.js": "{% static 'js/board2d.js' %}",
   "/static/js/board3d.js": "{% static 'js/board3d.js' %}"
@@ -97,6 +98,7 @@
       <button id="flip-btn" type="button">{% translate "Flip" %}</button>
       <button id="view-btn" type="button">{% translate "2D board" %}</button>
       <button id="reset-view-btn" type="button" hidden>{% translate "Reset camera" %}</button>
+      <button id="sound-btn" type="button">{% translate "Sound: on" %}</button>
       <button id="claim-btn" type="button" hidden>{% translate "Claim draw" %}</button>
       <button id="resign-btn" type="button" class="danger" disabled>{% translate "Resign" %}</button>
     </div>

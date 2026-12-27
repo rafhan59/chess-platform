@@ -4,6 +4,7 @@
 import {Chess} from "/static/vendor/chess.js/chess.js"
 import {showGameOverBanner} from "/static/js/effects.js"
 import {Board2D} from "/static/js/board2d.js"
+import {sounds} from "/static/js/sound.js"
 import {Voice} from "/static/js/voice.js"
 
 const ids = JSON.parse(document.getElementById("game-ids").textContent)
@@ -19,6 +20,7 @@ let ws = null
 let retry = 0
 let orientation = seat
 let pendingMove = false
+let soundedPly = 0        // the last move (by ply) that made its sound here
 let opponentOnline = false
 let offlineTimer = null
 let clock = null          // {white_ms, black_ms, running, at}: `at` = performance.now() on receipt
@@ -92,9 +94,12 @@ function handle(msg) {
             pendingMove = false
             const previous = state
             const captured = msg.type === "move_made" && wasCapture(previous, msg.move)
+            const isNewMove = msg.type === "move_made" && msg.move && msg.move.ply > soundedPly
             state = msg
             setClock(msg) // only fresh server snapshots restart the local countdown
-            render(msg, msg.type === "move_made")
+            const landing = render(msg, msg.type === "move_made")
+            if (isNewMove) playMoveSound(captured, landing)
+            soundedPly = msg.ply
             // Banner only for a game that ends while this page is open, not on reloads.
             if (msg.status === "completed" && previous && previous.status !== "completed") {
                 setTimeout(() => showBanner(msg), captured ? 900 : 350)
@@ -123,6 +128,7 @@ function handle(msg) {
         case "error":
             pendingMove = false
             flash(T["err_" + msg.code] || msg.message)
+            if (state) soundedPly = state.ply
             if (state) render(state, false) // roll back any optimistic piece move
             break
     }
@@ -216,11 +222,12 @@ function playerBar(color) {
     return color === bottom ? $("bottom-player") : $("top-player")
 }
 
+/** Draw state `s`. Returns how many ms later the moved piece lands on its square. */
 function render(s, animate) {
     state = s
     setLook(s)
-    if (!board) return
-    board.setPosition(s.fen, animate)
+    if (!board) return 0
+    const landing = board.setPosition(s.fen, animate)
     let check = null
     if (s.in_check) {
         const chess = new Chess(s.fen)
@@ -241,6 +248,12 @@ function render(s, animate) {
     if (s.status === "active" && s.turn === seat && !pendingMove) {
         board.enableInput({color: seat[0], legalMoves: legalMovesFrom, onMove: onBoardMove})
     }
+    return landing
+}
+
+function playMoveSound(captured, landing) {
+    // A capture clacks when the pieces meet (with the capture effect), a move when it lands.
+    sounds.play(captured ? "capture" : "move", captured ? Math.min(landing, 150) : landing)
 }
 
 function renderPlayers(s) {
@@ -401,14 +414,17 @@ function submit(uci) {
     // Show the move immediately; the server's reply confirms or rolls it back.
     const local = new Chess(state.fen)
     try {
-        local.move({from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4]})
-        board.setPosition(local.fen(), true)
+        const made = local.move({from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4]})
+        const landing = board.setPosition(local.fen(), true)
+        playMoveSound(!!made.captured, landing)
+        soundedPly = state.ply + 1 // the server's confirmation stays silent
         board.setHighlights({lastMove: uci, check: null})
     } catch {}
     pendingMove = true
     board.disableInput()
     if (!send({type: "move", uci, ply: state.ply, request_id: requestId})) {
         pendingMove = false
+        soundedPly = state.ply
         flash(t("move_not_sent"))
         render(state, false)
     }
@@ -424,6 +440,14 @@ $("flip-btn").addEventListener("click", () => {
 
 $("view-btn").addEventListener("click", () => createBoard(mode === "3d" ? "2d" : "3d"))
 $("reset-view-btn").addEventListener("click", () => board.resetView())
+
+function showSoundState() { $("sound-btn").textContent = t(sounds.on ? "sound_on" : "sound_off") }
+$("sound-btn").addEventListener("click", () => {
+    sounds.setOn(!sounds.on)
+    showSoundState()
+    sounds.play("move", 60) // lets you hear that it is on
+})
+showSoundState()
 
 $("resign-btn").addEventListener("click", () => {
     if (confirmInline($("resign-btn"), t("confirm_resign"))) send({type: "resign"})

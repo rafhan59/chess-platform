@@ -975,3 +975,11 @@ msgstr "加入语音"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "重试"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "声音：开"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "声音：关"

@@ -1018,3 +1018,11 @@ msgstr "വോയ്സിൽ ചേരുക"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "വീണ്ടും ശ്രമിക്കുക"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "ശബ്ദം: ഓൺ"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "ശബ്ദം: ഓഫ്"

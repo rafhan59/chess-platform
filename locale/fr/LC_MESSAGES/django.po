@@ -1019,3 +1019,11 @@ msgstr "Rejoindre le vocal"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "Réessayer"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "Son : activé"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "Son : désactivé"

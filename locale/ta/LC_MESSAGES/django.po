@@ -1030,3 +1030,11 @@ msgstr "குரலில் சேர்"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "மீண்டும் முயல்க"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "ஒலி: இயக்கம்"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "ஒலி: நிறுத்தம்"

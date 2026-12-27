@@ -129,6 +129,9 @@ themes (moon button, remembered per browser). The game page uses a three.js 3D b
 game picks the piece set (wood, glass, marble, metal) and board design (classic oak, rosewood,
 glass, marble); both players see it. Light squares stay slightly grey so white pieces stand out.
 
+Moves and captures make a wooden sound, generated in the browser by `static/js/sound.js` (no audio
+files). The *Sound* button on the game page turns it off, remembered per browser.
+
 ## Languages
 
 English, Bangla, French, Chinese (Simplified), Spanish, Japanese, Korean, Hindi, Tamil,

@@ -983,3 +983,11 @@ msgstr "음성 참여"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "다시 시도"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "소리: 켜짐"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "소리: 꺼짐"

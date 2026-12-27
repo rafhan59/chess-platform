@@ -1020,3 +1020,11 @@ msgstr "အသံသို့ ဝင်ရန်"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "ထပ်ကြိုးစားရန်"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "အသံ - ဖွင့်ထား"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "အသံ - ပိတ်ထား"

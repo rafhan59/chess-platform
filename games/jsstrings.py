@@ -66,6 +66,8 @@ def js_strings():
         "err_not_active": _("This game is not in progress."),
         "err_no_claim": _("There is no valid draw claim in this position."),
         "err_not_creator": _("Only the player who created this game can change its look."),
+        "sound_on": _("Sound: on"),
+        "sound_off": _("Sound: off"),
         "voice_idle": _("Talk with your opponent while you play."),
         "voice_invited": _("Your opponent is in voice chat."),
         "voice_asking": _("Allow the microphone to start talking."),

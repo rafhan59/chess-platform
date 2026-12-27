@@ -1010,3 +1010,11 @@ msgstr "वॉइस में जुड़ें"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "फिर कोशिश करें"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "आवाज़: चालू"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "आवाज़: बंद"

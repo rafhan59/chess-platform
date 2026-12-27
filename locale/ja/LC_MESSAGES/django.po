@@ -979,3 +979,11 @@ msgstr "通話に参加"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "もう一度試す"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "音：オン"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "音：オフ"

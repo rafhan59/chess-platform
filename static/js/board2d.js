@@ -47,8 +47,9 @@ export class Board2D {
         })
     }
 
+    /** Returns how many ms later the moved piece lands. */
     setPosition(fen, animate = false) {
-        if (fen === this.lastFen) return
+        if (fen === this.lastFen) return 0
         this.lastFen = fen
         const next = parseFen(fen)
         const capture = animate ? findCapture(this.position, next) : null
@@ -57,6 +58,7 @@ export class Board2D {
         if (capture) {
             setTimeout(() => playCapture(this.container, capture.square, capture.code[1], capture.code[0]), 120)
         }
+        return animate ? 120 : 0
     }
 
     setOrientation(color) {

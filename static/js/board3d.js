@@ -534,9 +534,10 @@ export class Board3D {
     // ---------------------------------------------------------------- position
 
     /** Show `fen`. With `animate`, pieces slide/hop to their new squares and captured
-     *  pieces get the capture effect. Without it, everything snaps (load, resync). */
+     *  pieces get the capture effect. Without it, everything snaps (load, resync).
+     *  Returns how many ms later the moved piece lands. */
     setPosition(fen, animate = false) {
-        if (fen === this.lastFen) return
+        if (fen === this.lastFen) return 0
         this.lastFen = fen
         const next = parseFen(fen)
         if (!animate || reduceMotion) {
@@ -547,9 +548,10 @@ export class Board3D {
             this.position = next
             this._rebuildTrays()
             this.dirty = true
-            return
+            return 0
         }
         this._finishTweens()
+        let landing = 0
         const prev = this.position
         const removed = [...prev].filter(([sq, code]) => next.get(sq) !== code)
         const added = [...next].filter(([sq, code]) => prev.get(sq) !== code)
@@ -577,7 +579,8 @@ export class Board3D {
             newPieces.delete(from)
             if (newPieces.has(to) && newPieces.get(to) !== mesh) captures.push({mesh: newPieces.get(to), square: to})
             newPieces.set(to, mesh)
-            this._tweenMove(mesh, from, to, code[1] === "n", promote ? code : null, newPieces)
+            const slide = this._tweenMove(mesh, from, to, code[1] === "n", promote ? code : null, newPieces)
+            landing = Math.max(landing, slide.duration * 0.85) // it slows down just above the square
         }
         // Pieces gone without a replacement on their square (en passant victim).
         for (const [sq] of removed) {
@@ -589,6 +592,7 @@ export class Board3D {
         this.position = next
         captures.forEach((c, i) => c.mesh && this._captureEffect(c.mesh, c.square, i))
         if (!captures.length) this._rebuildTrays()
+        return landing
     }
 
     _newPiece(code, square) {
@@ -616,7 +620,7 @@ export class Board3D {
         const a = squareToXZ(from), b = squareToXZ(to)
         const dist = Math.hypot(b.x - a.x, b.z - a.z)
         const height = hop ? 0.9 : 0.15 + dist * 0.04
-        this._tween(260 + dist * 45, (t) => {
+        return this._tween(260 + dist * 45, (t) => {
             const e = ease(t)
             mesh.position.set(a.x + (b.x - a.x) * e, 0.01 + Math.sin(Math.PI * e) * height, a.z + (b.z - a.z) * e)
         }, () => {

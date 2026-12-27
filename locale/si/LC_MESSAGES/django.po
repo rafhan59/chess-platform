@@ -1015,3 +1015,11 @@ msgstr "හඬට එකතු වන්න"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "නැවත උත්සාහ කරන්න"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "ශබ්දය: සක්‍රියයි"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "ශබ්දය: අක්‍රියයි"

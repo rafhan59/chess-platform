@@ -1011,3 +1011,11 @@ msgstr "ভয়েসে যোগ দিন"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "আবার চেষ্টা করুন"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "শব্দ: চালু"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "শব্দ: বন্ধ"

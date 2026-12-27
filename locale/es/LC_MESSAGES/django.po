@@ -1016,3 +1016,11 @@ msgstr "Entrar a la voz"
 #: games/jsstrings.py
 msgid "Try again"
 msgstr "Intentar de nuevo"
+
+#: games/jsstrings.py templates/games/game.html
+msgid "Sound: on"
+msgstr "Sonido: sí"
+
+#: games/jsstrings.py
+msgid "Sound: off"
+msgstr "Sonido: no"
