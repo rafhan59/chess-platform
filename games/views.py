@@ -7,7 +7,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from accounts.identity import get_player
+from accounts.identity import get_or_create_player, get_player
 
 from . import ratelimit, services, timecontrols
 from .broadcast import send_on_commit
@@ -17,7 +17,8 @@ from .models import BoardStyle, GameStatus, PieceSet
 
 
 def home(request):
-    return render(request, "games/home.html", _home_context(CreateGameForm()))
+    form = CreateGameForm(initial=_initial_name(get_player(request)))
+    return render(request, "games/home.html", _home_context(form))
 
 
 # Quick-start cards on the home page. `cells` draws a tiny 4x4 picture per speed:
@@ -60,23 +61,26 @@ def rules_page(request):
     return render(request, "games/rules.html", {"presets": timecontrols.PRESETS})
 
 
-def _maybe_rename(player, name):
-    name = (name or "").strip()
-    if name and player.is_guest and name != player.display_name:
-        player.display_name = name[:40]
-        player.save(update_fields=["display_name"])
+def _initial_name(player):
+    """Suggest the name this browser used last, so returning players need not retype it."""
+    # Before names were required, players without one were called "Guest-XXXX".
+    if player is None or player.display_name.startswith("Guest-"):
+        return {}
+    return {"display_name": player.display_name}
 
 
 @require_POST
 def create_game(request):
-    form = CreateGameForm(request.POST)
+    data = request.POST.copy()
+    if "quick" in data:  # a "Quick start" button: that speed with a random colour
+        data["time_control"], data["color"] = data["quick"], "random"
+    form = CreateGameForm(data)
     if not form.is_valid():
         return render(request, "games/home.html", _home_context(form), status=400)
-    player = get_player(request)
+    player = get_or_create_player(request, form.cleaned_data["display_name"])
     if not ratelimit.hit("create_game", ratelimit.client_key(request, player)):
         messages.error(request, _("You are creating games too quickly. Please wait a minute."))
         return redirect("home")
-    _maybe_rename(player, form.cleaned_data["display_name"])
     game, raw_token = services.create_game(
         player, form.cleaned_data["time_control"], form.cleaned_data["color"]
     )
@@ -95,7 +99,7 @@ def room(request, token):
     if game is None:
         return render(request, "games/unavailable.html",
                       {"reason": _("This invitation link is not valid.")}, status=404)
-    player = get_player(request, create=False)
+    player = get_player(request)
     seat = game.color_of(player)
     invite_url = request.build_absolute_uri(reverse("games:room", kwargs={"token": token}))
 
@@ -111,7 +115,8 @@ def room(request, token):
         })
 
     if game.status == GameStatus.WAITING:
-        return render(request, "games/join.html", {"game": game, "form": JoinGameForm(), "token": token})
+        form = JoinGameForm(initial=_initial_name(player))
+        return render(request, "games/join.html", {"game": game, "form": form, "token": token})
 
     reasons = {
         GameStatus.ACTIVE: _("Both seats in this game are taken. Spectating is not available."),
@@ -125,13 +130,15 @@ def room(request, token):
 @require_POST
 def join(request, token):
     game = _get_game_or_404(token)
-    player = get_player(request)
+    form = JoinGameForm(request.POST)
+    if not form.is_valid():
+        if game.status != GameStatus.WAITING or game.color_of(get_player(request)) is not None:
+            return redirect("games:room", token=token)  # the room page says why, or shows the board
+        return render(request, "games/join.html", {"game": game, "form": form, "token": token}, status=400)
+    player = get_or_create_player(request, form.cleaned_data["display_name"])
     if not ratelimit.hit("join_game", ratelimit.client_key(request, player)):
         messages.error(request, _("Too many join attempts. Please wait a minute."))
         return redirect("games:room", token=token)
-    form = JoinGameForm(request.POST)
-    if form.is_valid():
-        _maybe_rename(player, form.cleaned_data["display_name"])
     try:
         game, seat, started = services.join_game(game.id, player)
     except services.GameError as exc:
@@ -144,7 +151,7 @@ def join(request, token):
 @require_POST
 def cancel(request, token):
     game = _get_game_or_404(token)
-    player = get_player(request, create=False)
+    player = get_player(request)
     if player is None:
         raise Http404()
     try:

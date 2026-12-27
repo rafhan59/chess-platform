@@ -33,10 +33,6 @@ msgstr "കറുപ്പ്"
 msgid "Play as"
 msgstr "കളിക്കുന്ന നിറം"
 
-#: games/forms.py:19 games/forms.py:24
-msgid "Your name (optional)"
-msgstr "നിങ്ങളുടെ പേര് (നിർബന്ധമില്ല)"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "ഈ കളി കാണാൻ നിങ്ങൾക്ക് അനുമതിയില്ല."
@@ -499,34 +495,6 @@ msgstr "ചേരാനുള്ള ശ്രമങ്ങൾ കൂടുതല�
 msgid "The room was cancelled."
 msgstr "മുറി റദ്ദാക്കി."
 
-#: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:58
-#: templates/base.html:60
-msgid "Sign in"
-msgstr "സൈൻ ഇൻ"
-
-#: templates/accounts/login.html:13
-#, python-format
-msgid ""
-"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
-"a guest."
-msgstr ""
-"അക്കൗണ്ടില്ലേ? <a href=\"%(signup_url)s\">ഒന്ന് സൃഷ്ടിക്കൂ</a>. അതിഥിയായും "
-"കളിക്കാം."
-
-#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
-#: templates/accounts/signup.html:12
-msgid "Create account"
-msgstr "അക്കൗണ്ട് സൃഷ്ടിക്കുക"
-
-#: templates/accounts/signup.html:8
-msgid ""
-"An account keeps your games across devices. Games you played as a guest in "
-"this browser come with you."
-msgstr ""
-"അക്കൗണ്ട് ഉണ്ടെങ്കിൽ നിങ്ങളുടെ കളികൾ എല്ലാ ഉപകരണങ്ങളിലും ലഭിക്കും. ഈ "
-"ബ്രൗസറിൽ അതിഥിയായി കളിച്ച കളികളും കൂടെ വരും."
-
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
@@ -555,10 +523,6 @@ msgstr "ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക് 
 #: templates/base.html:52
 msgid "Light or dark"
 msgstr "ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക്"
-
-#: templates/base.html:56
-msgid "Sign out"
-msgstr "സൈൻ ഔട്ട്"
 
 #: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
@@ -684,6 +648,10 @@ msgstr ""
 msgid "Your name"
 msgstr "നിങ്ങളുടെ പേര്"
 
+#: games/forms.py
+msgid "Please enter your name."
+msgstr "ദയവായി നിങ്ങളുടെ പേര് നൽകുക."
+
 #: templates/games/home.html:34
 msgid "Create game"
 msgstr "കളി സൃഷ്ടിക്കുക"
@@ -747,10 +715,8 @@ msgid "Quick start"
 msgstr "പെട്ടെന്ന് തുടങ്ങാം"
 
 #: templates/games/home.html:54
-msgid "One tap makes a game with a random colour. Then send the link."
-msgstr ""
-"ഒറ്റ ടാപ്പിൽ ഏതെങ്കിലും നിറത്തിൽ ഒരു കളി സൃഷ്ടിക്കാം. പിന്നെ ലിങ്ക് "
-"അയയ്ക്കൂ."
+msgid "Enter your name above, then one tap makes a game with a random colour."
+msgstr "ആദ്യം മുകളിൽ നിങ്ങളുടെ പേര് നൽകുക, പിന്നെ ഒറ്റ ടാപ്പിൽ ഏതെങ്കിലും നിറത്തിൽ ഒരു കളി സൃഷ്ടിക്കാം."
 
 #: templates/games/home.html:77
 msgid "About Chessly"

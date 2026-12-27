@@ -354,7 +354,7 @@ def claim_draw(game_id, player):
 def _player_info(p):
     if p is None:
         return None
-    return {"name": p.display_name, "guest": p.is_guest}
+    return {"name": p.display_name}
 
 
 def game_state(game, viewer=None):

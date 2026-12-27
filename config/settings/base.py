@@ -184,13 +184,9 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "home"
-LOGOUT_REDIRECT_URL = "home"
-
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 60  # guest identities last 60 days
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 60  # a browser stays the same player for 60 days
 
 # Google AdSense. Leave ADSENSE_CLIENT_ID empty to show no ads at all.
 ADSENSE_CLIENT_ID = os.environ.get("ADSENSE_CLIENT_ID", "")  # e.g. ca-pub-1234567890123456

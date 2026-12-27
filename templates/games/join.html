@@ -13,7 +13,7 @@
     </dl>
     <form method="post" action="{% url 'games:join' token %}">
       {% csrf_token %}
-      <label class="field"><span>{% translate "Your name" %}</span>{{ form.display_name }}</label>
+      <label class="field"><span>{% translate "Your name" %}</span>{{ form.display_name }}{{ form.display_name.errors }}</label>
       <button class="primary big" type="submit">{% translate "Join game" %}</button>
     </form>
   </div>

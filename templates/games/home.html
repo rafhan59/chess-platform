@@ -6,7 +6,7 @@
   <h1 id="new-game">{% translate "Play chess with a friend" %}</h1>
   <p>{% translate "Pick a speed, send the link, play live. No sign-up needed." %}</p>
 
-  <form method="post" action="{% url 'games:create' %}" class="card play-card">
+  <form method="post" action="{% url 'games:create' %}" class="card play-card" id="create-form">
     {% csrf_token %}
     {{ form.non_field_errors }}
     <fieldset>
@@ -34,7 +34,7 @@
           {% endfor %}
         </div>
       </fieldset>
-      <label class="field"><span>{% translate "Your name" %}</span>{{ form.display_name }}</label>
+      <label class="field"><span>{% translate "Your name" %}</span>{{ form.display_name }}{{ form.display_name.errors }}</label>
     </div>
     <button class="primary big" type="submit">{% translate "Create game" %}</button>
   </form>
@@ -56,7 +56,7 @@
 <section class="section" aria-labelledby="speeds">
   <div class="wrap">
     <h2 class="section-title" id="speeds">{% translate "Quick start" %}</h2>
-    <p class="section-lead">{% translate "One tap makes a game with a random colour. Then send the link." %}</p>
+    <p class="section-lead">{% translate "Enter your name above, then one tap makes a game with a random colour." %}</p>
     <div class="modes">
       {% for m in modes %}
       <article class="card mode">
@@ -64,12 +64,7 @@
         <div class="info">
           <h3>{{ m.title }}</h3>
           <p>{{ m.blurb }}</p>
-          <form method="post" action="{% url 'games:create' %}">
-            {% csrf_token %}
-            <input type="hidden" name="time_control" value="{{ m.key }}">
-            <input type="hidden" name="color" value="random">
-            <button class="outline" type="submit" aria-label="{% translate "Play" %} {{ m.title }} {{ m.key }}">{% translate "Play" %} {% if m.key != 'unlimited' %}{{ m.key }}{% endif %}</button>
-          </form>
+          <button class="outline" type="submit" form="create-form" name="quick" value="{{ m.key }}" aria-label="{% translate "Play" %} {{ m.title }} {{ m.key }}">{% translate "Play" %} {% if m.key != 'unlimited' %}{{ m.key }}{% endif %}</button>
         </div>
       </article>
       {% endfor %}

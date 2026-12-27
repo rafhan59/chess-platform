@@ -26,9 +26,7 @@
       <a class="logo" href="{% url 'home' %}" aria-label="{% translate "Chessly home" %}"><svg class="logo-mark" aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6cc765"/><path fill="#fff" d="M19 50h27c1.2-11.6-.4-24.4-6.6-32.4L38 10.5l-5 4.8C25.6 15.6 19.2 20.3 15.3 27L12.4 33c-.4 2.6 1.6 4.6 4.6 3.8l7.4-2.7c2.4-.6 4.4.4 4.6 2.4C24.6 40.2 19.6 44 19 50Z"/><rect x="16" y="49" width="33" height="6" rx="3" fill="#fff"/><circle cx="27.5" cy="22.5" r="2" fill="#6cc765"/></svg>
 Chessly</a>
       <nav aria-label="Main">
-        {% if user.is_authenticated %}
-          <span class="who hide-sm">{{ user.get_username }}</span>
-        {% elif current_player %}
+        {% if current_player %}
           <span class="who hide-sm">{{ current_player.display_name }}</span>
         {% endif %}
         <a class="icon-btn" href="{% url 'rules' %}" aria-label="{% translate "Rules and help" %}" title="{% translate "Rules and help" %}">
@@ -52,14 +50,6 @@ Chessly</a>
         <button class="icon-btn" type="button" id="theme-toggle" aria-label="{% translate "Switch light or dark theme" %}" title="{% translate "Light or dark" %}">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.2 2.4a9.8 9.8 0 1 0 11.4 11.4A8.2 8.2 0 0 1 10.2 2.4Z"/></svg>
         </button>
-        {% if user.is_authenticated %}
-          <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="icon-btn" type="submit">{% translate "Sign out" %}</button></form>
-        {% else %}
-          <a class="icon-btn" href="{% url 'accounts:login' %}" aria-label="{% translate "Sign in" %}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-            <span class="hide-sm">{% translate "Sign in" %}</span>
-          </a>
-        {% endif %}
       </nav>
     </div>
   </header>
@@ -82,6 +72,11 @@ Chessly</a>
         if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
       });
     })();
+    // Show our own translated text in the browser's "fill in this field" bubble.
+    document.querySelectorAll("input[data-required]").forEach(function (input) {
+      input.addEventListener("invalid", function () { input.setCustomValidity(input.dataset.required); });
+      input.addEventListener("input", function () { input.setCustomValidity(""); });
+    });
     document.getElementById("theme-toggle").addEventListener("click", function () {
       var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = t;

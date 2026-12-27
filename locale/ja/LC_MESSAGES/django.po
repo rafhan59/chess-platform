@@ -33,10 +33,6 @@ msgstr "黒"
 msgid "Play as"
 msgstr "手番の色"
 
-#: games/forms.py:19 games/forms.py:24
-msgid "Your name (optional)"
-msgstr "名前（任意）"
-
 #: games/jsstrings.py:11
 msgid "You do not have access to this game."
 msgstr "この対局にはアクセスできません。"
@@ -496,30 +492,6 @@ msgstr "参加の試行が多すぎます。1分ほどお待ちください。"
 msgid "The room was cancelled."
 msgstr "ルームは取り消されました。"
 
-#: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/login.html:11 templates/base.html:58
-#: templates/base.html:60
-msgid "Sign in"
-msgstr "ログイン"
-
-#: templates/accounts/login.html:13
-#, python-format
-msgid ""
-"No account? <a href=\"%(signup_url)s\">Create one</a>. You can also play as "
-"a guest."
-msgstr "アカウントがない場合は<a href=\"%(signup_url)s\">作成</a>できます。ゲストとしてプレイすることもできます。"
-
-#: templates/accounts/signup.html:3 templates/accounts/signup.html:7
-#: templates/accounts/signup.html:12
-msgid "Create account"
-msgstr "アカウント作成"
-
-#: templates/accounts/signup.html:8
-msgid ""
-"An account keeps your games across devices. Games you played as a guest in "
-"this browser come with you."
-msgstr "アカウントがあれば、どの端末でも対局が引き継がれます。このブラウザでゲストとしてプレイした対局も引き継がれます。"
-
 #: templates/base.html:8
 msgid ""
 "Play chess with a friend in your browser. Create a game, send the link, play"
@@ -546,10 +518,6 @@ msgstr "ライト／ダークテーマを切り替え"
 #: templates/base.html:52
 msgid "Light or dark"
 msgstr "ライトまたはダーク"
-
-#: templates/base.html:56
-msgid "Sign out"
-msgstr "ログアウト"
 
 #: templates/base.html:72
 msgid "Chessly · chess with a friend, right in the browser."
@@ -670,6 +638,10 @@ msgstr "持ち時間を選んで、リンクを送って、リアルタイムで
 msgid "Your name"
 msgstr "名前"
 
+#: games/forms.py
+msgid "Please enter your name."
+msgstr "名前を入力してください。"
+
 #: templates/games/home.html:34
 msgid "Create game"
 msgstr "対局を作成"
@@ -727,8 +699,8 @@ msgid "Quick start"
 msgstr "クイックスタート"
 
 #: templates/games/home.html:54
-msgid "One tap makes a game with a random colour. Then send the link."
-msgstr "ワンタップで色ランダムの対局を作成。あとはリンクを送るだけです。"
+msgid "Enter your name above, then one tap makes a game with a random colour."
+msgstr "上の欄に名前を入力すれば、ワンタップで色ランダムの対局を作成できます。"
 
 #: templates/games/home.html:77
 msgid "About Chessly"
