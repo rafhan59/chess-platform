@@ -251,8 +251,9 @@ legend.legend { padding: 0; margin-bottom: .55rem; }
 #mic .slash { opacity: var(--slash, 0); }
 .voice-mark.muted, .voice[data-state="live"].muted .voice-icon { --slash: 1; color: var(--red); }
 @media (max-width: 640px) {  /* text on one line, buttons side by side below it */
-  .player-bar .name { min-width: 4.5rem; }
-  .player-bar .presence { min-width: 0; text-align: end; line-height: 1.25; }
+  .player-bar { gap: .5rem; }
+  .player-bar .name { min-width: 3.5rem; }
+  .player-bar .presence { min-width: 0; text-align: end; line-height: 1.25; overflow-wrap: anywhere; }
   .voice { padding: .6rem; }
   .voice p { flex-basis: calc(100% - 3rem); }
   .voice button, .voice .button { flex: 1; }
